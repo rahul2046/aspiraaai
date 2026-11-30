@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aspiraa — AI Career Launchpad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 font-sans selection:bg-sky-100 selection:text-sky-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect, useMemo } = React;
+
+      const TYPEWRITER_PHRASES = [
+        'Fostering Growth & Success.',
+        'ATS-Verified Resumes in 30s.',
+        'Curated Off-Campus Job Drops.',
+        'AI-Powered Career Workflows.'
+      ];
+
+      const INITIAL_JOBS = [
+        {
+          id: 'job-1',
+          title: 'Founding Product Manager',
+          company: 'SuperKalam (YC W23)',
+          location: 'Bengaluru (On-site)',
+          type: 'Full-Time',
+          stipend: '₹18L – ₹28L + ESOPs',
+          posted: '2h ago',
+          tags: ['Product Sense', 'SQL', 'AI Prototyping', '0→1 Growth'],
+          description:
+            'Own daily habit loops, retention cohorts, SQL funnel diagnostics, and rapid AI prototyping for millions of UPSC aspirants.'
+        },
+        {
+          id: 'job-2',
+          title: 'Associate Product Manager — AI Workflows',
+          company: 'Krutrim / Ola AI',
+          location: 'Bengaluru',
+          type: 'Full-Time',
+          stipend: '₹16L – ₹22L',
+          posted: '5h ago',
+          tags: ['LLM Evaluation', 'Python', 'User Research', 'Funnels'],
+          description:
+            'Design evaluation pipelines, prompt workflows, and activation journeys for consumer and developer AI products.'
+        },
+        {
+          id: 'job-3',
+          title: 'Product & Growth Analyst Intern',
+          company: 'Razorpay',
+          location: 'Bengaluru / Hybrid',
+          type: 'Internship',
+          stipend: '₹45,000 / month',
+          posted: '1d ago',
+          tags: ['SQL', 'Power BI', 'Experimentation', 'Conversion'],
+          description:
+            'Analyze checkout drop-offs, run A/B experiments, and build self-serve KPI dashboards for merchant onboarding.'
+        },
+        {
+          id: 'job-4',
+          title: 'Product Engineer (AI & Full-Stack)',
+          company: 'Sarvam AI',
+          location: 'Bengaluru',
+          type: 'Full-Time',
+          stipend: '₹20L – ₹30L',
+          posted: '1d ago',
+          tags: ['React', 'TypeScript', 'Voice AI', 'Rapid Shipping'],
+          description:
+            'Prototype and ship multilingual voice-first AI interfaces with sub-second latency and clean UX.'
+        }
+      ];
+
+      const SAMPLE_RESUME = `SADDALA REDDY RAHUL
+Founding Product Manager | AI Product Builder | Product & Growth
+Bengaluru, India | rahulsaddala@gmail.com
+
+EXPERIENCE
+TRACTIONMINT | Growth & Partnerships Lead (Jan 2026 - Present)
+- Built and scaled a 250+ creator network across AI, SaaS, technology, and finance verticals.
+- Closed and delivered 100+ brand collaborations, owning matching workflows and campaign execution.
+- Scaled an organic LinkedIn distribution channel to 47K+ followers, driving inbound lead conversion.
+
+PROJECTS
+ASPIRAA | AI-Powered Career Platform (2026)
+- Built an AI-assisted career platform featuring an ATS resume scorer, SOP analyzer, and curated job board.
+- Shipped rapid prototypes using React, Tailwind, Claude, and Python analytics.
+
+SKILLS
+Product discovery, user journey mapping, SQL, Python, Power BI, experimentation, AI prototyping, GTM.`;
+
+      const ACTION_VERBS = [
+        'built', 'scaled', 'launched', 'owned', 'designed', 'shipped',
+        'improved', 'reduced', 'increased', 'automated', 'led', 'closed',
+        'analyzed', 'optimized', 'delivered'
+      ];
+
+      function App() {
+        const [activeTab, setActiveTab] = useState('ats');
+        const [phraseIndex, setPhraseIndex] = useState(0);
+        const [charIndex, setCharIndex] = useState(0);
+        const [isDeleting, setIsDeleting] = useState(false);
+
+        const [resumeText, setResumeText] = useState(SAMPLE_RESUME);
+        const [jdText, setJdText] = useState(
+          'Looking for a Founding Product Manager with strong product sense, SQL analytics, funnel optimization, user retention, experimentation, and rapid AI prototyping skills.'
+        );
+        const [copiedId, setCopiedId] = useState(null);
+
+        const [builderData, setBuilderData] = useState({
+          name: 'Saddala Reddy Rahul',
+          role: 'Founding Product Manager | AI Product Builder',
+          contact: 'Bengaluru, India • +91 6281673236 • rahulsaddala@gmail.com',
+          summary:
+            'Product-minded builder experienced in AI-assisted prototyping, funnel analytics, and zero-to-one growth execution.',
+          expTitle: 'Growth & Partnerships Lead — TractionMint',
+          expBullets:
+            'Built and scaled a 250+ creator network across AI and SaaS.\nExecuted 100+ brand collaborations and scaled organic LinkedIn distribution to 47K+ followers.',
+          projTitle: 'Aspiraa — AI Career & ATS Platform',
+          projBullets:
+            'Designed user workflows and shipped an interactive ATS scorer and curated job board using React and AI prototyping.',
+          skills: 'Product Discovery, SQL, Python, Power BI, Experimentation, AI Prototyping, GTM'
+        });
+
+        const [sopText, setSopText] = useState(
+          'My passion for engineering and product building began during my undergraduate studies at NITK Surathkal, where I led cross-functional teams and built AI-assisted tools to solve real user bottlenecks.'
+        );
+
+        const [jobs, setJobs] = useState(INITIAL_JOBS);
+        const [jobFilter, setJobFilter] = useState('All');
+        const [jobSearch, setJobSearch] = useState('');
+        const [isAdmin, setIsAdmin] = useState(false);
+        const [newJob, setNewJob] = useState({
+          title: '',
+          company: '',
+          location: 'Bengaluru',
+          type: 'Full-Time',
+          stipend: '',
+          tags: '',
+          description: ''
+        });
+
+        useEffect(() => {
+          const currentPhrase = TYPEWRITER_PHRASES[phraseIndex];
+          const speed = isDeleting ? 35 : 65;
+
+          const timer = setTimeout(() => {
+            if (!isDeleting && charIndex < currentPhrase.length) {
+              setCharIndex((c) => c + 1);
+            } else if (!isDeleting && charIndex === currentPhrase.length) {
+              setTimeout(() => setIsDeleting(true), 1400);
+            } else if (isDeleting && charIndex > 0) {
+              setCharIndex((c) => c - 1);
+            } else {
+              setIsDeleting(false);
+              setPhraseIndex((p) => (p + 1) % TYPEWRITER_PHRASES.length);
+            }
+          }, speed);
+
+          return () => clearTimeout(timer);
+        }, [charIndex, isDeleting, phraseIndex]);
+
+        const atsAnalysis = useMemo(() => {
+          const cleanResume = resumeText.toLowerCase();
+          const stopWords = new Set([
+            'with', 'from', 'that', 'this', 'have', 'for', 'and', 'the',
+            'looking', 'strong', 'skills', 'role', 'team', 'work', 'experience', 'ability'
+          ]);
+
+          const jdWords = Array.from(
+            new Set(
+              jdText
+                .toLowerCase()
+                .replace(/[^a-z0-9+#.\s-]/g, ' ')
+                .split(/\s+/)
+                .filter((w) => w.length > 2 && !stopWords.has(w))
+            )
+          );
+
+          const matchedKeywords = jdWords.filter((w) => cleanResume.includes(w));
+          const missingKeywords = jdWords.filter((w) => !cleanResume.includes(w));
+
+          const metricsCount = (resumeText.match(/(\d+%|\d+\+|\₹\d+|\$\d+|\d+x)/g) || []).length;
+          const verbHits = ACTION_VERBS.filter((v) => new RegExp(`\\b${v}\\b`, 'i').test(resumeText));
+          const wordCount = resumeText.trim().split(/\s+/).filter(Boolean).length;
+
+          const keywordScore = jdWords.length
+            ? Math.round((matchedKeywords.length / jdWords.length) * 50)
+            : 40;
+          const impactScore = Math.min(25, metricsCount * 5);
+          const verbScore = Math.min(15, verbHits.length * 3);
+          const lengthScore = wordCount >= 80 && wordCount <= 650 ? 10 : 5;
+
+          const totalScore = Math.min(99, keywordScore + impactScore + verbScore + lengthScore);
+
+          return {
+            totalScore,
+            matchedKeywords,
+            missingKeywords,
+            metricsCount,
+            verbHits,
+            wordCount
+          };
+        }, [resumeText, jdText]);
+
+        const sopAnalysis = useMemo(() => {
+          const words = sopText.trim().split(/\s+/).filter(Boolean);
+          const cliches = ['passion for', 'ever since i was a child', 'hardworking', 'think outside the box'];
+          const foundCliches = cliches.filter((c) => sopText.toLowerCase().includes(c));
+          const hasQuantifiedProof = /\d+/.test(sopText);
+          const score = Math.min(
+            96,
+            Math.max(
+              45,
+              65 + (words.length >= 25 ? 12 : 0) + (hasQuantifiedProof ? 15 : 0) - foundCliches.length * 10
+            )
+          );
+
+          return {
+            wordCount: words.length,
+            foundCliches,
+            hasQuantifiedProof,
+            score
+          };
+        }, [sopText]);
+
+        const filteredJobs = useMemo(() => {
+          const cleanResume = resumeText.toLowerCase();
+          return jobs
+            .filter((job) => (jobFilter === 'All' ? true : job.type === jobFilter))
+            .filter(
+              (job) =>
+                job.title.toLowerCase().includes(jobSearch.toLowerCase()) ||
+                job.company.toLowerCase().includes(jobSearch.toLowerCase()) ||
+                job.tags.some((t) => t.toLowerCase().includes(jobSearch.toLowerCase()))
+            )
+            .map((job) => {
+              const hits = job.tags.filter((tag) =>
+                tag
+                  .toLowerCase()
+                  .split(/\s+/)
+                  .some((part) => part.length > 2 && cleanResume.includes(part))
+              );
+              const fitScore = Math.min(98, 55 + Math.round((hits.length / job.tags.length) * 43));
+              return { ...job, fitScore };
+            });
+        }, [jobs, jobFilter, jobSearch, resumeText]);
+
+        const handleCopy = (id, text) => {
+          navigator.clipboard.writeText(text);
+          setCopiedId(id);
+          setTimeout(() => setCopiedId(null), 1800);
+        };
+
+        const handleAddJob = (e) => {
+          e.preventDefault();
+          if (!newJob.title || !newJob.company) return;
+          const created = {
+            id: `job-${Date.now()}`,
+            title: newJob.title,
+            company: newJob.company,
+            location: newJob.location || 'Bengaluru',
+            type: newJob.type,
+            stipend: newJob.stipend || 'Competitive',
+            posted: 'Just now',
+            tags: newJob.tags
+              ? newJob.tags.split(',').map((t) => t.trim()).filter(Boolean)
+              : ['Product', 'AI'],
+            description: newJob.description || 'Newly added role on Aspiraa.'
+          };
+          setJobs([created, ...jobs]);
+          setNewJob({
+            title: '',
+            company: '',
+            location: 'Bengaluru',
+            type: 'Full-Time',
+            stipend: '',
+            tags: '',
+            description: ''
+          });
+        };
+
+        return (
+          <div className="min-h-screen flex flex-col">
+            {/* Header */}
+            <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-600 to-cyan-500 flex items-center justify-center text-white font-bold shadow-sm">
+                    A
+                  </div>
+                  <div>
+                    <span className="text-lg font-bold tracking-tight text-slate-900">Aspiraa</span>
+                    <span className="ml-2 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                      AI Career Launchpad
+                    </span>
+                  </div>
+                </div>
+
+                <nav className="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                  {[
+                    { id: 'ats', label: 'ATS Scorer' },
+                    { id: 'builder', label: 'Resume Builder' },
+                    { id: 'sop', label: 'SOP & LOR Lab' },
+                    { id: 'jobs', label: 'Job Drops' }
+                  ].map((item) => (
+                    <button
+                      key={item.id}
+                      onClick={() => setActiveTab(item.id)}
+                      className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer ${
+                        activeTab === item.id
+                          ? 'bg-white text-sky-700 shadow-sm'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </nav>
+
+                <button
+                  onClick={() => setActiveTab('jobs')}
+                  className="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+                >
+                  Explore Roles
+                </button>
+              </div>
+            </header>
+
+            {/* Hero */}
+            <section className="bg-white border-b border-slate-200">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+                  <div className="max-w-2xl">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-800 text-xs font-semibold mb-4">
+                      <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
+                      Instant Resume Diagnostics • Zero Fluff • Built for High-Intent Applicants
+                    </div>
+                    <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                      Aspiraa —{' '}
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-cyan-500">
+                        {TYPEWRITER_PHRASES[phraseIndex].slice(0, charIndex)}
+                      </span>
+                      <span className="inline-block w-0.5 h-8 bg-sky-600 ml-1 align-middle animate-pulse"></span>
+                    </h1>
+                    <p className="mt-3 text-slate-600 text-base leading-relaxed">
+                      Benchmark your resume against real Job Descriptions in under 10 seconds, fix missing
+                      keywords, audit SOP clichés, and match directly with curated off-campus roles.
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap gap-2 md:hidden">
+                      {[
+                        { id: 'ats', label: 'ATS Scorer' },
+                        { id: 'builder', label: 'Resume Builder' },
+                        { id: 'sop', label: 'SOP & LOR Lab' },
+                        { id: 'jobs', label: 'Job Drops' }
+                      ].map((t) => (
+                        <button
+                          key={t.id}
+                          onClick={() => setActiveTab(t.id)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                            activeTab === t.id
+                              ? 'bg-sky-600 text-white border-sky-600'
+                              : 'bg-white text-slate-700 border-slate-200'
+                          }`}
+                        >
+                          {t.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-3 sm:gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 shrink-0">
+                    <div className="bg-white p-3.5 rounded-xl border border-slate-100 text-center">
+                      <div className="text-2xl font-extrabold text-sky-600">{atsAnalysis.totalScore}</div>
+                      <div className="text-[11px] font-medium text-slate-500 mt-0.5">Live ATS Score</div>
+                    </div>
+                    <div className="bg-white p-3.5 rounded-xl border border-slate-100 text-center">
+                      <div className="text-2xl font-extrabold text-cyan-600">{jobs.length}</div>
+                      <div className="text-[11px] font-medium text-slate-500 mt-0.5">Active Roles</div>
+                    </div>
+                    <div className="bg-white p-3.5 rounded-xl border border-slate-100 text-center">
+                      <div className="text-2xl font-extrabold text-slate-900"><10s</div>
+                      <div className="text-[11px] font-medium text-slate-500 mt-0.5">Feedback Loop</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Workspace */}
+            <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex-1">
+              {activeTab === 'ats' && (
+                <div className="grid lg:grid-cols-12 gap-6">
+                  <div className="lg:col-span-7 space-y-5">
+                    <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                      <div className="flex items-center justify-between mb-2">
+                        <label className="text-sm font-bold text-slate-800">1. Paste Resume Content</label>
+                        <span className="text-xs text-slate-400">{atsAnalysis.wordCount} words</span>
+                      </div>
+                      <textarea
+                        rows={9}
+                        value={resumeText}
+                        onChange={(e) => setResumeText(e.target.value)}
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 text-sm text-slate-800 focus:bg-white focus:border-sky-500 outline-none transition"
+                      />
+                    </div>
+
+                    <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                      <div className="flex items-center justify-between mb-2">
+                        <label className="text-sm font-bold text-slate-800">2. Target Job Description (JD)</label>
+                        <button
+                          onClick={() =>
+                            setJdText(
+                              'Founding PM at SuperKalam: product sense, daily habit loops, retention cohorts, SQL analytics, funnel diagnostics, A/B experimentation, and rapid AI prototyping.'
+                            )
+                          }
+                          className="text-xs font-semibold text-sky-600 hover:text-sky-700 cursor-pointer"
+                        >
+                          Load Founding PM JD
+                        </button>
+                      </div>
+                      <textarea
+                        rows={4}
+                        value={jdText}
+                        onChange={(e) => setJdText(e.target.value)}
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 text-sm text-slate-800 focus:bg-white focus:border-sky-500 outline-none transition"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 space-y-5">
+                    <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                            ATS Match Readiness
+                          </p>
+                          <h2 className="text-3xl font-extrabold text-slate-900 mt-1">
+                            {atsAnalysis.totalScore}
+                            <span className="text-base font-medium text-slate-400"> / 100</span>
+                          </h2>
+                        </div>
+                        <div
+                          className={`px-3 py-1.5 rounded-xl text-xs font-bold ${
+                            atsAnalysis.totalScore >= 80
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : atsAnalysis.totalScore >= 65
+                              ? 'bg-sky-50 text-sky-700 border border-sky-200'
+                              : 'bg-amber-50 text-amber-700 border border-amber-200'
+                          }`}
+                        >
+                          {atsAnalysis.totalScore >= 80
+                            ? 'Shortlist Ready'
+                            : atsAnalysis.totalScore >= 65
+                            ? 'Strong Base — Add Keywords'
+                            : 'Needs Optimization'}
+                        </div>
+                      </div>
+
+                      <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-4">
+                        <div
+                          className="h-full bg-gradient-to-r from-sky-600 to-cyan-500 transition-all duration-300"
+                          style={{ width: `${atsAnalysis.totalScore}%` }}
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2.5 mt-5">
+                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                          <div className="text-xs text-slate-500">Quant Metrics</div>
+                          <div className="text-base font-bold text-slate-900 mt-0.5">
+                            {atsAnalysis.metricsCount} found
+                          </div>
+                        </div>
+                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                          <div className="text-xs text-slate-500">Action Verbs</div>
+                          <div className="text-base font-bold text-slate-900 mt-0.5">
+                            {atsAnalysis.verbHits.length} strong
+                          </div>
+                        </div>
+                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                          <div className="text-xs text-slate-500">JD Keywords</div>
+                          <div className="text-base font-bold text-sky-700 mt-0.5">
+                            {atsAnalysis.matchedKeywords.length}/
+                            {atsAnalysis.matchedKeywords.length + atsAnalysis.missingKeywords.length}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-5">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                          Missing JD Keywords to Weave In
+                        </h3>
+                        {atsAnalysis.missingKeywords.length > 0 ? (
+                          <div className="flex flex-wrap gap-1.5">
+                            {atsAnalysis.missingKeywords.slice(0, 12).map((kw) => (
+                              <span
+                                key={kw}
+                                className="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200"
+                              >
+                                + {kw}
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="text-xs text-emerald-700 font-medium">
+                            All key JD terms are covered in your resume!
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="mt-4">
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                          Matched Signals
+                        </h3>
+                        <div className="flex flex-wrap gap-1.5">
+                          {atsAnalysis.matchedKeywords.slice(0, 12).map((kw) => (
+                            <span
+                              key={kw}
+                              className="px-2.5 py-1 rounded-lg text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200"
+                            >
+                              ✓ {kw}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-gradient-to-br from-sky-900 to-slate-900 text-white p-5 rounded-2xl shadow-sm">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+                          High-Impact Bullet Upgrade
+                        </span>
+                        <button
+                          onClick={() =>
+                            handleCopy(
+                              'bullet-1',
+                              'Owned end-to-end user workflows and shipped an AI resume & job-matching platform, improving applicant-to-shortlist readiness with <10s automated ATS diagnostics.'
+                            )
+                          }
+                          className="text-xs bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg transition cursor-pointer"
+                        >
+                          {copiedId === 'bullet-1' ? 'Copied ✓' : 'Copy'}
+                        </button>
+                      </div>
+                      <p className="text-sm text-slate-200 leading-relaxed">
+                        "Owned end-to-end user workflows and shipped an AI resume & job-matching
+                        platform, improving applicant-to-shortlist readiness with <10s automated ATS
+                        diagnostics."
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'builder' && (
+                <div className="grid lg:grid-cols-12 gap-6">
+                  <div className="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3.5">
+                    <h2 className="text-base font-bold text-slate-900">Quick 1-Page Resume Editor</h2>
+                    <div>
+                      <label className="text-xs font-semibold text-slate-600">Full Name</label>
+                      <input
+                        type="text"
+                        value={builderData.name}
+                        onChange={(e) => setBuilderData({ ...builderData, name: e.target.value })}
+                        className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-slate-600">Headline</label>
+                      <input
+                        type="text"
+                        value={builderData.role}
+                        onChange={(e) => setBuilderData({ ...builderData, role: e.target.value })}
+                        className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-slate-600">Contact Bar</label>
+                      <input
+                        type="text"
+                        value={builderData.contact}
+                        onChange={(e) => setBuilderData({ ...builderData, contact: e.target.value })}
+                        className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-slate-600">Summary</label>
+                      <textarea
+                        rows={3}
+                        value={builderData.summary}
+                        onChange={(e) => setBuilderData({ ...builderData, summary: e.target.value })}
+                        className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-slate-600">Experience</label>
+                      <input
+                        type="text"
+                        value={builderData.expTitle}
+                        onChange={(e) => setBuilderData({ ...builderData, expTitle: e.target.value })}
+                        className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                      />
+                      <textarea
+                        rows={3}
+                        value={builderData.expBullets}
+                        onChange={(e) => setBuilderData({ ...builderData, expBullets: e.target.value })}
+                        className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-semibold text-slate-600">Projects</label>
+                      <input
+                        type="text"
+                        value={builderData.projTitle}
+                        onChange={(e) => setBuilderData({ ...builderData, projTitle: e.target.value })}
+                        className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                      />
+                      <textarea
+                        rows={2}
+                        value={builderData.projBullets}
+                        onChange={(e) => setBuilderData({ ...builderData, projBullets: e.target.value })}
+                        className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-7">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                        Live ATS-Safe Sheet Preview
+                      </span>
+                      <button
+                        onClick={() => window.print()}
+                        className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer"
+                      >
+                        Print / Save PDF
+                      </button>
+                    </div>
+
+                    <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                      <div className="border-b-2 border-sky-700 pb-3">
+                        <h2 className="text-2xl font-extrabold uppercase tracking-tight text-slate-900">
+                          {builderData.name}
+                        </h2>
+                        <p className="text-sm font-bold text-sky-700 mt-0.5">{builderData.role}</p>
+                        <p className="text-xs text-slate-500 mt-1">{builderData.contact}</p>
+                      </div>
+
+                      <div>
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-sky-800 bg-slate-100 px-2.5 py-1 border-l-4 border-sky-700">
+                          Summary
+                        </h3>
+                        <p className="text-sm text-slate-700 mt-2 leading-relaxed">
+                          {builderData.summary}
+                        </p>
+                      </div>
+
+                      <div>
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-sky-800 bg-slate-100 px-2.5 py-1 border-l-4 border-sky-700">
+                          Experience
+                        </h3>
+                        <p className="text-sm font-bold text-slate-900 mt-2">{builderData.expTitle}</p>
+                        <ul className="list-disc pl-5 mt-1 space-y-1 text-sm text-slate-700">
+                          {builderData.expBullets
+                            .split('\n')
+                            .filter(Boolean)
+                            .map((line, i) => (
+                              <li key={i}>{line}</li>
+                            ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-sky-800 bg-slate-100 px-2.5 py-1 border-l-4 border-sky-700">
+                          Projects
+                        </h3>
+                        <p className="text-sm font-bold text-slate-900 mt-2">{builderData.projTitle}</p>
+                        <ul className="list-disc pl-5 mt-1 space-y-1 text-sm text-slate-700">
+                          {builderData.projBullets
+                            .split('\n')
+                            .filter(Boolean)
+                            .map((line, i) => (
+                              <li key={i}>{line}</li>
+                            ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-sky-800 bg-slate-100 px-2.5 py-1 border-l-4 border-sky-700">
+                          Skills
+                        </h3>
+                        <p className="text-sm text-slate-700 mt-2">{builderData.skills}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'sop' && (
+                <div className="grid lg:grid-cols-12 gap-6">
+                  <div className="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h2 className="text-base font-bold text-slate-900 mb-1">
+                      SOP & LOR Cliché & Specificity Auditor
+                    </h2>
+                    <p className="text-xs text-slate-500 mb-4">
+                      Checks your Statement of Purpose or Letter of Recommendation for vague clichés vs.
+                      quantified evidence.
+                    </p>
+                    <textarea
+                      rows={8}
+                      value={sopText}
+                      onChange={(e) => setSopText(e.target.value)}
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-800 focus:bg-white focus:border-sky-500 outline-none"
+                    />
+                  </div>
+
+                  <div className="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Narrative Strength
+                      </span>
+                      <span className="text-2xl font-extrabold text-sky-600">{sopAnalysis.score}/100</span>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-2 text-sm">
+                      <div className="flex items-center justify-between">
+                        <span className="text-slate-600">Word Count</span>
+                        <span className="font-bold text-slate-900">{sopAnalysis.wordCount} words</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-slate-600">Quantified Evidence</span>
+                        <span
+                          className={`font-bold ${
+                            sopAnalysis.hasQuantifiedProof ? 'text-emerald-600' : 'text-amber-600'
+                          }`}
+                        >
+                          {sopAnalysis.hasQuantifiedProof ? 'Detected' : 'Missing numbers'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        Cliché Check
+                      </h3>
+                      {sopAnalysis.foundCliches.length > 0 ? (
+                        <div className="space-y-1.5">
+                          {sopAnalysis.foundCliches.map((c) => (
+                            <div
+                              key={c}
+                              className="text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 px-3 py-2 rounded-lg"
+                            >
+                              Replace "{c}" with a specific project outcome or metric.
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg">
+                          Zero generic clichés detected.
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'jobs' && (
+                <div className="space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {['All', 'Full-Time', 'Internship'].map((type) => (
+                        <button
+                          key={type}
+                          onClick={() => setJobFilter(type)}
+                          className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                            jobFilter === type
+                              ? 'bg-sky-600 text-white'
+                              : 'bg-slate-100 text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          {type}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-2.5">
+                      <input
+                        type="text"
+                        value={jobSearch}
+                        onChange={(e) => setJobSearch(e.target.value)}
+                        placeholder="Filter roles or skills..."
+                        className="px-3 py-1.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-sky-500"
+                      />
+                      <button
+                        onClick={() => setIsAdmin(!isAdmin)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                          isAdmin
+                            ? 'bg-cyan-50 text-cyan-800 border-cyan-300'
+                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                        }`}
+                      >
+                        {isAdmin ? 'Admin Mode On' : '+ Post Role'}
+                      </button>
+                    </div>
+                  </div>
+
+                  {isAdmin && (
+                    <form
+                      onSubmit={handleAddJob}
+                      className="bg-cyan-50/70 border border-cyan-200 p-5 rounded-2xl grid sm:grid-cols-3 gap-3"
+                    >
+                      <div className="sm:col-span-3 text-xs font-bold uppercase tracking-wider text-cyan-900">
+                        Admin Role Publisher
+                      </div>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Role Title (e.g., Founding PM)"
+                        value={newJob.title}
+                        onChange={(e) => setNewJob({ ...newJob, title: e.target.value })}
+                        className="rounded-xl border border-cyan-200 bg-white px-3 py-2 text-sm"
+                      />
+                      <input
+                        type="text"
+                        required
+                        placeholder="Company (e.g., SuperKalam)"
+                        value={newJob.company}
+                        onChange={(e) => setNewJob({ ...newJob, company: e.target.value })}
+                        className="rounded-xl border border-cyan-200 bg-white px-3 py-2 text-sm"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Compensation / Stipend"
+                        value={newJob.stipend}
+                        onChange={(e) => setNewJob({ ...newJob, stipend: e.target.value })}
+                        className="rounded-xl border border-cyan-200 bg-white px-3 py-2 text-sm"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Skills comma-separated (SQL, AI, Growth)"
+                        value={newJob.tags}
+                        onChange={(e) => setNewJob({ ...newJob, tags: e.target.value })}
+                        className="sm:col-span-2 rounded-xl border border-cyan-200 bg-white px-3 py-2 text-sm"
+                      />
+                      <button
+                        type="submit"
+                        className="rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold px-4 py-2 cursor-pointer"
+                      >
+                        Publish Drop
+                      </button>
+                    </form>
+                  )}
+
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {filteredJobs.map((job) => (
+                      <div
+                        key={job.id}
+                        className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-sky-300 transition flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="flex items-start justify-between gap-3">
+                            <div>
+                              <span className="text-xs font-bold text-sky-700">{job.company}</span>
+                              <h3 className="text-base font-bold text-slate-900 mt-0.5">{job.title}</h3>
+                            </div>
+                            <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold shrink-0">
+                              {job.fitScore}% Resume Fit
+                            </span>
+                          </div>
+
+                          <p className="text-xs text-slate-500 mt-1">
+                            {job.location} • {job.type} •{' '}
+                            <span className="font-semibold text-slate-700">{job.stipend}</span>
+                          </p>
+
+                          <p className="text-sm text-slate-600 mt-3 leading-relaxed">{job.description}</p>
+
+                          <div className="flex flex-wrap gap-1.5 mt-3.5">
+                            {job.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-medium"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                          <span className="text-xs text-slate-400">Posted {job.posted}</span>
+                          <button
+                            onClick={() => {
+                              setJdText(
+                                `${job.title} at ${job.company}: ${job.description} ${job.tags.join(', ')}`
+                              );
+                              setActiveTab('ats');
+                            }}
+                            className="text-xs font-bold text-sky-600 hover:text-sky-700 cursor-pointer"
+                          >
+                            Tailor Resume for Role →
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </main>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
