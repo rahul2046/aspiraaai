@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aspiraa — Live Jake's Resume Editor & AI Career Launchpad</title>
+    <title>Aspiraa — Fully Customizable Jake's Resume Builder & Career Portal</title>
     <style>
       :root {
         --bg: #f8fafc;
@@ -19,6 +19,8 @@
         --amber-ink: #92400e;
         --soft-green: #ecfdf5;
         --green-ink: #065f46;
+        --danger: #dc2626;
+        --soft-danger: #fef2f2;
       }
       * { box-sizing: border-box; }
       body {
@@ -28,15 +30,16 @@
         color: var(--ink);
         line-height: 1.5;
       }
-      .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+      .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
       header {
-        position: sticky; top: 0; z-index: 20;
+        position: sticky; top: 0; z-index: 30;
         background: rgba(255,255,255,0.96);
         backdrop-filter: blur(8px);
         border-bottom: 1px solid var(--line);
       }
       .nav-inner {
-        height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        min-height: 64px; padding: 8px 0;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       }
       .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
       .logo {
@@ -48,62 +51,79 @@
         font-size: 11px; padding: 2px 8px; border-radius: 999px;
         background: var(--soft-sky); color: var(--primary-dark); border: 1px solid #bae6fd;
       }
-      .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+      .badge-admin {
+        background: #ecfeff; color: #0e7490; border-color: #a5f3fc;
+      }
+      .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
       .tab-btn {
         border: 1px solid var(--line); background: #fff; color: var(--muted);
-        padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
-        transition: all 0.15s ease;
+        padding: 7px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 600; cursor: pointer;
       }
       .tab-btn:hover { border-color: #cbd5e1; color: var(--ink); }
       .tab-btn.active {
         background: var(--primary); color: #fff; border-color: var(--primary);
       }
-      .hero { background: #fff; border-bottom: 1px solid var(--line); padding: 28px 0; }
-      .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; }
+      .hero { background: #fff; border-bottom: 1px solid var(--line); padding: 22px 0; }
+      .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: center; }
       @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
-      h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+      h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; }
       .grad { color: var(--primary); }
-      .sub { color: var(--muted); margin: 0; font-size: 14px; }
+      .sub { color: var(--muted); margin: 0; font-size: 13.5px; }
       .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
       .stat-box {
         background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
-        padding: 12px; text-align: center;
+        padding: 10px; text-align: center;
       }
-      .stat-num { font-size: 22px; font-weight: 800; color: var(--primary-dark); }
+      .stat-num { font-size: 20px; font-weight: 800; color: var(--primary-dark); }
       .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
-      main { padding: 24px 0 56px; }
-      .editor-split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: start; }
+      main { padding: 22px 0 56px; }
+      .editor-split { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 22px; align-items: start; }
       @media (max-width: 980px) { .editor-split { grid-template-columns: 1fr; } }
       .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
       @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
       .card {
         background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-        padding: 18px; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+        padding: 16px; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
       }
       .card + .card { margin-top: 14px; }
+      .item-box {
+        background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+        padding: 12px; margin-bottom: 10px;
+      }
       .sec-head {
-        font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px;
+        display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+        font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
         color: var(--primary-dark); margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
       }
-      label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+      label { display: block; font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
       textarea, input, select {
         width: 100%; border: 1px solid #cbd5e1; border-radius: 8px;
-        padding: 8px 10px; font-size: 13px; font-family: inherit; background: #f8fafc; color: var(--ink);
+        padding: 7px 10px; font-size: 13px; font-family: inherit; background: #fff; color: var(--ink);
       }
       textarea:focus, input:focus, select:focus {
-        outline: none; border-color: var(--primary); background: #fff;
+        outline: none; border-color: var(--primary);
       }
-      .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-      .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-      .field { margin-bottom: 10px; }
+      .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .field { margin-bottom: 8px; }
       .primary-btn {
         background: var(--primary); color: #fff; border: none; border-radius: 8px;
-        padding: 8px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+        padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
       }
       .primary-btn:hover { background: var(--primary-dark); }
+      .add-btn {
+        background: var(--soft-sky); color: var(--primary-dark); border: 1px solid #bae6fd;
+        border-radius: 7px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      }
+      .add-btn:hover { background: #e0f2fe; }
+      .del-btn {
+        background: var(--soft-danger); color: var(--danger); border: 1px solid #fecaca;
+        border-radius: 7px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+      }
+      .del-btn:hover { background: #fee2e2; }
       .ghost-btn {
         background: #fff; color: var(--ink); border: 1px solid #cbd5e1; border-radius: 8px;
-        padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+        padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
       }
       .ghost-btn:hover { background: #f1f5f9; }
       .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -118,6 +138,17 @@
       .pill-fit { background: var(--soft-green); color: var(--green-ink); border: 1px solid #a7f3d0; }
       .jobs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
       @media (max-width: 760px) { .jobs-grid { grid-template-columns: 1fr; } }
+
+      /* MODAL */
+      .modal-backdrop {
+        position: fixed; inset: 0; z-index: 50;
+        background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px);
+        display: flex; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-card {
+        background: #fff; border: 1px solid var(--line); border-radius: 16px;
+        max-width: 420px; width: 100%; padding: 22px; box-shadow: 0 20px 40px rgba(15,23,42,0.18);
+      }
 
       /* JAKE'S RESUME EXACT LATEX TYPOGRAPHY SHEET */
       .jake-sheet {
@@ -161,20 +192,13 @@
       .jake-bold { font-weight: 700; font-size: 10.2pt; }
       .jake-italic { font-style: italic; font-size: 9.8pt; }
       .jake-item { margin-bottom: 6px; }
-      .jake-ul {
-        margin: 2px 0 0;
-        padding-left: 18px;
-      }
-      .jake-ul li {
-        margin-bottom: 1.5px;
-        font-size: 9.8pt;
-        line-height: 1.22;
-      }
+      .jake-ul { margin: 2px 0 0; padding-left: 18px; }
+      .jake-ul li { margin-bottom: 1.5px; font-size: 9.8pt; line-height: 1.22; }
       .jake-skills p { margin: 2px 0; font-size: 9.8pt; }
       .tex-box {
         background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 10px;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
-        white-space: pre-wrap; max-height: 520px; overflow-y: auto;
+        white-space: pre-wrap; max-height: 540px; overflow-y: auto;
       }
 
       #err-box {
@@ -182,10 +206,9 @@
         background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 12px;
       }
 
-      /* CLEAN 1-PAGE PRINT PDF OUTPUT */
       @media print {
         body { background: #fff !important; }
-        header, .hero, .no-print, #err-box { display: none !important; }
+        header, .hero, .no-print, #err-box, .modal-backdrop { display: none !important; }
         main, .container, .editor-split {
           display: block !important; width: 100% !important; max-width: 100% !important;
           padding: 0 !important; margin: 0 !important;
@@ -229,43 +252,89 @@
         const { useState, useEffect, useMemo } = React;
 
         const PHRASES = [
-          "Live Jake's Resume LaTeX Editor.",
-          "Instant ATS-to-JD Match Scoring.",
-          "1-Click Overleaf .tex & PDF Export."
+          "Fully Customizable Jake's Resume.",
+          "Aspirant & Admin Career Portal.",
+          "Live LaTeX & ATS Diagnostics."
         ];
 
-        const INITIAL_DATA = {
-          name: "Saddala Reddy Rahul",
-          phone: "+91 6281673236",
-          email: "rahulsaddala@gmail.com",
-          linkedin: "linkedin.com/in/reddy-rahul-saddala-ba70a8253",
-          github: "github.com/rahul2046",
-          location: "Bengaluru, India",
-          eduSchool: "National Institute of Technology Karnataka (NITK), Surathkal",
-          eduLocation: "Surathkal, Karnataka",
-          eduDegree: "Bachelor of Technology in Mechanical Engineering",
-          eduDates: "Nov. 2022 – May 2026",
-          eduBullets:
-            "Campus Winner, Bajaj TORQ & OHM Challenge 2026 (INR 30,000 award); Selected Delegate, HPAIR 2025.\nChair, IEEE NITK – SIGHT (Sep 2023 – May 2025): Led 20+ member team delivering hackathons for 300+ participants.",
-          expCompany: "TractionMint",
-          expRole: "Growth & Partnerships Lead",
-          expLocation: "Bengaluru, India",
-          expDates: "Jan. 2026 – Present",
-          expBullets:
-            "Built and scaled a 250+ creator network across AI, SaaS, technology, finance, and business verticals.\nClosed and delivered 100+ brand collaborations, owning end-to-end matching workflows, negotiations, and campaign execution.\nDesigned B2B outbound systems and scaled an organic LinkedIn distribution channel to 47K+ followers, driving inbound lead conversion.",
-          proj1Title: "Aspiraa — AI-Powered Career Platform",
-          proj1Stack: "React, Vite, Tailwind CSS, AI Prototyping, Python",
-          proj1Dates: "2026 – Present",
-          proj1Bullets:
-            "Built and iterated on an AI-assisted career platform featuring an ATS resume scorer, live Jake's Resume editor, and curated job board.\nOwned end-to-end product discovery, user journey mapping, and workflow design to streamline off-campus applications.",
-          proj2Title: "B2B Campaign Performance & Creator ROI Tracker",
-          proj2Stack: "SQL, Python, Power BI, Excel",
-          proj2Dates: "2026",
-          proj2Bullets:
-            "Built analytics dashboards tracking 100+ creator campaigns across reach, engagement, and sponsor conversion funnels.\nSolved structured analytical case problems in Summer Analytics (IIT Guwahati); recognized among Top 1% performers.",
-          skillProduct: "Product discovery, user journey mapping, feature prioritization, MVP scoping, experimentation, GTM strategy",
-          skillTech: "Rapid AI prototyping, prompt engineering, Claude, ChatGPT, Gemini, Lovable, Python, React, HTML/CSS",
-          skillData: "SQL, Excel, Power BI, Tableau, Streamlit, funnel & KPI dashboards, cohort & campaign analytics"
+        const INITIAL_RESUME = {
+          header: {
+            name: "Saddala Reddy Rahul",
+            phone: "+91 6281673236",
+            email: "rahulsaddala@gmail.com",
+            linkedin: "linkedin.com/in/reddy-rahul-saddala-ba70a8253",
+            github: "github.com/rahul2046"
+          },
+          sectionOrder: ["education", "experience", "projects", "skills"],
+          sectionTitles: {
+            education: "Education",
+            experience: "Experience",
+            projects: "Projects",
+            skills: "Technical & Product Skills"
+          },
+          enabledSections: {
+            education: true,
+            experience: true,
+            projects: true,
+            skills: true
+          },
+          education: [
+            {
+              id: "edu-1",
+              school: "National Institute of Technology Karnataka (NITK), Surathkal",
+              location: "Surathkal, Karnataka",
+              degree: "Bachelor of Technology in Mechanical Engineering",
+              dates: "Nov. 2022 – May 2026",
+              bullets:
+                "Campus Winner, Bajaj TORQ & OHM Challenge 2026 (INR 30,000 award); Selected Delegate, HPAIR 2025.\nChair, IEEE NITK – SIGHT (Sep 2023 – May 2025): Led 20+ member team delivering hackathons for 300+ participants."
+            }
+          ],
+          experience: [
+            {
+              id: "exp-1",
+              role: "Growth & Partnerships Lead",
+              company: "TractionMint",
+              location: "Bengaluru, India",
+              dates: "Jan. 2026 – Present",
+              bullets:
+                "Built and scaled a 250+ creator network across AI, SaaS, technology, finance, and business verticals.\nClosed and delivered 100+ brand collaborations, owning end-to-end matching workflows, negotiations, and campaign execution.\nDesigned B2B outbound systems and scaled an organic LinkedIn distribution channel to 47K+ followers, driving inbound lead conversion."
+            }
+          ],
+          projects: [
+            {
+              id: "proj-1",
+              title: "Aspiraa — AI-Powered Career Platform",
+              stack: "React, Vite, Tailwind CSS, AI Prototyping, Python",
+              dates: "2026 – Present",
+              bullets:
+                "Built and iterated on an AI-assisted career platform featuring an ATS resume scorer, live Jake's Resume editor, and curated job board.\nOwned end-to-end product discovery, user journey mapping, and workflow design to streamline off-campus applications."
+            },
+            {
+              id: "proj-2",
+              title: "B2B Campaign Performance & Creator ROI Tracker",
+              stack: "SQL, Python, Power BI, Excel",
+              dates: "2026",
+              bullets:
+                "Built analytics dashboards tracking 100+ creator campaigns across reach, engagement, and sponsor conversion funnels.\nSolved structured analytical case problems in Summer Analytics (IIT Guwahati); recognized among Top 1% performers."
+            }
+          ],
+          skills: [
+            {
+              id: "sk-1",
+              category: "Product & Strategy",
+              items: "Product discovery, user journey mapping, feature prioritization, MVP scoping, experimentation, GTM strategy"
+            },
+            {
+              id: "sk-2",
+              category: "AI Prototyping & Dev",
+              items: "Rapid AI prototyping, prompt engineering, Claude, ChatGPT, Gemini, Lovable, Python, React, HTML/CSS"
+            },
+            {
+              id: "sk-3",
+              category: "Data & Analytics",
+              items: "SQL, Excel, Power BI, Tableau, Streamlit, funnel & KPI dashboards, cohort & campaign analytics"
+            }
+          ]
         };
 
         const INITIAL_JOBS = [
@@ -298,16 +367,6 @@
             stipend: "₹45,000 / mo",
             tags: ["SQL", "Power BI", "KPI dashboards", "experimentation"],
             desc: "Analyze funnel drop-offs, run experiments, and track growth KPIs."
-          },
-          {
-            id: "4",
-            title: "Product Builder (AI & Web)",
-            company: "Sarvam AI",
-            location: "Bengaluru",
-            type: "Full-Time",
-            stipend: "₹20L – ₹30L",
-            tags: ["React", "AI prototyping", "MVP scoping", "Python"],
-            desc: "Prototype and ship fast, intuitive AI interfaces for real users."
           }
         ];
 
@@ -320,13 +379,73 @@
             .replace(/_/g, "\\_");
         }
 
-        function generateJakesLatex(d) {
+        function generateJakesLatex(r) {
           const toItems = (txt) =>
-            txt
+            (txt || "")
               .split("\n")
               .filter((l) => l.trim())
               .map((l) => "        \\resumeItem{" + escapeTex(l.trim()) + "}")
               .join("\n");
+
+          const renderSec = (secKey) => {
+            if (!r.enabledSections[secKey]) return "";
+            const title = escapeTex(r.sectionTitles[secKey]);
+
+            if (secKey === "education" && r.education.length) {
+              const entries = r.education
+                .map(
+                  (ed) => `    \\resumeSubheading
+      {${escapeTex(ed.school)}}{${escapeTex(ed.location)}}
+      {${escapeTex(ed.degree)}}{${escapeTex(ed.dates)}}
+      \\resumeItemListStart
+${toItems(ed.bullets)}
+      \\resumeItemListEnd`
+                )
+                .join("\n");
+              return `\\section{${title}}\n  \\resumeSubHeadingListStart\n${entries}\n  \\resumeSubHeadingListEnd\n`;
+            }
+
+            if (secKey === "experience" && r.experience.length) {
+              const entries = r.experience
+                .map(
+                  (ex) => `    \\resumeSubheading
+      {${escapeTex(ex.role)}}{${escapeTex(ex.dates)}}
+      {${escapeTex(ex.company)}}{${escapeTex(ex.location)}}
+      \\resumeItemListStart
+${toItems(ex.bullets)}
+      \\resumeItemListEnd`
+                )
+                .join("\n");
+              return `\\section{${title}}\n  \\resumeSubHeadingListStart\n${entries}\n  \\resumeSubHeadingListEnd\n`;
+            }
+
+            if (secKey === "projects" && r.projects.length) {
+              const entries = r.projects
+                .map(
+                  (pr) => `    \\resumeProjectHeading
+      {\\textbf{${escapeTex(pr.title)}} $|$ \\emph{${escapeTex(pr.stack)}}}{${escapeTex(pr.dates)}}
+      \\resumeItemListStart
+${toItems(pr.bullets)}
+      \\resumeItemListEnd`
+                )
+                .join("\n");
+              return `\\section{${title}}\n  \\resumeSubHeadingListStart\n${entries}\n  \\resumeSubHeadingListEnd\n`;
+            }
+
+            if (secKey === "skills" && r.skills.length) {
+              const lines = r.skills
+                .map(
+                  (sk) =>
+                    `     \\textbf{${escapeTex(sk.category)}}{: ${escapeTex(sk.items)}} \\\\`
+                )
+                .join("\n");
+              return `\\section{${title}}\n \\begin{itemize}[leftmargin=0.15in, label={}]\n    \\small{\\item{\n${lines}\n    }}\n \\end{itemize}\n`;
+            }
+
+            return "";
+          };
+
+          const bodySections = r.sectionOrder.map(renderSec).filter(Boolean).join("\n");
 
           return `%-------------------------
 % Jake's Resume Template (Generated by Aspiraa)
@@ -387,55 +506,13 @@
 \\begin{document}
 
 \\begin{center}
-    \\textbf{\\Huge \\scshape ${escapeTex(d.name)}} \\\\ \\vspace{1pt}
-    \\small ${escapeTex(d.phone)} $|$ \\href{mailto:${escapeTex(d.email)}}{\\underline{${escapeTex(d.email)}}} $|$
-    \\href{https://${escapeTex(d.linkedin)}}{\\underline{${escapeTex(d.linkedin)}}} $|$
-    \\href{https://${escapeTex(d.github)}}{\\underline{${escapeTex(d.github)}}}
+    \\textbf{\\Huge \\scshape ${escapeTex(r.header.name)}} \\\\ \\vspace{1pt}
+    \\small ${escapeTex(r.header.phone)} $|$ \\href{mailto:${escapeTex(r.header.email)}}{\\underline{${escapeTex(r.header.email)}}} $|$
+    \\href{https://${escapeTex(r.header.linkedin)}}{\\underline{${escapeTex(r.header.linkedin)}}} $|$
+    \\href{https://${escapeTex(r.header.github)}}{\\underline{${escapeTex(r.header.github)}}}
 \\end{center}
 
-\\section{Education}
-  \\resumeSubHeadingListStart
-    \\resumeSubheading
-      {${escapeTex(d.eduSchool)}}{${escapeTex(d.eduLocation)}}
-      {${escapeTex(d.eduDegree)}}{${escapeTex(d.eduDates)}}
-      \\resumeItemListStart
-${toItems(d.eduBullets)}
-      \\resumeItemListEnd
-  \\resumeSubHeadingListEnd
-
-\\section{Experience}
-  \\resumeSubHeadingListStart
-    \\resumeSubheading
-      {${escapeTex(d.expRole)}}{${escapeTex(d.expDates)}}
-      {${escapeTex(d.expCompany)}}{${escapeTex(d.expLocation)}}
-      \\resumeItemListStart
-${toItems(d.expBullets)}
-      \\resumeItemListEnd
-  \\resumeSubHeadingListEnd
-
-\\section{Projects}
-  \\resumeSubHeadingListStart
-    \\resumeProjectHeading
-      {\\textbf{${escapeTex(d.proj1Title)}} $|$ \\emph{${escapeTex(d.proj1Stack)}}}{${escapeTex(d.proj1Dates)}}
-      \\resumeItemListStart
-${toItems(d.proj1Bullets)}
-      \\resumeItemListEnd
-    \\resumeProjectHeading
-      {\\textbf{${escapeTex(d.proj2Title)}} $|$ \\emph{${escapeTex(d.proj2Stack)}}}{${escapeTex(d.proj2Dates)}}
-      \\resumeItemListStart
-${toItems(d.proj2Bullets)}
-      \\resumeItemListEnd
-  \\resumeSubHeadingListEnd
-
-\\section{Technical \\& Product Skills}
- \\begin{itemize}[leftmargin=0.15in, label={}]
-    \\small{\\item{
-     \\textbf{Product \\& Strategy}{: ${escapeTex(d.skillProduct)}} \\\\
-     \\textbf{AI Prototyping \\& Dev}{: ${escapeTex(d.skillTech)}} \\\\
-     \\textbf{Data \\& Analytics}{: ${escapeTex(d.skillData)}}
-    }}
- \\end{itemize}
-
+${bodySections}
 \\end{document}`;
         }
 
@@ -443,10 +520,36 @@ ${toItems(d.proj2Bullets)}
           const [tab, setTab] = useState("jakes");
           const [pIdx, setPIdx] = useState(0);
           const [cIdx, setCIdx] = useState(0);
-          const [data, setData] = useState(INITIAL_DATA);
+
+          const [resume, setResume] = useState(() => {
+            try {
+              const saved = localStorage.getItem("aspiraa_resume_v2");
+              return saved ? JSON.parse(saved) : INITIAL_RESUME;
+            } catch (_) {
+              return INITIAL_RESUME;
+            }
+          });
+
           const [showTex, setShowTex] = useState(false);
           const [copiedTex, setCopiedTex] = useState(false);
 
+          // Auth State (Aspirant vs Admin)
+          const [authUser, setAuthUser] = useState(() => {
+            try {
+              const u = localStorage.getItem("aspiraa_user");
+              return u ? JSON.parse(u) : null;
+            } catch (_) {
+              return null;
+            }
+          });
+          const [authModal, setAuthModal] = useState(false);
+          const [authRole, setAuthRole] = useState("aspirant");
+          const [loginName, setLoginName] = useState("");
+          const [loginEmail, setLoginEmail] = useState("");
+          const [loginPass, setLoginPass] = useState("");
+          const [loginError, setLoginError] = useState("");
+
+          // ATS & Jobs State
           const [jd, setJd] = useState(
             "Founding PM with product discovery, SQL analytics, experimentation, MVP scoping, user journey mapping, and rapid AI prototyping."
           );
@@ -455,6 +558,14 @@ ${toItems(d.proj2Bullets)}
           const [newTitle, setNewTitle] = useState("");
           const [newCompany, setNewCompany] = useState("");
           const [newStipend, setNewStipend] = useState("");
+          const [newTags, setNewTags] = useState("");
+          const [appliedIds, setAppliedIds] = useState([]);
+
+          useEffect(() => {
+            try {
+              localStorage.setItem("aspiraa_resume_v2", JSON.stringify(resume));
+            } catch (_) {}
+          }, [resume]);
 
           useEffect(() => {
             const phrase = PHRASES[pIdx];
@@ -471,28 +582,164 @@ ${toItems(d.proj2Bullets)}
             return () => clearTimeout(t);
           }, [cIdx, pIdx]);
 
-          const compiledResumeText = useMemo(() => {
-            return [
-              data.name,
-              data.eduSchool,
-              data.eduDegree,
-              data.eduBullets,
-              data.expCompany,
-              data.expRole,
-              data.expBullets,
-              data.proj1Title,
-              data.proj1Stack,
-              data.proj1Bullets,
-              data.proj2Title,
-              data.proj2Stack,
-              data.proj2Bullets,
-              data.skillProduct,
-              data.skillTech,
-              data.skillData
-            ].join("\n");
-          }, [data]);
+          // Dynamic CRUD helpers for every section
+          function updateHeader(key, val) {
+            setResume((prev) =>
+              Object.assign({}, prev, {
+                header: Object.assign({}, prev.header, { [key]: val })
+              })
+            );
+          }
 
-          const latexSource = useMemo(() => generateJakesLatex(data), [data]);
+          function updateSectionTitle(secKey, val) {
+            setResume((prev) =>
+              Object.assign({}, prev, {
+                sectionTitles: Object.assign({}, prev.sectionTitles, { [secKey]: val })
+              })
+            );
+          }
+
+          function toggleSection(secKey) {
+            setResume((prev) =>
+              Object.assign({}, prev, {
+                enabledSections: Object.assign({}, prev.enabledSections, {
+                  [secKey]: !prev.enabledSections[secKey]
+                })
+              })
+            );
+          }
+
+          function moveSection(secKey, dir) {
+            setResume((prev) => {
+              const arr = prev.sectionOrder.slice();
+              const idx = arr.indexOf(secKey);
+              const target = idx + dir;
+              if (target < 0 || target >= arr.length) return prev;
+              const tmp = arr[idx];
+              arr[idx] = arr[target];
+              arr[target] = tmp;
+              return Object.assign({}, prev, { sectionOrder: arr });
+            });
+          }
+
+          function addItem(secKey) {
+            const id = secKey + "-" + Date.now();
+            let blank = {};
+            if (secKey === "education") {
+              blank = {
+                id,
+                school: "University / Institute Name",
+                location: "City, India",
+                degree: "Degree / Program",
+                dates: "2022 – 2026",
+                bullets: "Key academic highlight or leadership achievement."
+              };
+            } else if (secKey === "experience") {
+              blank = {
+                id,
+                role: "Product / Growth Role",
+                company: "Company Name",
+                location: "Bengaluru, India",
+                dates: "Jan. 2026 – Present",
+                bullets: "Delivered measurable outcome with quantified metric."
+              };
+            } else if (secKey === "projects") {
+              blank = {
+                id,
+                title: "Project Title",
+                stack: "React, Python, SQL",
+                dates: "2026",
+                bullets: "Built and shipped core workflow solving user problem."
+              };
+            } else if (secKey === "skills") {
+              blank = {
+                id,
+                category: "New Skill Category",
+                items: "Skill 1, Skill 2, Skill 3"
+              };
+            }
+            setResume((prev) =>
+              Object.assign({}, prev, {
+                [secKey]: prev[secKey].concat([blank]),
+                enabledSections: Object.assign({}, prev.enabledSections, { [secKey]: true })
+              })
+            );
+          }
+
+          function updateItem(secKey, id, field, val) {
+            setResume((prev) =>
+              Object.assign({}, prev, {
+                [secKey]: prev[secKey].map((item) =>
+                  item.id === id ? Object.assign({}, item, { [field]: val }) : item
+                )
+              })
+            );
+          }
+
+          function deleteItem(secKey, id) {
+            setResume((prev) =>
+              Object.assign({}, prev, {
+                [secKey]: prev[secKey].filter((item) => item.id !== id)
+              })
+            );
+          }
+
+          function resetTemplate() {
+            setResume(INITIAL_RESUME);
+          }
+
+          // Auth Handlers
+          function handleLoginSubmit(ev) {
+            ev.preventDefault();
+            setLoginError("");
+            if (authRole === "admin") {
+              if (loginEmail.trim().toLowerCase() === "admin@aspiraa.in" && loginPass === "aspiraa2026") {
+                const u = { role: "admin", name: "Aspiraa Admin", email: "admin@aspiraa.in" };
+                setAuthUser(u);
+                localStorage.setItem("aspiraa_user", JSON.stringify(u));
+                setAuthModal(false);
+              } else {
+                setLoginError("Invalid admin credentials. Use Demo Admin Fill below.");
+              }
+            } else {
+              if (!loginEmail.trim()) {
+                setLoginError("Please enter your email.");
+                return;
+              }
+              const u = {
+                role: "aspirant",
+                name: loginName.trim() || resume.header.name || "Aspirant",
+                email: loginEmail.trim()
+              };
+              setAuthUser(u);
+              localStorage.setItem("aspiraa_user", JSON.stringify(u));
+              setAuthModal(false);
+            }
+          }
+
+          function logoutUser() {
+            setAuthUser(null);
+            localStorage.removeItem("aspiraa_user");
+          }
+
+          const compiledResumeText = useMemo(() => {
+            const parts = [resume.header.name];
+            if (resume.enabledSections.education) {
+              resume.education.forEach((x) => parts.push(x.school, x.degree, x.bullets));
+            }
+            if (resume.enabledSections.experience) {
+              resume.experience.forEach((x) => parts.push(x.role, x.company, x.bullets));
+            }
+            if (resume.enabledSections.projects) {
+              resume.projects.forEach((x) => parts.push(x.title, x.stack, x.bullets));
+            }
+            if (resume.enabledSections.skills) {
+              resume.skills.forEach((x) => parts.push(x.category, x.items));
+            }
+            return parts.join("\n");
+          }, [resume]);
+
+          const latexSource = useMemo(() => generateJakesLatex(resume), [resume]);
 
           const analysis = useMemo(() => {
             const lowResume = compiledResumeText.toLowerCase();
@@ -527,10 +774,6 @@ ${toItems(d.proj2Bullets)}
               });
           }, [jobs, filter, compiledResumeText]);
 
-          function updateField(key, val) {
-            setData((prev) => Object.assign({}, prev, { [key]: val }));
-          }
-
           function copyTex() {
             if (navigator.clipboard) navigator.clipboard.writeText(latexSource);
             setCopiedTex(true);
@@ -558,21 +801,30 @@ ${toItems(d.proj2Bullets)}
                 location: "Bengaluru",
                 type: "Full-Time",
                 stipend: newStipend.trim() || "Competitive",
-                tags: ["Product discovery", "SQL", "AI prototyping"],
-                desc: "Added via Aspiraa quick role publisher."
+                tags: newTags
+                  ? newTags.split(",").map((t) => t.trim()).filter(Boolean)
+                  : ["Product discovery", "SQL", "AI prototyping"],
+                desc: "Published by Aspiraa Admin."
               },
               ...jobs
             ]);
             setNewTitle("");
             setNewCompany("");
             setNewStipend("");
+            setNewTags("");
+          }
+
+          function deleteJob(id) {
+            setJobs((prev) => prev.filter((j) => j.id !== id));
           }
 
           const renderBullets = (txt) =>
-            txt
+            (txt || "")
               .split("\n")
               .filter((l) => l.trim())
               .map((line, idx) => e("li", { key: idx }, line.trim()));
+
+          const isAdmin = authUser && authUser.role === "admin";
 
           return e(
             "div",
@@ -588,7 +840,13 @@ ${toItems(d.proj2Bullets)}
                   { className: "brand" },
                   e("div", { className: "logo" }, "A"),
                   e("span", null, "Aspiraa"),
-                  e("span", { className: "badge" }, "Jake's Resume + ATS")
+                  authUser
+                    ? e(
+                        "span",
+                        { className: "badge " + (isAdmin ? "badge-admin" : "") },
+                        isAdmin ? "Admin: " + authUser.name : "Aspirant: " + authUser.name
+                      )
+                    : e("span", { className: "badge" }, "Jake's Resume + Portal")
                 ),
                 e(
                   "div",
@@ -599,673 +857,8 @@ ${toItems(d.proj2Bullets)}
                       className: "tab-btn" + (tab === "jakes" ? " active" : ""),
                       onClick: () => setTab("jakes")
                     },
-                    "Live Jake's Resume"
+                    "Resume Builder"
                   ),
                   e(
                     "button",
                     {
-                      className: "tab-btn" + (tab === "ats" ? " active" : ""),
-                      onClick: () => setTab("ats")
-                    },
-                    "ATS JD Scorer (" + analysis.score + ")"
-                  ),
-                  e(
-                    "button",
-                    {
-                      className: "tab-btn" + (tab === "jobs" ? " active" : ""),
-                      onClick: () => setTab("jobs")
-                    },
-                    "Job Drops (" + jobs.length + ")"
-                  )
-                )
-              )
-            ),
-            e(
-              "section",
-              { className: "hero no-print" },
-              e(
-                "div",
-                { className: "container hero-grid" },
-                e(
-                  "div",
-                  null,
-                  e(
-                    "h1",
-                    null,
-                    "Aspiraa — ",
-                    e("span", { className: "grad" }, PHRASES[pIdx].slice(0, cIdx))
-                  ),
-                  e(
-                    "p",
-                    { className: "sub" },
-                    "Edit fields on the left, watch your classic single-column Jake's LaTeX resume update live on the right, and export PDF or .tex."
-                  )
-                ),
-                e(
-                  "div",
-                  { className: "stats" },
-                  e(
-                    "div",
-                    { className: "stat-box" },
-                    e("div", { className: "stat-num" }, analysis.score + "%"),
-                    e("div", { className: "stat-lbl" }, "Live ATS Match")
-                  ),
-                  e(
-                    "div",
-                    { className: "stat-box" },
-                    e("div", { className: "stat-num" }, analysis.metrics),
-                    e("div", { className: "stat-lbl" }, "Quant Metrics")
-                  ),
-                  e(
-                    "div",
-                    { className: "stat-box" },
-                    e("div", { className: "stat-num" }, "1-Page"),
-                    e("div", { className: "stat-lbl" }, "LaTeX Standard")
-                  )
-                )
-              )
-            ),
-            e(
-              "main",
-              { className: "container" },
-              tab === "jakes" &&
-                e(
-                  "div",
-                  { className: "editor-split" },
-                  e(
-                    "div",
-                    { className: "no-print" },
-                    e(
-                      "div",
-                      { className: "card" },
-                      e("div", { className: "sec-head" }, "1. Header & Contact"),
-                      e(
-                        "div",
-                        { className: "row-2 field" },
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "Full Name"),
-                          e("input", {
-                            value: data.name,
-                            onChange: (ev) => updateField("name", ev.target.value)
-                          })
-                        ),
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "Phone"),
-                          e("input", {
-                            value: data.phone,
-                            onChange: (ev) => updateField("phone", ev.target.value)
-                          })
-                        )
-                      ),
-                      e(
-                        "div",
-                        { className: "row-3" },
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "Email"),
-                          e("input", {
-                            value: data.email,
-                            onChange: (ev) => updateField("email", ev.target.value)
-                          })
-                        ),
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "LinkedIn"),
-                          e("input", {
-                            value: data.linkedin,
-                            onChange: (ev) => updateField("linkedin", ev.target.value)
-                          })
-                        ),
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "GitHub"),
-                          e("input", {
-                            value: data.github,
-                            onChange: (ev) => updateField("github", ev.target.value)
-                          })
-                        )
-                      )
-                    ),
-                    e(
-                      "div",
-                      { className: "card" },
-                      e("div", { className: "sec-head" }, "2. Experience"),
-                      e(
-                        "div",
-                        { className: "row-2 field" },
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "Role Title"),
-                          e("input", {
-                            value: data.expRole,
-                            onChange: (ev) => updateField("expRole", ev.target.value)
-                          })
-                        ),
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "Dates"),
-                          e("input", {
-                            value: data.expDates,
-                            onChange: (ev) => updateField("expDates", ev.target.value)
-                          })
-                        )
-                      ),
-                      e(
-                        "div",
-                        { className: "row-2 field" },
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "Company"),
-                          e("input", {
-                            value: data.expCompany,
-                            onChange: (ev) => updateField("expCompany", ev.target.value)
-                          })
-                        ),
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "Location"),
-                          e("input", {
-                            value: data.expLocation,
-                            onChange: (ev) => updateField("expLocation", ev.target.value)
-                          })
-                        )
-                      ),
-                      e("label", null, "Impact Bullets (1 per line)"),
-                      e("textarea", {
-                        rows: 4,
-                        value: data.expBullets,
-                        onChange: (ev) => updateField("expBullets", ev.target.value)
-                      })
-                    ),
-                    e(
-                      "div",
-                      { className: "card" },
-                      e("div", { className: "sec-head" }, "3. Projects"),
-                      e(
-                        "div",
-                        { className: "row-2 field" },
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "Project 1 Name"),
-                          e("input", {
-                            value: data.proj1Title,
-                            onChange: (ev) => updateField("proj1Title", ev.target.value)
-                          })
-                        ),
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "Stack / Tools"),
-                          e("input", {
-                            value: data.proj1Stack,
-                            onChange: (ev) => updateField("proj1Stack", ev.target.value)
-                          })
-                        )
-                      ),
-                      e(
-                        "div",
-                        { className: "field" },
-                        e("label", null, "Project 1 Bullets"),
-                        e("textarea", {
-                          rows: 3,
-                          value: data.proj1Bullets,
-                          onChange: (ev) => updateField("proj1Bullets", ev.target.value)
-                        })
-                      ),
-                      e(
-                        "div",
-                        { className: "row-2 field" },
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "Project 2 Name"),
-                          e("input", {
-                            value: data.proj2Title,
-                            onChange: (ev) => updateField("proj2Title", ev.target.value)
-                          })
-                        ),
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "Stack / Tools"),
-                          e("input", {
-                            value: data.proj2Stack,
-                            onChange: (ev) => updateField("proj2Stack", ev.target.value)
-                          })
-                        )
-                      ),
-                      e("label", null, "Project 2 Bullets"),
-                      e("textarea", {
-                        rows: 3,
-                        value: data.proj2Bullets,
-                        onChange: (ev) => updateField("proj2Bullets", ev.target.value)
-                      })
-                    ),
-                    e(
-                      "div",
-                      { className: "card" },
-                      e("div", { className: "sec-head" }, "4. Education & Skills"),
-                      e(
-                        "div",
-                        { className: "row-2 field" },
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "University"),
-                          e("input", {
-                            value: data.eduSchool,
-                            onChange: (ev) => updateField("eduSchool", ev.target.value)
-                          })
-                        ),
-                        e(
-                          "div",
-                          null,
-                          e("label", null, "Degree"),
-                          e("input", {
-                            value: data.eduDegree,
-                            onChange: (ev) => updateField("eduDegree", ev.target.value)
-                          })
-                        )
-                      ),
-                      e(
-                        "div",
-                        { className: "field" },
-                        e("label", null, "Achievements & Leadership Bullets"),
-                        e("textarea", {
-                          rows: 2,
-                          value: data.eduBullets,
-                          onChange: (ev) => updateField("eduBullets", ev.target.value)
-                        })
-                      ),
-                      e(
-                        "div",
-                        { className: "field" },
-                        e("label", null, "Product & Strategy Skills"),
-                        e("input", {
-                          value: data.skillProduct,
-                          onChange: (ev) => updateField("skillProduct", ev.target.value)
-                        })
-                      ),
-                      e(
-                        "div",
-                        { className: "field" },
-                        e("label", null, "AI Prototyping & Dev"),
-                        e("input", {
-                          value: data.skillTech,
-                          onChange: (ev) => updateField("skillTech", ev.target.value)
-                        })
-                      ),
-                      e("label", null, "Data & Analytics"),
-                      e("input", {
-                        value: data.skillData,
-                        onChange: (ev) => updateField("skillData", ev.target.value)
-                      })
-                    )
-                  ),
-                  e(
-                    "div",
-                    null,
-                    e(
-                      "div",
-                      { className: "row-between no-print", style: { marginBottom: "10px" } },
-                      e(
-                        "div",
-                        { className: "tabs" },
-                        e(
-                          "button",
-                          {
-                            className: "ghost-btn",
-                            onClick: () => setShowTex(false),
-                            style: !showTex ? { borderColor: "#0284c7", color: "#0369a1" } : {}
-                          },
-                          "Rendered Sheet"
-                        ),
-                        e(
-                          "button",
-                          {
-                            className: "ghost-btn",
-                            onClick: () => setShowTex(true),
-                            style: showTex ? { borderColor: "#0284c7", color: "#0369a1" } : {}
-                          },
-                          "LaTeX Source (.tex)"
-                        )
-                      ),
-                      e(
-                        "div",
-                        { className: "tabs" },
-                        e(
-                          "button",
-                          { className: "ghost-btn", onClick: copyTex },
-                          copiedTex ? "Copied .tex ✓" : "Copy .tex"
-                        ),
-                        e(
-                          "button",
-                          { className: "ghost-btn", onClick: downloadTex },
-                          "Download .tex"
-                        ),
-                        e(
-                          "button",
-                          { className: "primary-btn", onClick: () => window.print() },
-                          "Print / Save PDF"
-                        )
-                      )
-                    ),
-                    showTex
-                      ? e("pre", { className: "tex-box no-print" }, latexSource)
-                      : e(
-                          "div",
-                          { className: "jake-sheet" },
-                          e(
-                            "div",
-                            { className: "jake-header" },
-                            e("div", { className: "jake-name" }, data.name),
-                            e(
-                              "p",
-                              { className: "jake-contact" },
-                              data.phone + " | ",
-                              e("a", { href: "mailto:" + data.email }, data.email),
-                              " | ",
-                              e("a", { href: "https://" + data.linkedin, target: "_blank" }, data.linkedin),
-                              " | ",
-                              e("a", { href: "https://" + data.github, target: "_blank" }, data.github)
-                            )
-                          ),
-                          e(
-                            "div",
-                            { className: "jake-sec" },
-                            e("div", { className: "jake-sec-title" }, "Education"),
-                            e(
-                              "div",
-                              { className: "jake-item" },
-                              e(
-                                "div",
-                                { className: "jake-row" },
-                                e("span", { className: "jake-bold" }, data.eduSchool),
-                                e("span", null, data.eduLocation)
-                              ),
-                              e(
-                                "div",
-                                { className: "jake-row" },
-                                e("span", { className: "jake-italic" }, data.eduDegree),
-                                e("span", { className: "jake-italic" }, data.eduDates)
-                              ),
-                              e("ul", { className: "jake-ul" }, renderBullets(data.eduBullets))
-                            )
-                          ),
-                          e(
-                            "div",
-                            { className: "jake-sec" },
-                            e("div", { className: "jake-sec-title" }, "Experience"),
-                            e(
-                              "div",
-                              { className: "jake-item" },
-                              e(
-                                "div",
-                                { className: "jake-row" },
-                                e("span", { className: "jake-bold" }, data.expRole),
-                                e("span", null, data.expDates)
-                              ),
-                              e(
-                                "div",
-                                { className: "jake-row" },
-                                e("span", { className: "jake-italic" }, data.expCompany),
-                                e("span", { className: "jake-italic" }, data.expLocation)
-                              ),
-                              e("ul", { className: "jake-ul" }, renderBullets(data.expBullets))
-                            )
-                          ),
-                          e(
-                            "div",
-                            { className: "jake-sec" },
-                            e("div", { className: "jake-sec-title" }, "Projects"),
-                            e(
-                              "div",
-                              { className: "jake-item" },
-                              e(
-                                "div",
-                                { className: "jake-row" },
-                                e(
-                                  "span",
-                                  null,
-                                  e("strong", null, data.proj1Title),
-                                  " | ",
-                                  e("em", null, data.proj1Stack)
-                                ),
-                                e("span", null, data.proj1Dates)
-                              ),
-                              e("ul", { className: "jake-ul" }, renderBullets(data.proj1Bullets))
-                            ),
-                            e(
-                              "div",
-                              { className: "jake-item" },
-                              e(
-                                "div",
-                                { className: "jake-row" },
-                                e(
-                                  "span",
-                                  null,
-                                  e("strong", null, data.proj2Title),
-                                  " | ",
-                                  e("em", null, data.proj2Stack)
-                                ),
-                                e("span", null, data.proj2Dates)
-                              ),
-                              e("ul", { className: "jake-ul" }, renderBullets(data.proj2Bullets))
-                            )
-                          ),
-                          e(
-                            "div",
-                            { className: "jake-sec jake-skills" },
-                            e("div", { className: "jake-sec-title" }, "Technical & Product Skills"),
-                            e(
-                              "p",
-                              null,
-                              e("strong", null, "Product & Strategy: "),
-                              data.skillProduct
-                            ),
-                            e(
-                              "p",
-                              null,
-                              e("strong", null, "AI Prototyping & Dev: "),
-                              data.skillTech
-                            ),
-                            e(
-                              "p",
-                              null,
-                              e("strong", null, "Data & Analytics: "),
-                              data.skillData
-                            )
-                          )
-                        )
-                  )
-                ),
-              tab === "ats" &&
-                e(
-                  "div",
-                  { className: "grid-2" },
-                  e(
-                    "div",
-                    { className: "card" },
-                    e(
-                      "div",
-                      { className: "row-between", style: { marginBottom: "8px" } },
-                      e("label", { style: { margin: 0 } }, "Target Job Description (JD)"),
-                      e(
-                        "button",
-                        {
-                          className: "ghost-btn",
-                          onClick: () =>
-                            setJd(
-                              "Founding PM at SuperKalam: product discovery, daily habit loops, SQL analytics, experimentation, MVP scoping, user journey mapping, and rapid AI prototyping."
-                            )
-                        },
-                        "Load SuperKalam JD"
-                      )
-                    ),
-                    e("textarea", {
-                      rows: 6,
-                      value: jd,
-                      onChange: (ev) => setJd(ev.target.value)
-                    }),
-                    e(
-                      "p",
-                      { className: "muted", style: { marginTop: "10px" } },
-                      "Synced live with your Jake's Resume editor — adding missing keywords in the editor immediately updates your score."
-                    )
-                  ),
-                  e(
-                    "div",
-                    { className: "card" },
-                    e(
-                      "div",
-                      { className: "row-between" },
-                      e("div", { className: "muted" }, "LIVE ATS MATCH SCORE"),
-                      e("div", { className: "score-big" }, analysis.score + "/100")
-                    ),
-                    e(
-                      "div",
-                      { className: "bar-wrap" },
-                      e("div", {
-                        className: "bar-fill",
-                        style: { width: analysis.score + "%" }
-                      })
-                    ),
-                    e("label", null, "Missing JD Keywords"),
-                    e(
-                      "div",
-                      { className: "pills" },
-                      analysis.missing.length
-                        ? analysis.missing.slice(0, 12).map((m) =>
-                            e("span", { key: m, className: "pill pill-warn" }, "+ " + m)
-                          )
-                        : e("span", { className: "pill pill-fit" }, "All JD keywords covered!")
-                    ),
-                    e("label", { style: { marginTop: "14px" } }, "Matched Signals"),
-                    e(
-                      "div",
-                      { className: "pills" },
-                      analysis.matched.slice(0, 12).map((m) =>
-                        e("span", { key: m, className: "pill pill-ok" }, "✓ " + m)
-                      )
-                    )
-                  )
-                ),
-              tab === "jobs" &&
-                e(
-                  "div",
-                  null,
-                  e(
-                    "div",
-                    { className: "card row-between" },
-                    e(
-                      "div",
-                      { className: "tabs" },
-                      ["All", "Full-Time", "Internship"].map((f) =>
-                        e(
-                          "button",
-                          {
-                            key: f,
-                            className: "tab-btn" + (filter === f ? " active" : ""),
-                            onClick: () => setFilter(f)
-                          },
-                          f
-                        )
-                      )
-                    ),
-                    e("span", { className: "muted" }, "Fit scores synced with your active Jake's Resume")
-                  ),
-                  e(
-                    "form",
-                    {
-                      className: "card",
-                      onSubmit: addJob,
-                      style: { marginTop: "14px", display: "grid", gap: "10px" }
-                    },
-                    e("label", null, "Publish Curated Role"),
-                    e(
-                      "div",
-                      { className: "row-3" },
-                      e("input", {
-                        placeholder: "Role title",
-                        value: newTitle,
-                        onChange: (ev) => setNewTitle(ev.target.value)
-                      }),
-                      e("input", {
-                        placeholder: "Company",
-                        value: newCompany,
-                        onChange: (ev) => setNewCompany(ev.target.value)
-                      }),
-                      e("input", {
-                        placeholder: "CTC / Stipend",
-                        value: newStipend,
-                        onChange: (ev) => setNewStipend(ev.target.value)
-                      })
-                    ),
-                    e("button", { type: "submit", className: "primary-btn" }, "Post Role")
-                  ),
-                  e(
-                    "div",
-                    { className: "jobs-grid" },
-                    visibleJobs.map((j) =>
-                      e(
-                        "div",
-                        { key: j.id, className: "card", style: { marginTop: 0 } },
-                        e(
-                          "div",
-                          { className: "row-between" },
-                          e("strong", null, j.title),
-                          e("span", { className: "pill pill-fit" }, j.fit + "% Resume Fit")
-                        ),
-                        e(
-                          "div",
-                          { className: "muted", style: { marginTop: "4px" } },
-                          j.company + " • " + j.location + " • " + j.stipend
-                        ),
-                        e("p", { style: { fontSize: "13.5px", margin: "10px 0" } }, j.desc),
-                        e(
-                          "div",
-                          { className: "row-between" },
-                          e(
-                            "div",
-                            { className: "pills" },
-                            j.tags.map((t) =>
-                              e("span", { key: t, className: "pill pill-ok" }, t)
-                            )
-                          ),
-                          e(
-                            "button",
-                            {
-                              className: "ghost-btn",
-                              onClick: () => {
-                                setJd(j.title + " at " + j.company + ": " + j.desc + " " + j.tags.join(", "));
-                                setTab("ats");
-                              }
-                            },
-                            "Check ATS Fit →"
-                          )
-                        )
-                      )
-                    )
-                  )
-                )
-            )
-          );
-        }
-
-        ReactDOM.createRoot(document.getElementById("root")).render(e(App));
-      })();
-    </script>
-  </body>
-</html>
