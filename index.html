@@ -1,9 +1,9 @@
-<!doctype html>
+ <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aspiraa — Fully Customizable Jake's Resume Builder & Career Portal</title>
+    <title>Aspiraa — Jake's Resume Builder & Career Portal</title>
     <style>
       :root {
         --bg: #f8fafc;
@@ -33,7 +33,7 @@
       .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
       header {
         position: sticky; top: 0; z-index: 30;
-        background: rgba(255,255,255,0.96);
+        background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(8px);
         border-bottom: 1px solid var(--line);
       }
@@ -45,7 +45,7 @@
       .logo {
         width: 36px; height: 36px; border-radius: 10px;
         background: linear-gradient(135deg, var(--primary), var(--cyan));
-        color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900;
+        color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 900;
       }
       .badge {
         font-size: 11px; padding: 2px 8px; border-radius: 999px;
@@ -56,14 +56,14 @@
       }
       .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
       .tab-btn {
-        border: 1px solid var(--line); background: #fff; color: var(--muted);
+        border: 1px solid var(--line); background: #ffffff; color: var(--muted);
         padding: 7px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 600; cursor: pointer;
       }
       .tab-btn:hover { border-color: #cbd5e1; color: var(--ink); }
       .tab-btn.active {
-        background: var(--primary); color: #fff; border-color: var(--primary);
+        background: var(--primary); color: #ffffff; border-color: var(--primary);
       }
-      .hero { background: #fff; border-bottom: 1px solid var(--line); padding: 22px 0; }
+      .hero { background: #ffffff; border-bottom: 1px solid var(--line); padding: 22px 0; }
       .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: center; }
       @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
       h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; }
@@ -83,7 +83,7 @@
       @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
       .card {
         background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-        padding: 16px; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+        padding: 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
       }
       .card + .card { margin-top: 14px; }
       .item-box {
@@ -98,7 +98,7 @@
       label { display: block; font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
       textarea, input, select {
         width: 100%; border: 1px solid #cbd5e1; border-radius: 8px;
-        padding: 7px 10px; font-size: 13px; font-family: inherit; background: #fff; color: var(--ink);
+        padding: 7px 10px; font-size: 13px; font-family: inherit; background: #ffffff; color: var(--ink);
       }
       textarea:focus, input:focus, select:focus {
         outline: none; border-color: var(--primary);
@@ -107,7 +107,7 @@
       .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .field { margin-bottom: 8px; }
       .primary-btn {
-        background: var(--primary); color: #fff; border: none; border-radius: 8px;
+        background: var(--primary); color: #ffffff; border: none; border-radius: 8px;
         padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
       }
       .primary-btn:hover { background: var(--primary-dark); }
@@ -122,7 +122,7 @@
       }
       .del-btn:hover { background: #fee2e2; }
       .ghost-btn {
-        background: #fff; color: var(--ink); border: 1px solid #cbd5e1; border-radius: 8px;
+        background: #ffffff; color: var(--ink); border: 1px solid #cbd5e1; border-radius: 8px;
         padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
       }
       .ghost-btn:hover { background: #f1f5f9; }
@@ -139,15 +139,14 @@
       .jobs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
       @media (max-width: 760px) { .jobs-grid { grid-template-columns: 1fr; } }
 
-      /* MODAL */
       .modal-backdrop {
         position: fixed; inset: 0; z-index: 50;
         background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px);
         display: flex; align-items: center; justify-content: center; padding: 16px;
       }
       .modal-card {
-        background: #fff; border: 1px solid var(--line); border-radius: 16px;
-        max-width: 420px; width: 100%; padding: 22px; box-shadow: 0 20px 40px rgba(15,23,42,0.18);
+        background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
+        max-width: 420px; width: 100%; padding: 22px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
       }
 
       /* JAKE'S RESUME EXACT LATEX TYPOGRAPHY SHEET */
@@ -207,7 +206,7 @@
       }
 
       @media print {
-        body { background: #fff !important; }
+        body { background: #ffffff !important; }
         header, .hero, .no-print, #err-box, .modal-backdrop { display: none !important; }
         main, .container, .editor-split {
           display: block !important; width: 100% !important; max-width: 100% !important;
@@ -228,7 +227,7 @@
 
     <script>
       window.addEventListener("error", function (e) {
-        const box = document.getElementById("err-box");
+        var box = document.getElementById("err-box");
         if (box) {
           box.style.display = "block";
           box.textContent = "Runtime Error: " + (e.message || "Unknown error");
@@ -242,22 +241,24 @@
     <script>
       (function () {
         if (!window.React || !window.ReactDOM) {
-          const box = document.getElementById("err-box");
+          var box = document.getElementById("err-box");
           box.style.display = "block";
           box.textContent = "React failed to load from CDN. Check network/ad-blocker settings.";
           return;
         }
 
-        const e = React.createElement;
-        const { useState, useEffect, useMemo } = React;
+        var e = React.createElement;
+        var useState = React.useState;
+        var useEffect = React.useEffect;
+        var useMemo = React.useMemo;
 
-        const PHRASES = [
+        var PHRASES = [
           "Fully Customizable Jake's Resume.",
           "Aspirant & Admin Career Portal.",
           "Live LaTeX & ATS Diagnostics."
         ];
 
-        const INITIAL_RESUME = {
+        var INITIAL_RESUME = {
           header: {
             name: "Saddala Reddy Rahul",
             phone: "+91 6281673236",
@@ -337,7 +338,7 @@
           ]
         };
 
-        const INITIAL_JOBS = [
+        var INITIAL_JOBS = [
           {
             id: "1",
             title: "Founding Product Manager",
@@ -380,242 +381,287 @@
         }
 
         function generateJakesLatex(r) {
-          const toItems = (txt) =>
-            (txt || "")
+          function toItems(txt) {
+            return (txt || "")
               .split("\n")
-              .filter((l) => l.trim())
-              .map((l) => "        \\resumeItem{" + escapeTex(l.trim()) + "}")
+              .filter(function (l) { return l.trim(); })
+              .map(function (l) { return "        \\resumeItem{" + escapeTex(l.trim()) + "}"; })
               .join("\n");
+          }
 
-          const renderSec = (secKey) => {
+          function renderSec(secKey) {
             if (!r.enabledSections[secKey]) return "";
-            const title = escapeTex(r.sectionTitles[secKey]);
+            var title = escapeTex(r.sectionTitles[secKey]);
 
             if (secKey === "education" && r.education.length) {
-              const entries = r.education
-                .map(
-                  (ed) => `    \\resumeSubheading
-      {${escapeTex(ed.school)}}{${escapeTex(ed.location)}}
-      {${escapeTex(ed.degree)}}{${escapeTex(ed.dates)}}
-      \\resumeItemListStart
-${toItems(ed.bullets)}
-      \\resumeItemListEnd`
-                )
-                .join("\n");
-              return `\\section{${title}}\n  \\resumeSubHeadingListStart\n${entries}\n  \\resumeSubHeadingListEnd\n`;
+              var edEntries = r.education.map(function (ed) {
+                return (
+                  "    \\resumeSubheading\n" +
+                  "      {" + escapeTex(ed.school) + "}{" + escapeTex(ed.location) + "}\n" +
+                  "      {" + escapeTex(ed.degree) + "}{" + escapeTex(ed.dates) + "}\n" +
+                  "      \\resumeItemListStart\n" +
+                  toItems(ed.bullets) + "\n" +
+                  "      \\resumeItemListEnd"
+                );
+              }).join("\n");
+              return "\\section{" + title + "}\n  \\resumeSubHeadingListStart\n" + edEntries + "\n  \\resumeSubHeadingListEnd\n";
             }
 
             if (secKey === "experience" && r.experience.length) {
-              const entries = r.experience
-                .map(
-                  (ex) => `    \\resumeSubheading
-      {${escapeTex(ex.role)}}{${escapeTex(ex.dates)}}
-      {${escapeTex(ex.company)}}{${escapeTex(ex.location)}}
-      \\resumeItemListStart
-${toItems(ex.bullets)}
-      \\resumeItemListEnd`
-                )
-                .join("\n");
-              return `\\section{${title}}\n  \\resumeSubHeadingListStart\n${entries}\n  \\resumeSubHeadingListEnd\n`;
+              var exEntries = r.experience.map(function (ex) {
+                return (
+                  "    \\resumeSubheading\n" +
+                  "      {" + escapeTex(ex.role) + "}{" + escapeTex(ex.dates) + "}\n" +
+                  "      {" + escapeTex(ex.company) + "}{" + escapeTex(ex.location) + "}\n" +
+                  "      \\resumeItemListStart\n" +
+                  toItems(ex.bullets) + "\n" +
+                  "      \\resumeItemListEnd"
+                );
+              }).join("\n");
+              return "\\section{" + title + "}\n  \\resumeSubHeadingListStart\n" + exEntries + "\n  \\resumeSubHeadingListEnd\n";
             }
 
             if (secKey === "projects" && r.projects.length) {
-              const entries = r.projects
-                .map(
-                  (pr) => `    \\resumeProjectHeading
-      {\\textbf{${escapeTex(pr.title)}} $|$ \\emph{${escapeTex(pr.stack)}}}{${escapeTex(pr.dates)}}
-      \\resumeItemListStart
-${toItems(pr.bullets)}
-      \\resumeItemListEnd`
-                )
-                .join("\n");
-              return `\\section{${title}}\n  \\resumeSubHeadingListStart\n${entries}\n  \\resumeSubHeadingListEnd\n`;
+              var prEntries = r.projects.map(function (pr) {
+                return (
+                  "    \\resumeProjectHeading\n" +
+                  "      {\\textbf{" + escapeTex(pr.title) + "} $|$ \\emph{" + escapeTex(pr.stack) + "}}{" + escapeTex(pr.dates) + "}\n" +
+                  "      \\resumeItemListStart\n" +
+                  toItems(pr.bullets) + "\n" +
+                  "      \\resumeItemListEnd"
+                );
+              }).join("\n");
+              return "\\section{" + title + "}\n  \\resumeSubHeadingListStart\n" + prEntries + "\n  \\resumeSubHeadingListEnd\n";
             }
 
             if (secKey === "skills" && r.skills.length) {
-              const lines = r.skills
-                .map(
-                  (sk) =>
-                    `     \\textbf{${escapeTex(sk.category)}}{: ${escapeTex(sk.items)}} \\\\`
-                )
-                .join("\n");
-              return `\\section{${title}}\n \\begin{itemize}[leftmargin=0.15in, label={}]\n    \\small{\\item{\n${lines}\n    }}\n \\end{itemize}\n`;
+              var skLines = r.skills.map(function (sk) {
+                return "     \\textbf{" + escapeTex(sk.category) + "}{: " + escapeTex(sk.items) + "} \\\\";
+              }).join("\n");
+              return "\\section{" + title + "}\n \\begin{itemize}[leftmargin=0.15in, label={}]\n    \\small{\\item{\n" + skLines + "\n    }}\n \\end{itemize}\n";
             }
 
             return "";
-          };
+          }
 
-          const bodySections = r.sectionOrder.map(renderSec).filter(Boolean).join("\n");
+          var bodySections = r.sectionOrder.map(renderSec).filter(Boolean).join("\n");
 
-          return `%-------------------------
-% Jake's Resume Template (Generated by Aspiraa)
-%-------------------------
-\\documentclass[letterpaper,11pt]{article}
-\\usepackage{latexsym}
-\\usepackage[empty]{fullpage}
-\\usepackage{titlesec}
-\\usepackage{marvosym}
-\\usepackage[usenames,dvipsnames]{color}
-\\usepackage{verbatim}
-\\usepackage{enumitem}
-\\usepackage[hidelinks]{hyperref}
-\\usepackage{fancyhdr}
-\\usepackage[english]{babel}
-\\usepackage{tabularx}
-
-\\pagestyle{fancy}
-\\fancyhf{}
-\\fancyfoot{}
-\\renewcommand{\\headrulewidth}{0pt}
-\\renewcommand{\\footrulewidth}{0pt}
-
-\\addtolength{\\oddsidemargin}{-0.5in}
-\\addtolength{\\evensidemargin}{-0.5in}
-\\addtolength{\\textwidth}{1in}
-\\addtolength{\\topmargin}{-.5in}
-\\addtolength{\\textheight}{1.0in}
-
-\\urlstyle{same}
-\\raggedbottom
-\\raggedright
-\\setlength{\\tabcolsep}{0in}
-
-\\titleformat{\\section}{
-  \\vspace{-4pt}\\scshape\\raggedright\\large
-}{}{0em}{}[\\color{black}\\titlerule \\vspace{-5pt}]
-
-\\newcommand{\\resumeItem}[1]{\\item\\small{{#1 \\vspace{-2pt}}}}
-\\newcommand{\\resumeSubheading}[4]{
-  \\vspace{-2pt}\\item
-    \\begin{tabular*}{0.97\\textwidth}[t]{l@{\\extracolsep{\\fill}}r}
-      \\textbf{#1} & #2 \\\\
-      \\textit{\\small#3} & \\textit{\\small #4} \\\\
-    \\end{tabular*}\\vspace{-7pt}
-}
-\\newcommand{\\resumeProjectHeading}[2]{
-    \\item
-    \\begin{tabular*}{0.97\\textwidth}{l@{\\extracolsep{\\fill}}r}
-      \\small#1 & #2 \\\\
-    \\end{tabular*}\\vspace{-7pt}
-}
-\\newcommand{\\resumeSubHeadingListStart}{\\begin{itemize}[leftmargin=0.15in, label={}]}
-\\newcommand{\\resumeSubHeadingListEnd}{\\end{itemize}}
-\\newcommand{\\resumeItemListStart}{\\begin{itemize}}
-\\newcommand{\\resumeItemListEnd}{\\end{itemize}\\vspace{-5pt}}
-
-\\begin{document}
-
-\\begin{center}
-    \\textbf{\\Huge \\scshape ${escapeTex(r.header.name)}} \\\\ \\vspace{1pt}
-    \\small ${escapeTex(r.header.phone)} $|$ \\href{mailto:${escapeTex(r.header.email)}}{\\underline{${escapeTex(r.header.email)}}} $|$
-    \\href{https://${escapeTex(r.header.linkedin)}}{\\underline{${escapeTex(r.header.linkedin)}}} $|$
-    \\href{https://${escapeTex(r.header.github)}}{\\underline{${escapeTex(r.header.github)}}}
-\\end{center}
-
-${bodySections}
-\\end{document}`;
+          return (
+            "%-------------------------\n" +
+            "% Jake's Resume Template (Generated by Aspiraa)\n" +
+            "%-------------------------\n" +
+            "\\documentclass[letterpaper,11pt]{article}\n" +
+            "\\usepackage{latexsym}\n" +
+            "\\usepackage[empty]{fullpage}\n" +
+            "\\usepackage{titlesec}\n" +
+            "\\usepackage{marvosym}\n" +
+            "\\usepackage[usenames,dvipsnames]{color}\n" +
+            "\\usepackage{verbatim}\n" +
+            "\\usepackage{enumitem}\n" +
+            "\\usepackage[hidelinks]{hyperref}\n" +
+            "\\usepackage{fancyhdr}\n" +
+            "\\usepackage[english]{babel}\n" +
+            "\\usepackage{tabularx}\n\n" +
+            "\\pagestyle{fancy}\n" +
+            "\\fancyhf{}\n" +
+            "\\fancyfoot{}\n" +
+            "\\renewcommand{\\headrulewidth}{0pt}\n" +
+            "\\renewcommand{\\footrulewidth}{0pt}\n\n" +
+            "\\addtolength{\\oddsidemargin}{-0.5in}\n" +
+            "\\addtolength{\\evensidemargin}{-0.5in}\n" +
+            "\\addtolength{\\textwidth}{1in}\n" +
+            "\\addtolength{\\topmargin}{-.5in}\n" +
+            "\\addtolength{\\textheight}{1.0in}\n\n" +
+            "\\urlstyle{same}\n" +
+            "\\raggedbottom\n" +
+            "\\raggedright\n" +
+            "\\setlength{\\tabcolsep}{0in}\n\n" +
+            "\\titleformat{\\section}{\n" +
+            "  \\vspace{-4pt}\\scshape\\raggedright\\large\n" +
+            "}{}{0em}{}[\\color{black}\\titlerule \\vspace{-5pt}]\n\n" +
+            "\\newcommand{\\resumeItem}[1]{\\item\\small{{#1 \\vspace{-2pt}}}}\n" +
+            "\\newcommand{\\resumeSubheading}[4]{\n" +
+            "  \\vspace{-2pt}\\item\n" +
+            "    \\begin{tabular*}{0.97\\textwidth}[t]{l@{\\extracolsep{\\fill}}r}\n" +
+            "      \\textbf{#1} & #2 \\\\\n" +
+            "      \\textit{\\small#3} & \\textit{\\small #4} \\\\\n" +
+            "    \\end{tabular*}\\vspace{-7pt}\n" +
+            "}\n" +
+            "\\newcommand{\\resumeProjectHeading}[2]{\n" +
+            "    \\item\n" +
+            "    \\begin{tabular*}{0.97\\textwidth}{l@{\\extracolsep{\\fill}}r}\n" +
+            "      \\small#1 & #2 \\\\\n" +
+            "    \\end{tabular*}\\vspace{-7pt}\n" +
+            "}\n" +
+            "\\newcommand{\\resumeSubHeadingListStart}{\\begin{itemize}[leftmargin=0.15in, label={}]}\n" +
+            "\\newcommand{\\resumeSubHeadingListEnd}{\\end{itemize}}\n" +
+            "\\newcommand{\\resumeItemListStart}{\\begin{itemize}}\n" +
+            "\\newcommand{\\resumeItemListEnd}{\\end{itemize}\\vspace{-5pt}}\n\n" +
+            "\\begin{document}\n\n" +
+            "\\begin{center}\n" +
+            "    \\textbf{\\Huge \\scshape " + escapeTex(r.header.name) + "} \\\\ \\vspace{1pt}\n" +
+            "    \\small " + escapeTex(r.header.phone) + " $|$ \\href{mailto:" + escapeTex(r.header.email) + "}{\\underline{" + escapeTex(r.header.email) + "}} $|$\n" +
+            "    \\href{https://" + escapeTex(r.header.linkedin) + "}{\\underline{" + escapeTex(r.header.linkedin) + "}} $|$\n" +
+            "    \\href{https://" + escapeTex(r.header.github) + "}{\\underline{" + escapeTex(r.header.github) + "}}\n" +
+            "\\end{center}\n\n" +
+            bodySections + "\n" +
+            "\\end{document}"
+          );
         }
 
         function App() {
-          const [tab, setTab] = useState("jakes");
-          const [pIdx, setPIdx] = useState(0);
-          const [cIdx, setCIdx] = useState(0);
+          var tabState = useState("jakes");
+          var tab = tabState[0];
+          var setTab = tabState[1];
 
-          const [resume, setResume] = useState(() => {
+          var pIdxState = useState(0);
+          var pIdx = pIdxState[0];
+          var setPIdx = pIdxState[1];
+
+          var cIdxState = useState(0);
+          var cIdx = cIdxState[0];
+          var setCIdx = cIdxState[1];
+
+          var resumeState = useState(function () {
             try {
-              const saved = localStorage.getItem("aspiraa_resume_v2");
+              var saved = localStorage.getItem("aspiraa_resume_v2");
               return saved ? JSON.parse(saved) : INITIAL_RESUME;
             } catch (_) {
               return INITIAL_RESUME;
             }
           });
+          var resume = resumeState[0];
+          var setResume = resumeState[1];
 
-          const [showTex, setShowTex] = useState(false);
-          const [copiedTex, setCopiedTex] = useState(false);
+          var showTexState = useState(false);
+          var showTex = showTexState[0];
+          var setShowTex = showTexState[1];
 
-          // Auth State (Aspirant vs Admin)
-          const [authUser, setAuthUser] = useState(() => {
+          var copiedTexState = useState(false);
+          var copiedTex = copiedTexState[0];
+          var setCopiedTex = copiedTexState[1];
+
+          var authUserState = useState(function () {
             try {
-              const u = localStorage.getItem("aspiraa_user");
+              var u = localStorage.getItem("aspiraa_user");
               return u ? JSON.parse(u) : null;
             } catch (_) {
               return null;
             }
           });
-          const [authModal, setAuthModal] = useState(false);
-          const [authRole, setAuthRole] = useState("aspirant");
-          const [loginName, setLoginName] = useState("");
-          const [loginEmail, setLoginEmail] = useState("");
-          const [loginPass, setLoginPass] = useState("");
-          const [loginError, setLoginError] = useState("");
+          var authUser = authUserState[0];
+          var setAuthUser = authUserState[1];
 
-          // ATS & Jobs State
-          const [jd, setJd] = useState(
+          var authModalState = useState(false);
+          var authModal = authModalState[0];
+          var setAuthModal = authModalState[1];
+
+          var authRoleState = useState("aspirant");
+          var authRole = authRoleState[0];
+          var setAuthRole = authRoleState[1];
+
+          var loginNameState = useState("");
+          var loginName = loginNameState[0];
+          var setLoginName = loginNameState[1];
+
+          var loginEmailState = useState("");
+          var loginEmail = loginEmailState[0];
+          var setLoginEmail = loginEmailState[1];
+
+          var loginPassState = useState("");
+          var loginPass = loginPassState[0];
+          var setLoginPass = loginPassState[1];
+
+          var loginErrorState = useState("");
+          var loginError = loginErrorState[0];
+          var setLoginError = loginErrorState[1];
+
+          var jdState = useState(
             "Founding PM with product discovery, SQL analytics, experimentation, MVP scoping, user journey mapping, and rapid AI prototyping."
           );
-          const [jobs, setJobs] = useState(INITIAL_JOBS);
-          const [filter, setFilter] = useState("All");
-          const [newTitle, setNewTitle] = useState("");
-          const [newCompany, setNewCompany] = useState("");
-          const [newStipend, setNewStipend] = useState("");
-          const [newTags, setNewTags] = useState("");
-          const [appliedIds, setAppliedIds] = useState([]);
+          var jd = jdState[0];
+          var setJd = jdState[1];
 
-          useEffect(() => {
+          var jobsState = useState(INITIAL_JOBS);
+          var jobs = jobsState[0];
+          var setJobs = jobsState[1];
+
+          var filterState = useState("All");
+          var filter = filterState[0];
+          var setFilter = filterState[1];
+
+          var newTitleState = useState("");
+          var newTitle = newTitleState[0];
+          var setNewTitle = newTitleState[1];
+
+          var newCompanyState = useState("");
+          var newCompany = newCompanyState[0];
+          var setNewCompany = newCompanyState[1];
+
+          var newStipendState = useState("");
+          var newStipend = newStipendState[0];
+          var setNewStipend = newStipendState[1];
+
+          var newTagsState = useState("");
+          var newTags = newTagsState[0];
+          var setNewTags = newTagsState[1];
+
+          var appliedIdsState = useState([]);
+          var appliedIds = appliedIdsState[0];
+          var setAppliedIds = appliedIdsState[1];
+
+          useEffect(function () {
             try {
               localStorage.setItem("aspiraa_resume_v2", JSON.stringify(resume));
             } catch (_) {}
           }, [resume]);
 
-          useEffect(() => {
-            const phrase = PHRASES[pIdx];
-            const t = setTimeout(() => {
+          useEffect(function () {
+            var phrase = PHRASES[pIdx];
+            var t = setTimeout(function () {
               if (cIdx < phrase.length) {
                 setCIdx(cIdx + 1);
               } else {
-                setTimeout(() => {
+                setTimeout(function () {
                   setCIdx(0);
                   setPIdx((pIdx + 1) % PHRASES.length);
                 }, 1400);
               }
             }, 55);
-            return () => clearTimeout(t);
+            return function () { clearTimeout(t); };
           }, [cIdx, pIdx]);
 
-          // Dynamic CRUD helpers for every section
           function updateHeader(key, val) {
-            setResume((prev) =>
-              Object.assign({}, prev, {
-                header: Object.assign({}, prev.header, { [key]: val })
-              })
-            );
+            setResume(function (prev) {
+              var nextHeader = Object.assign({}, prev.header);
+              nextHeader[key] = val;
+              return Object.assign({}, prev, { header: nextHeader });
+            });
           }
 
           function updateSectionTitle(secKey, val) {
-            setResume((prev) =>
-              Object.assign({}, prev, {
-                sectionTitles: Object.assign({}, prev.sectionTitles, { [secKey]: val })
-              })
-            );
+            setResume(function (prev) {
+              var nextTitles = Object.assign({}, prev.sectionTitles);
+              nextTitles[secKey] = val;
+              return Object.assign({}, prev, { sectionTitles: nextTitles });
+            });
           }
 
           function toggleSection(secKey) {
-            setResume((prev) =>
-              Object.assign({}, prev, {
-                enabledSections: Object.assign({}, prev.enabledSections, {
-                  [secKey]: !prev.enabledSections[secKey]
-                })
-              })
-            );
+            setResume(function (prev) {
+              var nextEnabled = Object.assign({}, prev.enabledSections);
+              nextEnabled[secKey] = !prev.enabledSections[secKey];
+              return Object.assign({}, prev, { enabledSections: nextEnabled });
+            });
           }
 
           function moveSection(secKey, dir) {
-            setResume((prev) => {
-              const arr = prev.sectionOrder.slice();
-              const idx = arr.indexOf(secKey);
-              const target = idx + dir;
+            setResume(function (prev) {
+              var arr = prev.sectionOrder.slice();
+              var idx = arr.indexOf(secKey);
+              var target = idx + dir;
               if (target < 0 || target >= arr.length) return prev;
-              const tmp = arr[idx];
+              var tmp = arr[idx];
               arr[idx] = arr[target];
               arr[target] = tmp;
               return Object.assign({}, prev, { sectionOrder: arr });
@@ -623,11 +669,11 @@ ${bodySections}
           }
 
           function addItem(secKey) {
-            const id = secKey + "-" + Date.now();
-            let blank = {};
+            var id = secKey + "-" + Date.now();
+            var blank = {};
             if (secKey === "education") {
               blank = {
-                id,
+                id: id,
                 school: "University / Institute Name",
                 location: "City, India",
                 degree: "Degree / Program",
@@ -636,7 +682,7 @@ ${bodySections}
               };
             } else if (secKey === "experience") {
               blank = {
-                id,
+                id: id,
                 role: "Product / Growth Role",
                 company: "Company Name",
                 location: "Bengaluru, India",
@@ -645,7 +691,7 @@ ${bodySections}
               };
             } else if (secKey === "projects") {
               blank = {
-                id,
+                id: id,
                 title: "Project Title",
                 stack: "React, Python, SQL",
                 dates: "2026",
@@ -653,66 +699,71 @@ ${bodySections}
               };
             } else if (secKey === "skills") {
               blank = {
-                id,
+                id: id,
                 category: "New Skill Category",
                 items: "Skill 1, Skill 2, Skill 3"
               };
             }
-            setResume((prev) =>
-              Object.assign({}, prev, {
-                [secKey]: prev[secKey].concat([blank]),
-                enabledSections: Object.assign({}, prev.enabledSections, { [secKey]: true })
-              })
-            );
+            setResume(function (prev) {
+              var nextEnabled = Object.assign({}, prev.enabledSections);
+              nextEnabled[secKey] = true;
+              var patch = { enabledSections: nextEnabled };
+              patch[secKey] = prev[secKey].concat([blank]);
+              return Object.assign({}, prev, patch);
+            });
           }
 
           function updateItem(secKey, id, field, val) {
-            setResume((prev) =>
-              Object.assign({}, prev, {
-                [secKey]: prev[secKey].map((item) =>
-                  item.id === id ? Object.assign({}, item, { [field]: val }) : item
-                )
-              })
-            );
+            setResume(function (prev) {
+              var nextList = prev[secKey].map(function (item) {
+                if (item.id !== id) return item;
+                var updated = Object.assign({}, item);
+                updated[field] = val;
+                return updated;
+              });
+              var patch = {};
+              patch[secKey] = nextList;
+              return Object.assign({}, prev, patch);
+            });
           }
 
           function deleteItem(secKey, id) {
-            setResume((prev) =>
-              Object.assign({}, prev, {
-                [secKey]: prev[secKey].filter((item) => item.id !== id)
-              })
-            );
+            setResume(function (prev) {
+              var nextList = prev[secKey].filter(function (item) { return item.id !== id; });
+              var patch = {};
+              patch[secKey] = nextList;
+              return Object.assign({}, prev, patch);
+            });
           }
 
           function resetTemplate() {
             setResume(INITIAL_RESUME);
           }
 
-          // Auth Handlers
           function handleLoginSubmit(ev) {
             ev.preventDefault();
             setLoginError("");
             if (authRole === "admin") {
               if (loginEmail.trim().toLowerCase() === "admin@aspiraa.in" && loginPass === "aspiraa2026") {
-                const u = { role: "admin", name: "Aspiraa Admin", email: "admin@aspiraa.in" };
-                setAuthUser(u);
-                localStorage.setItem("aspiraa_user", JSON.stringify(u));
+                var adminObj = { role: "admin", name: "Aspiraa Admin", email: "admin@aspiraa.in" };
+                setAuthUser(adminObj);
+                localStorage.setItem("aspiraa_user", JSON.stringify(adminObj));
                 setAuthModal(false);
               } else {
-                setLoginError("Invalid admin credentials. Use Demo Admin Fill below.");
+                setLoginError("Invalid admin credentials. Use 1-Click Demo Fill below.");
               }
             } else {
               if (!loginEmail.trim()) {
                 setLoginError("Please enter your email.");
                 return;
               }
-              const u = {
+              var aspObj = {
                 role: "aspirant",
                 name: loginName.trim() || resume.header.name || "Aspirant",
                 email: loginEmail.trim()
               };
-              setAuthUser(u);
-              localStorage.setItem("aspiraa_user", JSON.stringify(u));
+              setAuthUser(aspObj);
+              localStorage.setItem("aspiraa_user", JSON.stringify(aspObj));
               setAuthModal(false);
             }
           }
@@ -722,68 +773,72 @@ ${bodySections}
             localStorage.removeItem("aspiraa_user");
           }
 
-          const compiledResumeText = useMemo(() => {
-            const parts = [resume.header.name];
+          var compiledResumeText = useMemo(function () {
+            var parts = [resume.header.name];
             if (resume.enabledSections.education) {
-              resume.education.forEach((x) => parts.push(x.school, x.degree, x.bullets));
+              resume.education.forEach(function (x) { parts.push(x.school, x.degree, x.bullets); });
             }
             if (resume.enabledSections.experience) {
-              resume.experience.forEach((x) => parts.push(x.role, x.company, x.bullets));
+              resume.experience.forEach(function (x) { parts.push(x.role, x.company, x.bullets); });
             }
             if (resume.enabledSections.projects) {
-              resume.projects.forEach((x) => parts.push(x.title, x.stack, x.bullets));
+              resume.projects.forEach(function (x) { parts.push(x.title, x.stack, x.bullets); });
             }
             if (resume.enabledSections.skills) {
-              resume.skills.forEach((x) => parts.push(x.category, x.items));
+              resume.skills.forEach(function (x) { parts.push(x.category, x.items); });
             }
             return parts.join("\n");
           }, [resume]);
 
-          const latexSource = useMemo(() => generateJakesLatex(resume), [resume]);
+          var latexSource = useMemo(function () {
+            return generateJakesLatex(resume);
+          }, [resume]);
 
-          const analysis = useMemo(() => {
-            const lowResume = compiledResumeText.toLowerCase();
-            const stops = new Set(["with", "from", "that", "this", "have", "for", "and", "the", "role", "skills"]);
-            const tokens = Array.from(
+          var analysis = useMemo(function () {
+            var lowResume = compiledResumeText.toLowerCase();
+            var stops = new Set(["with", "from", "that", "this", "have", "for", "and", "the", "role", "skills"]);
+            var tokens = Array.from(
               new Set(
                 jd
                   .toLowerCase()
                   .replace(/[^a-z0-9+\s-]/g, " ")
                   .split(/\s+/)
-                  .filter((w) => w.length > 2 && !stops.has(w))
+                  .filter(function (w) { return w.length > 2 && !stops.has(w); })
               )
             );
-            const matched = tokens.filter((t) => lowResume.includes(t));
-            const missing = tokens.filter((t) => !lowResume.includes(t));
-            const metrics = (compiledResumeText.match(/(\d+%|\d+\+|INR\s?\d+|₹\d+|\d+K)/gi) || []).length;
-            const kwScore = tokens.length ? Math.round((matched.length / tokens.length) * 65) : 45;
-            const score = Math.min(99, kwScore + Math.min(34, metrics * 6));
-            return { score, matched, missing, metrics };
+            var matched = tokens.filter(function (t) { return lowResume.includes(t); });
+            var missing = tokens.filter(function (t) { return !lowResume.includes(t); });
+            var metrics = (compiledResumeText.match(/(\d+%|\d+\+|INR\s?\d+|₹\d+|\d+K)/gi) || []).length;
+            var kwScore = tokens.length ? Math.round((matched.length / tokens.length) * 65) : 45;
+            var score = Math.min(99, kwScore + Math.min(34, metrics * 6));
+            return { score: score, matched: matched, missing: missing, metrics: metrics };
           }, [compiledResumeText, jd]);
 
-          const visibleJobs = useMemo(() => {
-            const lowResume = compiledResumeText.toLowerCase();
+          var visibleJobs = useMemo(function () {
+            var lowResume = compiledResumeText.toLowerCase();
             return jobs
-              .filter((j) => (filter === "All" ? true : j.type === filter))
-              .map((j) => {
-                const hits = j.tags.filter((tag) =>
-                  tag.toLowerCase().split(/\s+/).some((w) => w.length > 2 && lowResume.includes(w))
-                );
-                const fit = Math.min(98, 58 + Math.round((hits.length / j.tags.length) * 40));
-                return Object.assign({}, j, { fit });
+              .filter(function (j) { return filter === "All" ? true : j.type === filter; })
+              .map(function (j) {
+                var hits = j.tags.filter(function (tag) {
+                  return tag.toLowerCase().split(/\s+/).some(function (w) { return w.length > 2 && lowResume.includes(w); });
+                });
+                var fit = Math.min(98, 58 + Math.round((hits.length / j.tags.length) * 40));
+                return Object.assign({}, j, { fit: fit });
               });
           }, [jobs, filter, compiledResumeText]);
 
           function copyTex() {
-            if (navigator.clipboard) navigator.clipboard.writeText(latexSource);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(latexSource);
+            }
             setCopiedTex(true);
-            setTimeout(() => setCopiedTex(false), 1600);
+            setTimeout(function () { setCopiedTex(false); }, 1600);
           }
 
           function downloadTex() {
-            const blob = new Blob([latexSource], { type: "application/x-tex;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
+            var blob = new Blob([latexSource], { type: "application/x-tex;charset=utf-8" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
             a.href = url;
             a.download = "Jakes_Resume_Aspiraa.tex";
             a.click();
@@ -802,12 +857,11 @@ ${bodySections}
                 type: "Full-Time",
                 stipend: newStipend.trim() || "Competitive",
                 tags: newTags
-                  ? newTags.split(",").map((t) => t.trim()).filter(Boolean)
+                  ? newTags.split(",").map(function (t) { return t.trim(); }).filter(Boolean)
                   : ["Product discovery", "SQL", "AI prototyping"],
                 desc: "Published by Aspiraa Admin."
-              },
-              ...jobs
-            ]);
+              }
+            ].concat(jobs));
             setNewTitle("");
             setNewCompany("");
             setNewStipend("");
@@ -815,16 +869,17 @@ ${bodySections}
           }
 
           function deleteJob(id) {
-            setJobs((prev) => prev.filter((j) => j.id !== id));
+            setJobs(function (prev) { return prev.filter(function (j) { return j.id !== id; }); });
           }
 
-          const renderBullets = (txt) =>
-            (txt || "")
+          function renderBullets(txt) {
+            return (txt || "")
               .split("\n")
-              .filter((l) => l.trim())
-              .map((line, idx) => e("li", { key: idx }, line.trim()));
+              .filter(function (l) { return l.trim(); })
+              .map(function (line, idx) { return e("li", { key: idx }, line.trim()); });
+          }
 
-          const isAdmin = authUser && authUser.role === "admin";
+          var isAdmin = Boolean(authUser && authUser.role === "admin");
 
           return e(
             "div",
@@ -855,10 +910,1025 @@ ${bodySections}
                     "button",
                     {
                       className: "tab-btn" + (tab === "jakes" ? " active" : ""),
-                      onClick: () => setTab("jakes")
+                      onClick: function () { setTab("jakes"); }
                     },
                     "Resume Builder"
                   ),
                   e(
                     "button",
                     {
+                      className: "tab-btn" + (tab === "ats" ? " active" : ""),
+                      onClick: function () { setTab("ats"); }
+                    },
+                    "ATS Scorer (" + analysis.score + ")"
+                  ),
+                  e(
+                    "button",
+                    {
+                      className: "tab-btn" + (tab === "jobs" ? " active" : ""),
+                      onClick: function () { setTab("jobs"); }
+                    },
+                    "Job Drops (" + jobs.length + ")"
+                  ),
+                  authUser
+                    ? e("button", { className: "del-btn", onClick: logoutUser }, "Logout")
+                    : e(
+                        "button",
+                        {
+                          className: "primary-btn",
+                          onClick: function () {
+                            setLoginError("");
+                            setAuthModal(true);
+                          }
+                        },
+                        "Aspirant / Admin Login"
+                      )
+                )
+              )
+            ),
+            e(
+              "section",
+              { className: "hero no-print" },
+              e(
+                "div",
+                { className: "container hero-grid" },
+                e(
+                  "div",
+                  null,
+                  e(
+                    "h1",
+                    null,
+                    "Aspiraa — ",
+                    e("span", { className: "grad" }, PHRASES[pIdx].slice(0, cIdx))
+                  ),
+                  e(
+                    "p",
+                    { className: "sub" },
+                    "Add (+), delete (×), reorder, or rename any resume section with live Jake's LaTeX compilation and Aspirant/Admin role access."
+                  )
+                ),
+                e(
+                  "div",
+                  { className: "stats" },
+                  e(
+                    "div",
+                    { className: "stat-box" },
+                    e("div", { className: "stat-num" }, analysis.score + "%"),
+                    e("div", { className: "stat-lbl" }, "ATS Match")
+                  ),
+                  e(
+                    "div",
+                    { className: "stat-box" },
+                    e("div", { className: "stat-num" }, resume.experience.length + resume.projects.length),
+                    e("div", { className: "stat-lbl" }, "Active Entries")
+                  ),
+                  e(
+                    "div",
+                    { className: "stat-box" },
+                    e("div", { className: "stat-num" }, authUser ? authUser.role.toUpperCase() : "GUEST"),
+                    e("div", { className: "stat-lbl" }, "Session Mode")
+                  )
+                )
+              )
+            ),
+            e(
+              "main",
+              { className: "container" },
+              tab === "jakes" &&
+                e(
+                  "div",
+                  { className: "editor-split" },
+                  e(
+                    "div",
+                    { className: "no-print" },
+                    e(
+                      "div",
+                      { className: "card" },
+                      e(
+                        "div",
+                        { className: "sec-head" },
+                        e("span", null, "Header & Contact Details"),
+                        e("button", { className: "ghost-btn", onClick: resetTemplate }, "Reset Default")
+                      ),
+                      e(
+                        "div",
+                        { className: "row-2 field" },
+                        e(
+                          "div",
+                          null,
+                          e("label", null, "Full Name"),
+                          e("input", {
+                            value: resume.header.name,
+                            onChange: function (ev) { updateHeader("name", ev.target.value); }
+                          })
+                        ),
+                        e(
+                          "div",
+                          null,
+                          e("label", null, "Phone"),
+                          e("input", {
+                            value: resume.header.phone,
+                            onChange: function (ev) { updateHeader("phone", ev.target.value); }
+                          })
+                        )
+                      ),
+                      e(
+                        "div",
+                        { className: "row-3" },
+                        e(
+                          "div",
+                          null,
+                          e("label", null, "Email"),
+                          e("input", {
+                            value: resume.header.email,
+                            onChange: function (ev) { updateHeader("email", ev.target.value); }
+                          })
+                        ),
+                        e(
+                          "div",
+                          null,
+                          e("label", null, "LinkedIn"),
+                          e("input", {
+                            value: resume.header.linkedin,
+                            onChange: function (ev) { updateHeader("linkedin", ev.target.value); }
+                          })
+                        ),
+                        e(
+                          "div",
+                          null,
+                          e("label", null, "GitHub"),
+                          e("input", {
+                            value: resume.header.github,
+                            onChange: function (ev) { updateHeader("github", ev.target.value); }
+                          })
+                        )
+                      )
+                    ),
+                    e(
+                      "div",
+                      { className: "card" },
+                      e("div", { className: "sec-head" }, "Section Visibility & Order"),
+                      e(
+                        "div",
+                        { className: "pills" },
+                        resume.sectionOrder.map(function (secKey, idx) {
+                          return e(
+                            "div",
+                            {
+                              key: secKey,
+                              style:
+                                "display:inline-flex;align-items:center;gap:4px;background:#f8fafc;border:1px solid #cbd5e1;padding:4px 8px;border-radius:8px;font-size:12px"
+                            },
+                            e(
+                              "strong",
+                              {
+                                style: {
+                                  textDecoration: resume.enabledSections[secKey] ? "none" : "line-through",
+                                  color: resume.enabledSections[secKey] ? "#0f172a" : "#94a3b8"
+                                }
+                              },
+                              resume.sectionTitles[secKey]
+                            ),
+                            e(
+                              "button",
+                              {
+                                className: "ghost-btn",
+                                style: "padding:2px 6px",
+                                disabled: idx === 0,
+                                onClick: function () { moveSection(secKey, -1); }
+                              },
+                              "↑"
+                            ),
+                            e(
+                              "button",
+                              {
+                                className: "ghost-btn",
+                                style: "padding:2px 6px",
+                                disabled: idx === resume.sectionOrder.length - 1,
+                                onClick: function () { moveSection(secKey, 1); }
+                              },
+                              "↓"
+                            ),
+                            e(
+                              "button",
+                              {
+                                className: resume.enabledSections[secKey] ? "del-btn" : "add-btn",
+                                onClick: function () { toggleSection(secKey); }
+                              },
+                              resume.enabledSections[secKey] ? "Hide" : "+ Restore"
+                            )
+                          );
+                        })
+                      )
+                    ),
+                    resume.sectionOrder.map(function (secKey) {
+                      if (!resume.enabledSections[secKey]) return null;
+
+                      return e(
+                        "div",
+                        { key: secKey, className: "card" },
+                        e(
+                          "div",
+                          { className: "sec-head" },
+                          e("input", {
+                            value: resume.sectionTitles[secKey],
+                            onChange: function (ev) { updateSectionTitle(secKey, ev.target.value); },
+                            style: "max-width:210px;font-weight:800;text-transform:uppercase;padding:4px 8px"
+                          }),
+                          e(
+                            "div",
+                            { style: "display:flex;gap:6px" },
+                            e(
+                              "button",
+                              {
+                                className: "add-btn",
+                                onClick: function () { addItem(secKey); }
+                              },
+                              "+ Add " +
+                                (secKey === "skills"
+                                  ? "Skill Row"
+                                  : secKey.charAt(0).toUpperCase() + secKey.slice(1, -1))
+                            ),
+                            e(
+                              "button",
+                              {
+                                className: "del-btn",
+                                onClick: function () { toggleSection(secKey); }
+                              },
+                              "Delete Section"
+                            )
+                          )
+                        ),
+                        secKey === "experience" &&
+                          resume.experience.map(function (ex, idx) {
+                            return e(
+                              "div",
+                              { key: ex.id, className: "item-box" },
+                              e(
+                                "div",
+                                { className: "row-between", style: { marginBottom: "6px" } },
+                                e("strong", { style: "font-size:12px" }, "Experience #" + (idx + 1)),
+                                e(
+                                  "button",
+                                  {
+                                    className: "del-btn",
+                                    onClick: function () { deleteItem("experience", ex.id); }
+                                  },
+                                  "× Delete"
+                                )
+                              ),
+                              e(
+                                "div",
+                                { className: "row-2 field" },
+                                e(
+                                  "div",
+                                  null,
+                                  e("label", null, "Role Title"),
+                                  e("input", {
+                                    value: ex.role,
+                                    onChange: function (ev) { updateItem("experience", ex.id, "role", ev.target.value); }
+                                  })
+                                ),
+                                e(
+                                  "div",
+                                  null,
+                                  e("label", null, "Dates"),
+                                  e("input", {
+                                    value: ex.dates,
+                                    onChange: function (ev) { updateItem("experience", ex.id, "dates", ev.target.value); }
+                                  })
+                                )
+                              ),
+                              e(
+                                "div",
+                                { className: "row-2 field" },
+                                e(
+                                  "div",
+                                  null,
+                                  e("label", null, "Company"),
+                                  e("input", {
+                                    value: ex.company,
+                                    onChange: function (ev) { updateItem("experience", ex.id, "company", ev.target.value); }
+                                  })
+                                ),
+                                e(
+                                  "div",
+                                  null,
+                                  e("label", null, "Location"),
+                                  e("input", {
+                                    value: ex.location,
+                                    onChange: function (ev) { updateItem("experience", ex.id, "location", ev.target.value); }
+                                  })
+                                )
+                              ),
+                              e("label", null, "Bullets (1 per line)"),
+                              e("textarea", {
+                                rows: 3,
+                                value: ex.bullets,
+                                onChange: function (ev) { updateItem("experience", ex.id, "bullets", ev.target.value); }
+                              })
+                            );
+                          }),
+                        secKey === "education" &&
+                          resume.education.map(function (ed, idx) {
+                            return e(
+                              "div",
+                              { key: ed.id, className: "item-box" },
+                              e(
+                                "div",
+                                { className: "row-between", style: { marginBottom: "6px" } },
+                                e("strong", { style: "font-size:12px" }, "Education #" + (idx + 1)),
+                                e(
+                                  "button",
+                                  {
+                                    className: "del-btn",
+                                    onClick: function () { deleteItem("education", ed.id); }
+                                  },
+                                  "× Delete"
+                                )
+                              ),
+                              e(
+                                "div",
+                                { className: "row-2 field" },
+                                e(
+                                  "div",
+                                  null,
+                                  e("label", null, "Institution"),
+                                  e("input", {
+                                    value: ed.school,
+                                    onChange: function (ev) { updateItem("education", ed.id, "school", ev.target.value); }
+                                  })
+                                ),
+                                e(
+                                  "div",
+                                  null,
+                                  e("label", null, "Location"),
+                                  e("input", {
+                                    value: ed.location,
+                                    onChange: function (ev) { updateItem("education", ed.id, "location", ev.target.value); }
+                                  })
+                                )
+                              ),
+                              e(
+                                "div",
+                                { className: "row-2 field" },
+                                e(
+                                  "div",
+                                  null,
+                                  e("label", null, "Degree"),
+                                  e("input", {
+                                    value: ed.degree,
+                                    onChange: function (ev) { updateItem("education", ed.id, "degree", ev.target.value); }
+                                  })
+                                ),
+                                e(
+                                  "div",
+                                  null,
+                                  e("label", null, "Dates"),
+                                  e("input", {
+                                    value: ed.dates,
+                                    onChange: function (ev) { updateItem("education", ed.id, "dates", ev.target.value); }
+                                  })
+                                )
+                              ),
+                              e("label", null, "Highlights / Achievements (1 per line)"),
+                              e("textarea", {
+                                rows: 2,
+                                value: ed.bullets,
+                                onChange: function (ev) { updateItem("education", ed.id, "bullets", ev.target.value); }
+                              })
+                            );
+                          }),
+                        secKey === "projects" &&
+                          resume.projects.map(function (pr, idx) {
+                            return e(
+                              "div",
+                              { key: pr.id, className: "item-box" },
+                              e(
+                                "div",
+                                { className: "row-between", style: { marginBottom: "6px" } },
+                                e("strong", { style: "font-size:12px" }, "Project #" + (idx + 1)),
+                                e(
+                                  "button",
+                                  {
+                                    className: "del-btn",
+                                    onClick: function () { deleteItem("projects", pr.id); }
+                                  },
+                                  "× Delete"
+                                )
+                              ),
+                              e(
+                                "div",
+                                { className: "row-3 field" },
+                                e(
+                                  "div",
+                                  null,
+                                  e("label", null, "Project Name"),
+                                  e("input", {
+                                    value: pr.title,
+                                    onChange: function (ev) { updateItem("projects", pr.id, "title", ev.target.value); }
+                                  })
+                                ),
+                                e(
+                                  "div",
+                                  null,
+                                  e("label", null, "Tech / Stack"),
+                                  e("input", {
+                                    value: pr.stack,
+                                    onChange: function (ev) { updateItem("projects", pr.id, "stack", ev.target.value); }
+                                  })
+                                ),
+                                e(
+                                  "div",
+                                  null,
+                                  e("label", null, "Dates"),
+                                  e("input", {
+                                    value: pr.dates,
+                                    onChange: function (ev) { updateItem("projects", pr.id, "dates", ev.target.value); }
+                                  })
+                                )
+                              ),
+                              e("label", null, "Bullets (1 per line)"),
+                              e("textarea", {
+                                rows: 2,
+                                value: pr.bullets,
+                                onChange: function (ev) { updateItem("projects", pr.id, "bullets", ev.target.value); }
+                              })
+                            );
+                          }),
+                        secKey === "skills" &&
+                          resume.skills.map(function (sk) {
+                            return e(
+                              "div",
+                              { key: sk.id, className: "item-box" },
+                              e(
+                                "div",
+                                {
+                                  style: "display:grid;grid-template-columns:1fr 2fr auto;gap:8px;align-items:end"
+                                },
+                                e(
+                                  "div",
+                                  null,
+                                  e("label", null, "Category"),
+                                  e("input", {
+                                    value: sk.category,
+                                    onChange: function (ev) { updateItem("skills", sk.id, "category", ev.target.value); }
+                                  })
+                                ),
+                                e(
+                                  "div",
+                                  null,
+                                  e("label", null, "Skills List"),
+                                  e("input", {
+                                    value: sk.items,
+                                    onChange: function (ev) { updateItem("skills", sk.id, "items", ev.target.value); }
+                                  })
+                                ),
+                                e(
+                                  "button",
+                                  {
+                                    className: "del-btn",
+                                    style: "height:34px",
+                                    onClick: function () { deleteItem("skills", sk.id); }
+                                  },
+                                  "×"
+                                )
+                              )
+                            );
+                          })
+                      );
+                    })
+                  ),
+                  e(
+                    "div",
+                    null,
+                    e(
+                      "div",
+                      { className: "row-between no-print", style: { marginBottom: "10px" } },
+                      e(
+                        "div",
+                        { className: "tabs" },
+                        e(
+                          "button",
+                          {
+                            className: "ghost-btn",
+                            onClick: function () { setShowTex(false); },
+                            style: !showTex ? { borderColor: "#0284c7", color: "#0369a1" } : {}
+                          },
+                          "Rendered Sheet"
+                        ),
+                        e(
+                          "button",
+                          {
+                            className: "ghost-btn",
+                            onClick: function () { setShowTex(true); },
+                            style: showTex ? { borderColor: "#0284c7", color: "#0369a1" } : {}
+                          },
+                          "LaTeX Source (.tex)"
+                        )
+                      ),
+                      e(
+                        "div",
+                        { className: "tabs" },
+                        e(
+                          "button",
+                          { className: "ghost-btn", onClick: copyTex },
+                          copiedTex ? "Copied .tex ✓" : "Copy .tex"
+                        ),
+                        e(
+                          "button",
+                          { className: "ghost-btn", onClick: downloadTex },
+                          "Download .tex"
+                        ),
+                        e(
+                          "button",
+                          { className: "primary-btn", onClick: function () { window.print(); } },
+                          "Print / Save PDF"
+                        )
+                      )
+                    ),
+                    showTex
+                      ? e("pre", { className: "tex-box no-print" }, latexSource)
+                      : e(
+                          "div",
+                          { className: "jake-sheet" },
+                          e(
+                            "div",
+                            { className: "jake-header" },
+                            e("div", { className: "jake-name" }, resume.header.name),
+                            e(
+                              "p",
+                              { className: "jake-contact" },
+                              resume.header.phone + " | ",
+                              e("a", { href: "mailto:" + resume.header.email }, resume.header.email),
+                              " | ",
+                              e("a", { href: "https://" + resume.header.linkedin, target: "_blank", rel: "noreferrer" }, resume.header.linkedin),
+                              " | ",
+                              e("a", { href: "https://" + resume.header.github, target: "_blank", rel: "noreferrer" }, resume.header.github)
+                            )
+                          ),
+                          resume.sectionOrder.map(function (secKey) {
+                            if (!resume.enabledSections[secKey]) return null;
+                            var secTitle = resume.sectionTitles[secKey];
+
+                            if (secKey === "education" && resume.education.length) {
+                              return e(
+                                "div",
+                                { key: secKey, className: "jake-sec" },
+                                e("div", { className: "jake-sec-title" }, secTitle),
+                                resume.education.map(function (ed) {
+                                  return e(
+                                    "div",
+                                    { key: ed.id, className: "jake-item" },
+                                    e(
+                                      "div",
+                                      { className: "jake-row" },
+                                      e("span", { className: "jake-bold" }, ed.school),
+                                      e("span", null, ed.location)
+                                    ),
+                                    e(
+                                      "div",
+                                      { className: "jake-row" },
+                                      e("span", { className: "jake-italic" }, ed.degree),
+                                      e("span", { className: "jake-italic" }, ed.dates)
+                                    ),
+                                    e("ul", { className: "jake-ul" }, renderBullets(ed.bullets))
+                                  );
+                                })
+                              );
+                            }
+
+                            if (secKey === "experience" && resume.experience.length) {
+                              return e(
+                                "div",
+                                { key: secKey, className: "jake-sec" },
+                                e("div", { className: "jake-sec-title" }, secTitle),
+                                resume.experience.map(function (ex) {
+                                  return e(
+                                    "div",
+                                    { key: ex.id, className: "jake-item" },
+                                    e(
+                                      "div",
+                                      { className: "jake-row" },
+                                      e("span", { className: "jake-bold" }, ex.role),
+                                      e("span", null, ex.dates)
+                                    ),
+                                    e(
+                                      "div",
+                                      { className: "jake-row" },
+                                      e("span", { className: "jake-italic" }, ex.company),
+                                      e("span", { className: "jake-italic" }, ex.location)
+                                    ),
+                                    e("ul", { className: "jake-ul" }, renderBullets(ex.bullets))
+                                  );
+                                })
+                              );
+                            }
+
+                            if (secKey === "projects" && resume.projects.length) {
+                              return e(
+                                "div",
+                                { key: secKey, className: "jake-sec" },
+                                e("div", { className: "jake-sec-title" }, secTitle),
+                                resume.projects.map(function (pr) {
+                                  return e(
+                                    "div",
+                                    { key: pr.id, className: "jake-item" },
+                                    e(
+                                      "div",
+                                      { className: "jake-row" },
+                                      e(
+                                        "span",
+                                        null,
+                                        e("strong", null, pr.title),
+                                        pr.stack ? " | " : "",
+                                        pr.stack ? e("em", null, pr.stack) : null
+                                      ),
+                                      e("span", null, pr.dates)
+                                    ),
+                                    e("ul", { className: "jake-ul" }, renderBullets(pr.bullets))
+                                  );
+                                })
+                              );
+                            }
+
+                            if (secKey === "skills" && resume.skills.length) {
+                              return e(
+                                "div",
+                                { key: secKey, className: "jake-sec jake-skills" },
+                                e("div", { className: "jake-sec-title" }, secTitle),
+                                resume.skills.map(function (sk) {
+                                  return e(
+                                    "p",
+                                    { key: sk.id },
+                                    e("strong", null, sk.category + ": "),
+                                    sk.items
+                                  );
+                                })
+                              );
+                            }
+
+                            return null;
+                          })
+                        )
+                  )
+                ),
+              tab === "ats" &&
+                e(
+                  "div",
+                  { className: "grid-2" },
+                  e(
+                    "div",
+                    { className: "card" },
+                    e(
+                      "div",
+                      { className: "row-between", style: { marginBottom: "8px" } },
+                      e("label", { style: { margin: 0 } }, "Target Job Description (JD)"),
+                      e(
+                        "button",
+                        {
+                          className: "ghost-btn",
+                          onClick: function () {
+                            setJd(
+                              "Founding PM at SuperKalam: product discovery, daily habit loops, SQL analytics, experimentation, MVP scoping, user journey mapping, and rapid AI prototyping."
+                            );
+                          }
+                        },
+                        "Load SuperKalam JD"
+                      )
+                    ),
+                    e("textarea", {
+                      rows: 6,
+                      value: jd,
+                      onChange: function (ev) { setJd(ev.target.value); }
+                    }),
+                    e(
+                      "p",
+                      { className: "muted", style: { marginTop: "10px" } },
+                      "Synced live with your customized Jake's Resume — add keywords or bullets in the Resume Builder tab to see your score climb."
+                    )
+                  ),
+                  e(
+                    "div",
+                    { className: "card" },
+                    e(
+                      "div",
+                      { className: "row-between" },
+                      e("div", { className: "muted" }, "LIVE ATS MATCH SCORE"),
+                      e("div", { className: "score-big" }, analysis.score + "/100")
+                    ),
+                    e(
+                      "div",
+                      { className: "bar-wrap" },
+                      e("div", {
+                        className: "bar-fill",
+                        style: { width: analysis.score + "%" }
+                      })
+                    ),
+                    e("label", null, "Missing JD Keywords"),
+                    e(
+                      "div",
+                      { className: "pills" },
+                      analysis.missing.length
+                        ? analysis.missing.slice(0, 12).map(function (m) {
+                            return e("span", { key: m, className: "pill pill-warn" }, "+ " + m);
+                          })
+                        : e("span", { className: "pill pill-fit" }, "All JD keywords covered!")
+                    ),
+                    e("label", { style: { marginTop: "14px" } }, "Matched Signals"),
+                    e(
+                      "div",
+                      { className: "pills" },
+                      analysis.matched.slice(0, 12).map(function (m) {
+                        return e("span", { key: m, className: "pill pill-ok" }, "✓ " + m);
+                      })
+                    )
+                  )
+                ),
+              tab === "jobs" &&
+                e(
+                  "div",
+                  null,
+                  e(
+                    "div",
+                    { className: "card row-between" },
+                    e(
+                      "div",
+                      { className: "tabs" },
+                      ["All", "Full-Time", "Internship"].map(function (f) {
+                        return e(
+                          "button",
+                          {
+                            key: f,
+                            className: "tab-btn" + (filter === f ? " active" : ""),
+                            onClick: function () { setFilter(f); }
+                          },
+                          f
+                        );
+                      })
+                    ),
+                    e(
+                      "div",
+                      { className: "tabs" },
+                      !isAdmin &&
+                        e(
+                          "button",
+                          {
+                            className: "ghost-btn",
+                            onClick: function () {
+                              setAuthRole("admin");
+                              setAuthModal(true);
+                            }
+                          },
+                          "Admin Login to Post/Delete Roles"
+                        )
+                    )
+                  ),
+                  isAdmin &&
+                    e(
+                      "form",
+                      {
+                        className: "card",
+                        onSubmit: addJob,
+                        style: { marginTop: "14px", display: "grid", gap: "10px" }
+                      },
+                      e("div", { className: "sec-head" }, "Admin Role Publisher"),
+                      e(
+                        "div",
+                        { className: "row-2" },
+                        e("input", {
+                          placeholder: "Role title (e.g., Founding PM)",
+                          value: newTitle,
+                          onChange: function (ev) { setNewTitle(ev.target.value); }
+                        }),
+                        e("input", {
+                          placeholder: "Company (e.g., SuperKalam)",
+                          value: newCompany,
+                          onChange: function (ev) { setNewCompany(ev.target.value); }
+                        })
+                      ),
+                      e(
+                        "div",
+                        { className: "row-2" },
+                        e("input", {
+                          placeholder: "CTC / Stipend",
+                          value: newStipend,
+                          onChange: function (ev) { setNewStipend(ev.target.value); }
+                        }),
+                        e("input", {
+                          placeholder: "Tags comma-separated (SQL, AI prototyping)",
+                          value: newTags,
+                          onChange: function (ev) { setNewTags(ev.target.value); }
+                        })
+                      ),
+                      e("button", { type: "submit", className: "primary-btn" }, "+ Publish Role")
+                    ),
+                  e(
+                    "div",
+                    { className: "jobs-grid" },
+                    visibleJobs.map(function (j) {
+                      var isApplied = appliedIds.includes(j.id);
+                      return e(
+                        "div",
+                        { key: j.id, className: "card", style: { marginTop: 0 } },
+                        e(
+                          "div",
+                          { className: "row-between" },
+                          e("strong", null, j.title),
+                          e(
+                            "div",
+                            { style: "display:flex;gap:6px;align-items:center" },
+                            e("span", { className: "pill pill-fit" }, j.fit + "% Fit"),
+                            isAdmin &&
+                              e(
+                                "button",
+                                {
+                                  className: "del-btn",
+                                  onClick: function () { deleteJob(j.id); }
+                                },
+                                "×"
+                              )
+                          )
+                        ),
+                        e(
+                          "div",
+                          { className: "muted", style: { marginTop: "4px" } },
+                          j.company + " • " + j.location + " • " + j.stipend
+                        ),
+                        e("p", { style: { fontSize: "13.5px", margin: "10px 0" } }, j.desc),
+                        e(
+                          "div",
+                          { className: "row-between" },
+                          e(
+                            "div",
+                            { className: "pills" },
+                            j.tags.map(function (t) {
+                              return e("span", { key: t, className: "pill pill-ok" }, t);
+                            })
+                          ),
+                          e(
+                            "div",
+                            { className: "tabs" },
+                            e(
+                              "button",
+                              {
+                                className: "ghost-btn",
+                                onClick: function () {
+                                  setJd(j.title + " at " + j.company + ": " + j.desc + " " + j.tags.join(", "));
+                                  setTab("ats");
+                                }
+                              },
+                              "ATS Check"
+                            ),
+                            e(
+                              "button",
+                              {
+                                className: isApplied ? "add-btn" : "primary-btn",
+                                onClick: function () {
+                                  if (!authUser) {
+                                    setAuthRole("aspirant");
+                                    setAuthModal(true);
+                                    return;
+                                  }
+                                  if (!isApplied) setAppliedIds(appliedIds.concat([j.id]));
+                                }
+                              },
+                              isApplied ? "Applied ✓" : "Quick Apply"
+                            )
+                          )
+                        )
+                      );
+                    })
+                  )
+                )
+            ),
+            authModal &&
+              e(
+                "div",
+                { className: "modal-backdrop no-print" },
+                e(
+                  "div",
+                  { className: "modal-card" },
+                  e(
+                    "div",
+                    { className: "row-between", style: { marginBottom: "14px" } },
+                    e("strong", { style: "font-size:17px" }, "Sign in to Aspiraa"),
+                    e(
+                      "button",
+                      { className: "ghost-btn", onClick: function () { setAuthModal(false); } },
+                      "×"
+                    )
+                  ),
+                  e(
+                    "div",
+                    { className: "tabs", style: { marginBottom: "14px" } },
+                    e(
+                      "button",
+                      {
+                        type: "button",
+                        className: "tab-btn" + (authRole === "aspirant" ? " active" : ""),
+                        onClick: function () {
+                          setAuthRole("aspirant");
+                          setLoginError("");
+                        }
+                      },
+                      "Aspirant Login"
+                    ),
+                    e(
+                      "button",
+                      {
+                        type: "button",
+                        className: "tab-btn" + (authRole === "admin" ? " active" : ""),
+                        onClick: function () {
+                          setAuthRole("admin");
+                          setLoginError("");
+                        }
+                      },
+                      "Admin Login"
+                    )
+                  ),
+                  e(
+                    "form",
+                    { onSubmit: handleLoginSubmit },
+                    authRole === "aspirant" &&
+                      e(
+                        "div",
+                        { className: "field" },
+                        e("label", null, "Full Name"),
+                        e("input", {
+                          placeholder: "e.g., Reddy Rahul",
+                          value: loginName,
+                          onChange: function (ev) { setLoginName(ev.target.value); }
+                        })
+                      ),
+                    e(
+                      "div",
+                      { className: "field" },
+                      e("label", null, "Email Address"),
+                      e("input", {
+                        type: "email",
+                        required: true,
+                        placeholder: authRole === "admin" ? "admin@aspiraa.in" : "you@email.com",
+                        value: loginEmail,
+                        onChange: function (ev) { setLoginEmail(ev.target.value); }
+                      })
+                    ),
+                    e(
+                      "div",
+                      { className: "field" },
+                      e("label", null, "Password"),
+                      e("input", {
+                        type: "password",
+                        required: true,
+                        placeholder: "••••••••",
+                        value: loginPass,
+                        onChange: function (ev) { setLoginPass(ev.target.value); }
+                      })
+                    ),
+                    loginError &&
+                      e(
+                        "div",
+                        {
+                          style:
+                            "background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:8px 10px;border-radius:8px;font-size:12px;margin-bottom:10px"
+                        },
+                        loginError
+                      ),
+                    e(
+                      "div",
+                      { className: "row-between", style: { marginTop: "12px" } },
+                      e(
+                        "button",
+                        {
+                          type: "button",
+                          className: "ghost-btn",
+                          onClick: function () {
+                            if (authRole === "admin") {
+                              setLoginEmail("admin@aspiraa.in");
+                              setLoginPass("aspiraa2026");
+                            } else {
+                              setLoginName("Saddala Reddy Rahul");
+                              setLoginEmail("rahulsaddala@gmail.com");
+                              setLoginPass("aspirant123");
+                            }
+                          }
+                        },
+                        "1-Click Demo Fill"
+                      ),
+                      e(
+                        "button",
+                        { type: "submit", className: "primary-btn" },
+                        authRole === "admin" ? "Enter Admin Dashboard" : "Continue as Aspirant"
+                      )
+                    )
+                  )
+                )
+              )
+          );
+        }
+
+        ReactDOM.createRoot(document.getElementById("root")).render(e(App));
+      })();
+    </script>
+  </body>
+</html>
