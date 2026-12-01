@@ -1,9 +1,9 @@
- <!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aspiraa — Multi-Template Resume Studio & Careers Portal</title>
+    <title>Aspiraa — Multi-Template Resume Studio, Memberships & Careers Portal</title>
     <style>
       :root {
         --bg: #f8fafc;
@@ -18,6 +18,7 @@
         --soft-cyan: #ecfeff;
         --soft-amber: #fffbeb;
         --amber-ink: #92400e;
+        --amber-border: #fcd34d;
         --soft-green: #ecfdf5;
         --green-ink: #065f46;
         --danger: #dc2626;
@@ -31,14 +32,37 @@
         background: var(--bg);
         color: var(--ink);
         line-height: 1.55;
+        overflow-x: hidden;
       }
       .container { max-width: 1280px; margin: 0 auto; padding: 0 22px; }
+
+      /* KEYFRAME ANIMATIONS */
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-7px); }
+      }
+      @keyframes floatDelayed {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+      }
+      @keyframes pulseRing {
+        0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.45); }
+        70% { box-shadow: 0 0 0 8px rgba(6, 182, 212, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+      }
+      @keyframes fadeSlideUp {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .anim-fade-up { animation: fadeSlideUp 0.45s ease both; }
+      .anim-float { animation: floatSlow 5.5s ease-in-out infinite; }
+      .anim-float-alt { animation: floatDelayed 6.5s ease-in-out infinite 0.8s; }
 
       /* NAVBAR */
       header {
         position: sticky; top: 0; z-index: 40;
         background: rgba(255, 255, 255, 0.94);
-        backdrop-filter: blur(10px);
+        backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--line);
       }
       .nav-inner {
@@ -54,7 +78,9 @@
         background: linear-gradient(135deg, var(--primary), var(--cyan));
         color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 900;
         box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+        transition: transform 0.2s ease;
       }
+      .brand:hover .logo { transform: rotate(-4deg) scale(1.04); }
       .badge {
         font-size: 11px; padding: 2px 9px; border-radius: 999px; font-weight: 700;
         background: var(--soft-sky); color: var(--primary-dark); border: 1px solid #bae6fd;
@@ -62,11 +88,15 @@
       .badge-admin {
         background: var(--soft-cyan); color: #0e7490; border-color: #a5f3fc;
       }
+      .badge-gold {
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        color: #92400e; border: 1px solid #f59e0b;
+      }
       .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
       .tab-btn {
         border: 1px solid transparent; background: transparent; color: var(--muted);
         padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
-        transition: all 0.15s ease;
+        transition: all 0.16s ease;
       }
       .tab-btn:hover { background: #f1f5f9; color: var(--ink); }
       .tab-btn.active {
@@ -79,19 +109,30 @@
         color: #ffffff; border: none; border-radius: 10px;
         padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
         box-shadow: 0 4px 14px rgba(2, 132, 199, 0.22);
-        text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-        transition: transform 0.12s ease, box-shadow 0.12s ease;
+        text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
       }
-      .primary-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(2, 132, 199, 0.3); }
+      .primary-btn:hover { transform: translateY(-1.5px); box-shadow: 0 7px 20px rgba(2, 132, 199, 0.32); }
+      .gold-btn {
+        background: linear-gradient(135deg, #d97706, #f59e0b);
+        color: #ffffff; border: none; border-radius: 10px;
+        padding: 10px 18px; font-size: 13.5px; font-weight: 800; cursor: pointer;
+        box-shadow: 0 6px 18px rgba(217, 119, 6, 0.25);
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .gold-btn:hover { transform: translateY(-1.5px); box-shadow: 0 9px 24px rgba(217, 119, 6, 0.34); }
       .ghost-btn {
         background: #ffffff; color: var(--ink); border: 1px solid #cbd5e1; border-radius: 10px;
         padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-        text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+        text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        transition: all 0.15s ease;
       }
-      .ghost-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+      .ghost-btn:hover { background: #f8fafc; border-color: #94a3b8; transform: translateY(-1px); }
       .add-btn {
         background: var(--soft-sky); color: var(--primary-dark); border: 1px solid #bae6fd;
         border-radius: 8px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+        transition: background 0.15s ease;
       }
       .add-btn:hover { background: #e0f2fe; }
       .del-btn {
@@ -103,23 +144,28 @@
       /* LANDING HERO */
       .landing-hero {
         position: relative;
-        background:
-          radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.12), transparent 40%),
-          radial-gradient(circle at 10% 80%, rgba(2, 132, 199, 0.08), transparent 45%),
-          #ffffff;
+        background-color: #ffffff;
+        background-image:
+          radial-gradient(circle at 86% 14%, rgba(6, 182, 212, 0.14), transparent 38%),
+          radial-gradient(circle at 8% 85%, rgba(2, 132, 199, 0.10), transparent 42%),
+          linear-gradient(to right, rgba(226, 232, 240, 0.38) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(226, 232, 240, 0.38) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
         border-bottom: 1px solid var(--line);
-        padding: 56px 0 64px;
+        padding: 54px 0 64px;
       }
-      .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: center; }
+      .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; }
       @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
       .pill-eyebrow {
         display: inline-flex; align-items: center; gap: 8px;
         font-size: 12px; font-weight: 700; color: var(--primary-dark);
-        background: var(--soft-sky); border: 1px solid #bae6fd;
+        background: #ffffff; border: 1px solid #bae6fd;
         padding: 5px 13px; border-radius: 999px; margin-bottom: 16px;
+        box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08);
       }
       .dot-pulse {
         width: 8px; height: 8px; border-radius: 50%; background: var(--cyan);
+        animation: pulseRing 2s infinite;
       }
       .hero-title {
         margin: 0 0 14px; font-size: 40px; line-height: 1.14; letter-spacing: -0.025em; font-weight: 900;
@@ -135,16 +181,29 @@
       }
       .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
       .trust-strip {
-        display: flex; gap: 22px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--line);
+        display: flex; gap: 24px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--line);
         font-size: 12.5px; color: var(--muted);
       }
       .trust-strip strong { color: var(--ink); font-size: 15px; display: block; }
 
-      /* HERO INTERACTIVE MOCKUP CARD */
+      /* HERO VISUAL STAGE */
+      .hero-visual-wrap { position: relative; }
       .hero-showcase {
-        background: #ffffff; border: 1px solid #cbd5e1; border-radius: 20px;
-        padding: 20px; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+        background: #ffffff; border: 1px solid #cbd5e1; border-radius: 22px;
+        padding: 20px; box-shadow: 0 24px 50px rgba(15, 23, 42, 0.09);
       }
+      .floating-chip {
+        position: absolute;
+        background: #ffffff;
+        border: 1px solid #bae6fd;
+        border-radius: 14px;
+        padding: 9px 13px;
+        box-shadow: 0 10px 25px rgba(2, 132, 199, 0.14);
+        display: flex; align-items: center; gap: 9px;
+        font-size: 12px; font-weight: 700; color: var(--ink);
+        z-index: 5;
+      }
+      @media (max-width: 600px) { .floating-chip { display: none; } }
       .mock-topbar {
         display: flex; justify-content: space-between; align-items: center;
         padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
@@ -160,25 +219,122 @@
       .mock-bar { height: 7px; width: 92%; background: #cbd5e1; border-radius: 4px; margin-bottom: 5px; }
 
       /* SECTIONS ON HOME */
-      .section-block { padding: 48px 0; }
-      .section-head-center { text-align: center; max-width: 660px; margin: 0 auto 30px; }
-      .section-head-center h2 { margin: 0 0 8px; font-size: 26px; font-weight: 800; }
-      .section-head-center p { margin: 0; color: var(--muted); font-size: 14.5px; }
+      .section-block { padding: 52px 0; }
+      .section-head-center { text-align: center; max-width: 680px; margin: 0 auto 32px; }
+      .section-head-center h2 { margin: 8px 0; font-size: 28px; font-weight: 850; letter-spacing: -0.02em; }
+      .section-head-center p { margin: 0; color: var(--muted); font-size: 15px; }
 
+      /* MEMBERSHIPS SECTION */
+      .membership-band {
+        background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 58px 0;
+      }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        max-width: 920px;
+        margin: 0 auto;
+        align-items: stretch;
+      }
+      @media (max-width: 780px) { .pricing-grid { grid-template-columns: 1fr; } }
+      .plan-card {
+        position: relative;
+        background: #ffffff;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 22px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      }
+      .plan-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 36px rgba(2, 132, 199, 0.12);
+        border-color: var(--primary);
+      }
+      .plan-card-gold {
+        background: linear-gradient(165deg, #ffffff 0%, #fffbeb 55%, #fef3c7 100%);
+        border: 2px solid #f59e0b;
+        box-shadow: 0 14px 34px rgba(217, 119, 6, 0.14);
+      }
+      .plan-card-gold:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 44px rgba(217, 119, 6, 0.22);
+        border-color: #d97706;
+      }
+      .plan-price {
+        font-size: 38px;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        line-height: 1.1;
+        margin: 10px 0 4px;
+      }
+      .plan-list {
+        list-style: none;
+        padding: 0;
+        margin: 16px 0 0;
+        display: grid;
+        gap: 11px;
+      }
+      .plan-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+        color: #1e293b;
+      }
+      .check-circle {
+        flex-shrink: 0;
+        width: 20px; height: 20px; border-radius: 50%;
+        background: var(--soft-sky); color: var(--primary-dark); border: 1px solid #bae6fd;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 11.5px; font-weight: 900; margin-top: 2px;
+      }
+      .check-circle-gold {
+        background: #fef3c7; color: #b45309; border-color: #fcd34d;
+      }
+      .gold-extra-pill {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: #92400e;
+        background: rgba(251, 191, 36, 0.28);
+        padding: 2px 8px;
+        border-radius: 6px;
+        margin-left: 6px;
+      }
+      .membership-closing {
+        text-align: center;
+        margin-top: 28px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #334155;
+      }
+
+      /* 5 STYLES GALLERY */
       .styles-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
       @media (max-width: 1050px) { .styles-grid { grid-template-columns: repeat(3, 1fr); } }
       @media (max-width: 640px) { .styles-grid { grid-template-columns: 1fr; } }
       .style-card {
         background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
         padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-        transition: all 0.16s ease;
+        transition: all 0.18s ease;
       }
       .style-card:hover {
-        border-color: var(--primary); transform: translateY(-3px);
-        box-shadow: 0 12px 24px rgba(2, 132, 199, 0.1);
+        border-color: var(--primary); transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(2, 132, 199, 0.11);
       }
       .style-thumb {
-        height: 110px; border-radius: 10px; border: 1px solid #e2e8f0; padding: 10px;
+        height: 112px; border-radius: 10px; border: 1px solid #e2e8f0; padding: 10px;
         background: #ffffff; overflow: hidden;
       }
 
@@ -186,23 +342,21 @@
       .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: stretch; }
       @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
       .about-card {
-        background: #ffffff; border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+        background: #ffffff; border: 1px solid var(--line); border-radius: 20px; padding: 28px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
       }
       .value-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
       @media (max-width: 560px) { .value-grid { grid-template-columns: 1fr; } }
       .value-item {
-        background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+        background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 13px;
+        transition: border-color 0.15s ease;
       }
+      .value-item:hover { border-color: #bae6fd; }
       .founder-card {
         background: linear-gradient(160deg, #ffffff 0%, #f0f9ff 100%);
-        border: 1px solid #bae6fd; border-radius: 18px; padding: 26px;
+        border: 1px solid #bae6fd; border-radius: 20px; padding: 28px;
         display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-      }
-      .founder-avatar {
-        width: 58px; height: 58px; border-radius: 16px;
-        background: linear-gradient(135deg, var(--primary), var(--cyan));
-        color: #ffffff; font-size: 22px; font-weight: 900;
-        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 8px 24px rgba(2, 132, 199, 0.07);
       }
 
       /* WORKSPACE / APP TABS */
@@ -271,17 +425,20 @@
       .job-card {
         background: var(--card); border: 1px solid var(--line); border-radius: 16px;
         padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
       }
+      .job-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06); }
 
       /* MODAL */
       .modal-backdrop {
         position: fixed; inset: 0; z-index: 50;
-        background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px);
+        background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(4px);
         display: flex; align-items: center; justify-content: center; padding: 16px;
+        animation: fadeSlideUp 0.2s ease both;
       }
       .modal-card {
-        background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
-        max-width: 480px; width: 100%; padding: 22px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+        background: #ffffff; border: 1px solid var(--line); border-radius: 20px;
+        max-width: 500px; width: 100%; padding: 24px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
         max-height: 90vh; overflow-y: auto;
       }
 
@@ -304,7 +461,7 @@
       .r-ul li { margin-bottom: 2px; font-size: 9.6pt; line-height: 1.24; }
       .r-skills p { margin: 2.5px 0; font-size: 9.6pt; }
 
-      /* STYLE 1: JAKE'S CLASSIC (SERIF) */
+      /* STYLE 1: JAKE'S CLASSIC */
       .tpl-jakes { font-family: "Times New Roman", Times, Georgia, serif; color: #000000; }
       .tpl-jakes .r-head { text-align: center; margin-bottom: 8px; }
       .tpl-jakes .r-name { font-size: 21pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
@@ -318,11 +475,9 @@
       .tpl-jakes .r-title { font-weight: 700; }
       .tpl-jakes .r-sub { font-style: italic; font-size: 9.6pt; }
 
-      /* STYLE 2: MODERN TECH (SANS + CYAN ACCENT) */
+      /* STYLE 2: MODERN TECH */
       .tpl-modern { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-      .tpl-modern .r-head {
-        border-left: 4px solid #0284c7; padding-left: 12px; margin-bottom: 12px;
-      }
+      .tpl-modern .r-head { border-left: 4px solid #0284c7; padding-left: 12px; margin-bottom: 12px; }
       .tpl-modern .r-name { font-size: 20pt; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; }
       .tpl-modern .r-contact { font-size: 9.2pt; color: #475569; margin-top: 3px; }
       .tpl-modern .r-contact a { color: #0284c7; text-decoration: none; font-weight: 600; }
@@ -334,11 +489,9 @@
       .tpl-modern .r-title { font-weight: 700; color: #0f172a; }
       .tpl-modern .r-sub { color: #475569; font-weight: 500; font-size: 9.4pt; }
 
-      /* STYLE 3: EXECUTIVE MINIMAL (CENTERED EDITORIAL) */
+      /* STYLE 3: EXECUTIVE MINIMAL */
       .tpl-executive { font-family: Georgia, "Times New Roman", serif; color: #1e293b; }
-      .tpl-executive .r-head {
-        text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px;
-      }
+      .tpl-executive .r-head { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px; }
       .tpl-executive .r-name { font-size: 20pt; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
       .tpl-executive .r-contact { font-size: 9.2pt; color: #475569; margin-top: 4px; }
       .tpl-executive .r-contact a { color: #1e293b; text-decoration: none; }
@@ -442,7 +595,54 @@
         var HERO_PHRASES = [
           "Resumes That Clear Every ATS.",
           "5 Recruiter-Tested Templates.",
-          "Curated Off-Campus Careers."
+          "Curated Career Opportunities."
+        ];
+
+        // EASY-TO-UPDATE MEMBERSHIP CONFIG
+        var MEMBERSHIP_PLANS = [
+          {
+            id: "plus",
+            tier: "plus",
+            icon: "🟦",
+            name: "Aspiraa Plus",
+            price: "₹199",
+            cadence: "per month",
+            badge: null,
+            cta: "Explore Plus",
+            summary:
+              "Designed for active job seekers who want curated opportunities, direct recruiter visibility, and polished profile positioning.",
+            benefits: [
+              { text: "Curated job openings and referral forms", isGoldExtra: false },
+              { text: "Recruiter and hiring contacts", isGoldExtra: false },
+              { text: "Exclusive job updates", isGoldExtra: false },
+              { text: "Free Resume and LinkedIn optimisation sessions", isGoldExtra: false }
+            ],
+            highlights: [
+              "Access curated openings and referral pathways in one place",
+              "Get practical feedback on your resume and LinkedIn profile"
+            ]
+          },
+          {
+            id: "gold",
+            tier: "gold",
+            icon: "🥇",
+            name: "Aspiraa Gold",
+            price: "₹299",
+            cadence: "per month",
+            badge: "Premium Membership",
+            cta: "Explore Gold",
+            summary:
+              "Built for candidates preparing for upcoming interviews who want everything in Aspiraa Plus paired with monthly mock interview practice.",
+            benefits: [
+              { text: "Everything included in Aspiraa Plus", isGoldExtra: false },
+              { text: "One mock interview every month", isGoldExtra: true },
+              { text: "Personalised interview feedback", isGoldExtra: true }
+            ],
+            highlights: [
+              "Includes every Aspiraa Plus resource and optimisation session",
+              "Adds structured monthly 1-on-1 mock interview practice with personalised feedback"
+            ]
+          }
         ];
 
         var TEMPLATE_OPTIONS = [
@@ -763,8 +963,63 @@
           );
         }
 
+        // BESPOKE VECTOR ILLUSTRATIONS (ZERO BROKEN IMAGES)
+        function renderCareerIllustration() {
+          return e(
+            "svg",
+            {
+              viewBox: "0 0 320 150",
+              style: { width: "100%", height: "140px", borderRadius: "12px", background: "#f0f9ff", border: "1px solid #bae6fd", display: "block" },
+              role: "img",
+              "aria-label": "Career growth illustration"
+            },
+            e("defs", null,
+              e("linearGradient", { id: "skyGrad", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+                e("stop", { offset: "0%", stopColor: "#0284c7" }),
+                e("stop", { offset: "100%", stopColor: "#06b6d4" })
+              )
+            ),
+            e("circle", { cx: "270", cy: "30", r: "42", fill: "#bae6fd", opacity: "0.45" }),
+            e("circle", { cx: "45", cy: "125", r: "34", fill: "#a5f3fc", opacity: "0.4" }),
+            e("rect", { x: "26", y: "24", width: "110", height: "102", rx: "10", fill: "#ffffff", stroke: "#bae6fd", strokeWidth: "1.5" }),
+            e("rect", { x: "38", y: "38", width: "54", height: "8", rx: "4", fill: "#0284c7" }),
+            e("rect", { x: "38", y: "54", width: "84", height: "6", rx: "3", fill: "#cbd5e1" }),
+            e("rect", { x: "38", y: "66", width: "72", height: "6", rx: "3", fill: "#cbd5e1" }),
+            e("rect", { x: "38", y: "84", width: "44", height: "26", rx: "6", fill: "#ecfeff", stroke: "#06b6d4" }),
+            e("text", { x: "60", y: "101", textAnchor: "middle", fontSize: "10", fontWeight: "800", fill: "#0369a1" }, "94%"),
+            e("path", { d: "M156 112 L195 82 L228 94 L276 46", fill: "none", stroke: "url(#skyGrad)", strokeWidth: "4", strokeLinecap: "round", strokeLinejoin: "round" }),
+            e("circle", { cx: "195", cy: "82", r: "5", fill: "#0284c7" }),
+            e("circle", { cx: "228", cy: "94", r: "5", fill: "#0ea5e9" }),
+            e("circle", { cx: "276", cy: "46", r: "7", fill: "#06b6d4" }),
+            e("rect", { x: "162", y: "22", width: "92", height: "24", rx: "12", fill: "#ffffff", stroke: "#bae6fd" }),
+            e("text", { x: "208", y: "37", textAnchor: "middle", fontSize: "10", fontWeight: "700", fill: "#0369a1" }, "Interview Ready")
+          );
+        }
+
+        function renderFounderPortraitSvg() {
+          return e(
+            "svg",
+            {
+              viewBox: "0 0 80 80",
+              style: { width: "68px", height: "68px", borderRadius: "18px", flexShrink: 0, boxShadow: "0 8px 18px rgba(2, 132, 199, 0.22)" },
+              role: "img",
+              "aria-label": "Founder illustration"
+            },
+            e("defs", null,
+              e("linearGradient", { id: "fGrad", x1: "0%", y1: "0%", x2: "100%", y2: "100%" },
+                e("stop", { offset: "0%", stopColor: "#0284c7" }),
+                e("stop", { offset: "100%", stopColor: "#06b6d4" })
+              )
+            ),
+            e("rect", { width: "80", height: "80", rx: "18", fill: "url(#fGrad)" }),
+            e("circle", { cx: "40", cy: "31", r: "14", fill: "#ffffff" }),
+            e("path", { d: "M18 68 C18 52, 62 52, 62 68", fill: "#ffffff" }),
+            e("circle", { cx: "62", cy: "62", r: "10", fill: "#0f172a" }),
+            e("text", { x: "62", y: "66", textAnchor: "middle", fontSize: "9", fontWeight: "800", fill: "#38bdf8" }, "in")
+          );
+        }
+
         function App() {
-          // Opens on "home" hero landing page first!
           var tabState = useState("home");
           var tab = tabState[0];
           var setTab = tabState[1];
@@ -772,6 +1027,10 @@
           var templateStyleState = useState("jakes");
           var templateStyle = templateStyleState[0];
           var setTemplateStyle = templateStyleState[1];
+
+          var selectedPlanModalState = useState(null);
+          var selectedPlanModal = selectedPlanModalState[0];
+          var setSelectedPlanModal = selectedPlanModalState[1];
 
           var pIdxState = useState(0);
           var pIdx = pIdxState[0];
@@ -783,7 +1042,7 @@
 
           var resumeState = useState(function () {
             try {
-              var saved = localStorage.getItem("aspiraa_resume_v4");
+              var saved = localStorage.getItem("aspiraa_resume_v5");
               return saved ? JSON.parse(saved) : INITIAL_RESUME;
             } catch (_) {
               return INITIAL_RESUME;
@@ -802,7 +1061,7 @@
 
           var authUserState = useState(function () {
             try {
-              var u = localStorage.getItem("aspiraa_user_v4");
+              var u = localStorage.getItem("aspiraa_user_v5");
               return u ? JSON.parse(u) : null;
             } catch (_) {
               return null;
@@ -899,7 +1158,7 @@
 
           useEffect(function () {
             try {
-              localStorage.setItem("aspiraa_resume_v4", JSON.stringify(resume));
+              localStorage.setItem("aspiraa_resume_v5", JSON.stringify(resume));
             } catch (_) {}
           }, [resume]);
 
@@ -917,6 +1176,19 @@
             }, 52);
             return function () { clearTimeout(t); };
           }, [cIdx, pIdx]);
+
+          function jumpToMemberships() {
+            if (tab !== "home") {
+              setTab("home");
+              setTimeout(function () {
+                var el = document.getElementById("memberships-section");
+                if (el) el.scrollIntoView({ behavior: "smooth" });
+              }, 60);
+            } else {
+              var el2 = document.getElementById("memberships-section");
+              if (el2) el2.scrollIntoView({ behavior: "smooth" });
+            }
+          }
 
           function updateHeader(key, val) {
             setResume(function (prev) {
@@ -1034,7 +1306,7 @@
               if (loginEmail.trim().toLowerCase() === "admin@aspiraa.example" && loginPass === "aspiraa2026") {
                 var adminObj = { role: "admin", name: "Portal Admin", email: "admin@aspiraa.example" };
                 setAuthUser(adminObj);
-                localStorage.setItem("aspiraa_user_v4", JSON.stringify(adminObj));
+                localStorage.setItem("aspiraa_user_v5", JSON.stringify(adminObj));
                 setAuthModal(false);
               } else {
                 setLoginError("Invalid admin credentials. Click 1-Click Demo Fill below.");
@@ -1050,14 +1322,14 @@
                 email: loginEmail.trim()
               };
               setAuthUser(aspObj);
-              localStorage.setItem("aspiraa_user_v4", JSON.stringify(aspObj));
+              localStorage.setItem("aspiraa_user_v5", JSON.stringify(aspObj));
               setAuthModal(false);
             }
           }
 
           function logoutUser() {
             setAuthUser(null);
-            localStorage.removeItem("aspiraa_user_v4");
+            localStorage.removeItem("aspiraa_user_v5");
           }
 
           var compiledResumeText = useMemo(function () {
@@ -1395,7 +1667,7 @@
                         { className: "badge " + (isAdmin ? "badge-admin" : "") },
                         isAdmin ? "Admin: " + authUser.name : "Aspirant: " + authUser.name
                       )
-                    : e("span", { className: "badge" }, "Career Launchpad")
+                    : e("span", { className: "badge" }, "Career Community")
                 ),
                 e(
                   "div",
@@ -1432,6 +1704,14 @@
                     },
                     "ATS Scorer (" + analysis.score + ")"
                   ),
+                  e(
+                    "button",
+                    {
+                      className: "tab-btn",
+                      onClick: jumpToMemberships
+                    },
+                    "Memberships"
+                  ),
                   authUser
                     ? e("button", { className: "del-btn", onClick: logoutUser }, "Logout")
                     : e(
@@ -1450,12 +1730,12 @@
             ),
 
             // =================================================================
-            // VIEW 1: LANDING HOME (HERO + 5 STYLES + ABOUT US + MEET THE FOUNDER)
+            // VIEW 1: LANDING HOME (HERO + MEMBERSHIPS + 5 STYLES + ABOUT + FOUNDER)
             // =================================================================
             tab === "home" &&
               e(
                 "div",
-                null,
+                { className: "anim-fade-up" },
                 // HERO SECTION
                 e(
                   "section",
@@ -1470,7 +1750,7 @@
                         "div",
                         { className: "pill-eyebrow" },
                         e("span", { className: "dot-pulse" }),
-                        "5 Resume Styles • Live ATS Diagnostics • Careers Portal"
+                        "5 Resume Styles • Curated Memberships • Careers Portal"
                       ),
                       e(
                         "h1",
@@ -1481,7 +1761,7 @@
                       e(
                         "p",
                         { className: "hero-sub" },
-                        "Switch seamlessly between Jake's Classic, Modern Tech, Executive Minimal, Two-Column Split, and Academic templates—then match your resume against live roles on our Careers board."
+                        "Switch seamlessly between Jake's Classic, Modern Tech, Executive Minimal, Two-Column Split, and Academic templates—then pair your resume with Aspiraa's dedicated career community."
                       ),
                       e(
                         "div",
@@ -1498,60 +1778,195 @@
                           "button",
                           {
                             className: "ghost-btn",
+                            onClick: jumpToMemberships
+                          },
+                          "View Memberships"
+                        ),
+                        e(
+                          "button",
+                          {
+                            className: "ghost-btn",
                             onClick: function () { setTab("careers"); }
                           },
-                          "Explore Open Roles (" + jobs.length + ")"
+                          "Explore Careers (" + jobs.length + ")"
                         )
                       ),
                       e(
                         "div",
                         { className: "trust-strip" },
                         e("div", null, e("strong", null, "5 Styles"), "1-click template switching"),
-                        e("div", null, e("strong", null, "LaTeX + PDF"), "Clean single-page export"),
-                        e("div", null, e("strong", null, "Role Access"), "Aspirant & Admin portals")
+                        e("div", null, e("strong", null, "Plus & Gold"), "Structured career support"),
+                        e("div", null, e("strong", null, "LaTeX + PDF"), "Clean single-page export")
                       )
                     ),
-                    // INTERACTIVE HERO PREVIEW CARD
+                    // INTERACTIVE HERO VISUAL STAGE
                     e(
                       "div",
-                      { className: "hero-showcase" },
+                      { className: "hero-visual-wrap" },
                       e(
                         "div",
-                        { className: "mock-topbar" },
+                        {
+                          className: "floating-chip anim-float",
+                          style: { top: "-16px", right: "18px" }
+                        },
+                        e("span", { style: { color: "#0284c7", fontSize: "15px" } }, "✦"),
+                        e("span", null, "ATS Score: " + analysis.score + "/100")
+                      ),
+                      e(
+                        "div",
+                        {
+                          className: "floating-chip anim-float-alt",
+                          style: { bottom: "-14px", left: "16px" }
+                        },
+                        e("span", { style: { color: "#d97706", fontSize: "15px" } }, "🥇"),
+                        e("span", null, "Plus & Gold Tiers Live")
+                      ),
+                      e(
+                        "div",
+                        { className: "hero-showcase" },
                         e(
                           "div",
-                          { className: "mock-dots" },
-                          e("span", { className: "mock-dot", style: { background: "#f87171" } }),
-                          e("span", { className: "mock-dot", style: { background: "#fbbf24" } }),
-                          e("span", { className: "mock-dot", style: { background: "#34d399" } })
+                          { className: "mock-topbar" },
+                          e(
+                            "div",
+                            { className: "mock-dots" },
+                            e("span", { className: "mock-dot", style: { background: "#f87171" } }),
+                            e("span", { className: "mock-dot", style: { background: "#fbbf24" } }),
+                            e("span", { className: "mock-dot", style: { background: "#34d399" } })
+                          ),
+                          e("span", { className: "badge" }, "Live Studio Preview")
                         ),
-                        e("span", { className: "badge" }, "Live ATS Score: " + analysis.score + "/100")
-                      ),
-                      e(
-                        "div",
-                        { className: "mock-preview-box" },
-                        e("div", { className: "mock-line-lg" }),
-                        e("div", { className: "mock-line-sm" }),
-                        e("div", { className: "mock-sec" }),
-                        e("div", { className: "mock-bar" }),
-                        e("div", { className: "mock-bar", style: { width: "84%" } }),
-                        e("div", { className: "mock-sec" }),
-                        e("div", { className: "mock-bar", style: { width: "95%" } }),
-                        e("div", { className: "mock-bar", style: { width: "76%" } })
-                      ),
-                      e(
-                        "div",
-                        { className: "row-between", style: { marginTop: "14px" } },
-                        e("span", { className: "muted" }, "Ready to customize every section?"),
+                        renderCareerIllustration(),
                         e(
-                          "button",
-                          {
-                            className: "add-btn",
-                            onClick: function () { setTab("builder"); }
-                          },
-                          "Edit Template"
+                          "div",
+                          { className: "mock-preview-box", style: { marginTop: "12px" } },
+                          e("div", { className: "mock-line-lg" }),
+                          e("div", { className: "mock-line-sm" }),
+                          e("div", { className: "mock-sec" }),
+                          e("div", { className: "mock-bar" }),
+                          e("div", { className: "mock-bar", style: { width: "84%" } })
+                        ),
+                        e(
+                          "div",
+                          { className: "row-between", style: { marginTop: "14px" } },
+                          e("span", { className: "muted" }, "Customize sections in real time"),
+                          e(
+                            "button",
+                            {
+                              className: "add-btn",
+                              onClick: function () { setTab("builder"); }
+                            },
+                            "Open Editor"
+                          )
                         )
                       )
+                    )
+                  )
+                ),
+
+                // =============================================================
+                // DEDICATED MEMBERSHIPS SECTION
+                // =============================================================
+                e(
+                  "section",
+                  { id: "memberships-section", className: "membership-band" },
+                  e(
+                    "div",
+                    { className: "container" },
+                    e(
+                      "div",
+                      { className: "section-head-center" },
+                      e("span", { className: "badge" }, "Aspiraa Memberships"),
+                      e("h2", null, "Choose Your Aspiraa Membership"),
+                      e(
+                        "p",
+                        null,
+                        "A dedicated career community designed to bring you closer to opportunities and help you grow professionally."
+                      )
+                    ),
+                    e(
+                      "div",
+                      { className: "pricing-grid" },
+                      MEMBERSHIP_PLANS.map(function (plan) {
+                        var isGold = plan.tier === "gold";
+                        return e(
+                          "div",
+                          {
+                            key: plan.id,
+                            className: "plan-card" + (isGold ? " plan-card-gold" : "")
+                          },
+                          e(
+                            "div",
+                            null,
+                            e(
+                              "div",
+                              { className: "row-between" },
+                              e(
+                                "div",
+                                { style: { display: "flex", alignItems: "center", gap: "8px" } },
+                                e("span", { style: { fontSize: "20px" } }, plan.icon),
+                                e("strong", { style: { fontSize: "19px" } }, plan.name)
+                              ),
+                              plan.badge
+                                ? e("span", { className: "badge badge-gold" }, plan.badge)
+                                : e("span", { className: "badge" }, "Community Access")
+                            ),
+                            e(
+                              "div",
+                              { className: "plan-price" },
+                              plan.price
+                            ),
+                            e(
+                              "p",
+                              { className: "muted", style: { margin: "4px 0 0", fontSize: "13.5px" } },
+                              plan.summary
+                            ),
+                            e(
+                              "ul",
+                              { className: "plan-list" },
+                              plan.benefits.map(function (b, idx) {
+                                return e(
+                                  "li",
+                                  { key: idx },
+                                  e(
+                                    "span",
+                                    { className: "check-circle" + (isGold ? " check-circle-gold" : "") },
+                                    "✓"
+                                  ),
+                                  e(
+                                    "span",
+                                    null,
+                                    e(
+                                      "strong",
+                                      { style: { fontWeight: b.isGoldExtra ? 700 : 500 } },
+                                      b.text
+                                    ),
+                                    b.isGoldExtra && e("span", { className: "gold-extra-pill" }, "Gold Exclusive")
+                                  )
+                                );
+                              })
+                            )
+                          ),
+                          e(
+                            "div",
+                            { style: { paddingTop: "8px" } },
+                            e(
+                              "button",
+                              {
+                                className: isGold ? "gold-btn" : "primary-btn",
+                                style: { width: "100%", padding: "11px 16px" },
+                                onClick: function () { setSelectedPlanModal(plan); }
+                              },
+                              plan.cta + " →"
+                            )
+                          )
+                        );
+                      })
+                    ),
+                    e(
+                      "p",
+                      { className: "membership-closing" },
+                      "Two membership options. One goal: helping you move forward in your career."
                     )
                   )
                 ),
@@ -1563,6 +1978,7 @@
                   e(
                     "div",
                     { className: "section-head-center" },
+                    e("span", { className: "badge" }, "Multi-Format Engine"),
                     e("h2", null, "5 Recruiter-Tested Resume Styles"),
                     e(
                       "p",
@@ -1642,7 +2058,7 @@
                           "button",
                           {
                             className: "add-btn",
-                            style: { width: "100%", justifyContent: "center" },
+                            style: { width: "100%" },
                             onClick: function () {
                               setTemplateStyle(tpl.id);
                               setTab("builder");
@@ -1671,7 +2087,7 @@
                       e(
                         "p",
                         { className: "muted", style: { fontSize: "14px", margin: "0 0 12px" } },
-                        "Aspiraa brings clean typography, transparent ATS keyword diagnostics, and curated off-campus roles into one fast workspace—so candidates spend less time fighting broken formatting and more time shipping proof of work."
+                        "Aspiraa brings clean typography, transparent ATS keyword diagnostics, curated roles, and structured community memberships into one fast workspace—so candidates spend less time fighting broken formatting and more time preparing for real opportunities."
                       ),
                       e(
                         "div",
@@ -1697,8 +2113,8 @@
                         e(
                           "div",
                           { className: "value-item" },
-                          e("strong", { style: { fontSize: "13.5px" } }, "Curated Opportunity Drops"),
-                          e("p", { className: "muted", style: { fontSize: "12.5px", margin: "4px 0 0" } }, "Filter product, engineering, and analytics roles with instant fit scores.")
+                          e("strong", { style: { fontSize: "13.5px" } }, "Community & Mentorship"),
+                          e("p", { className: "muted", style: { fontSize: "12.5px", margin: "4px 0 0" } }, "Plus and Gold tiers bring curated job updates, profile reviews, and mock interviews.")
                         )
                       )
                     ),
@@ -1714,7 +2130,7 @@
                         e(
                           "div",
                           { style: { display: "flex", alignItems: "center", gap: "14px", marginTop: "14px" } },
-                          e("div", { className: "founder-avatar" }, "RR"),
+                          renderFounderPortraitSvg(),
                           e(
                             "div",
                             null,
@@ -1725,7 +2141,7 @@
                         e(
                           "p",
                           { style: { fontSize: "13.5px", color: "#334155", margin: "14px 0 10px" } },
-                          "\"Strong candidates get filtered out every day simply because their resumes bury quantified impact or fail basic parser checks. I built Aspiraa so every aspirant has fast access to recruiter-grade templates, clear feedback, and direct career opportunities.\""
+                          "\"Strong candidates get filtered out every day simply because their resumes bury quantified impact or they lack structured interview preparation. I built Aspiraa so every aspirant has fast access to recruiter-grade templates, clear feedback, and direct career opportunities.\""
                         ),
                         e(
                           "p",
@@ -1766,8 +2182,7 @@
             tab === "builder" &&
               e(
                 "main",
-                { className: "container" },
-                // 5 TEMPLATE SWITCHER BAR
+                { className: "container anim-fade-up" },
                 e(
                   "div",
                   { className: "tpl-bar no-print" },
@@ -2268,7 +2683,7 @@
             tab === "careers" &&
               e(
                 "main",
-                { className: "container" },
+                { className: "container anim-fade-up" },
                 e(
                   "div",
                   { className: "card" },
@@ -2528,7 +2943,7 @@
             tab === "ats" &&
               e(
                 "main",
-                { className: "container" },
+                { className: "container anim-fade-up" },
                 e(
                   "div",
                   { className: "grid-2" },
@@ -2597,6 +3012,129 @@
                       analysis.matched.slice(0, 12).map(function (m) {
                         return e("span", { key: m, className: "pill pill-ok" }, "✓ " + m);
                       })
+                    )
+                  )
+                )
+              ),
+
+            // =================================================================
+            // INTERNAL MEMBERSHIP DETAILS MODAL (NO EXTERNAL LINKS OR GATEWAYS)
+            // =================================================================
+            selectedPlanModal &&
+              e(
+                "div",
+                {
+                  className: "modal-backdrop no-print",
+                  onClick: function (ev) {
+                    if (ev.target === ev.currentTarget) setSelectedPlanModal(null);
+                  }
+                },
+                e(
+                  "div",
+                  {
+                    className: "modal-card",
+                    style:
+                      selectedPlanModal.tier === "gold"
+                        ? { borderColor: "#f59e0b", background: "linear-gradient(180deg, #fffbeb 0%, #ffffff 42%)" }
+                        : {}
+                  },
+                  e(
+                    "div",
+                    { className: "row-between", style: { marginBottom: "10px" } },
+                    e(
+                      "div",
+                      { style: { display: "flex", alignItems: "center", gap: "8px" } },
+                      e("span", { style: { fontSize: "22px" } }, selectedPlanModal.icon),
+                      e("strong", { style: { fontSize: "20px" } }, selectedPlanModal.name)
+                    ),
+                    e(
+                      "button",
+                      { className: "ghost-btn", onClick: function () { setSelectedPlanModal(null); } },
+                      "×"
+                    )
+                  ),
+                  selectedPlanModal.badge &&
+                    e(
+                      "div",
+                      { style: { marginBottom: "8px" } },
+                      e("span", { className: "badge badge-gold" }, selectedPlanModal.badge)
+                    ),
+                  e(
+                    "div",
+                    { style: { fontSize: "34px", fontWeight: 900, margin: "4px 0 8px" } },
+                    selectedPlanModal.price
+                  ),
+                  e(
+                    "p",
+                    { className: "muted", style: { fontSize: "13.5px", margin: "0 0 14px" } },
+                    selectedPlanModal.summary
+                  ),
+                  e("label", null, "Included Membership Benefits"),
+                  e(
+                    "ul",
+                    { className: "plan-list", style: { marginTop: "8px", marginBottom: "16px" } },
+                    selectedPlanModal.benefits.map(function (b, idx) {
+                      return e(
+                        "li",
+                        { key: idx },
+                        e(
+                          "span",
+                          {
+                            className:
+                              "check-circle" + (selectedPlanModal.tier === "gold" ? " check-circle-gold" : "")
+                          },
+                          "✓"
+                        ),
+                        e(
+                          "span",
+                          null,
+                          e("strong", { style: { fontWeight: b.isGoldExtra ? 700 : 500 } }, b.text),
+                          b.isGoldExtra && e("span", { className: "gold-extra-pill" }, "Gold Exclusive")
+                        )
+                      );
+                    })
+                  ),
+                  e(
+                    "div",
+                    {
+                      style: {
+                        background: "#f8fafc",
+                        border: "1px solid #e2e8f0",
+                        borderRadius: "12px",
+                        padding: "12px",
+                        marginBottom: "16px"
+                      }
+                    },
+                    e("strong", { style: { fontSize: "12.5px", display: "block", marginBottom: "4px" } }, "How this plan supports your search"),
+                    selectedPlanModal.highlights.map(function (h, i) {
+                      return e(
+                        "div",
+                        { key: i, className: "muted", style: { fontSize: "12.5px", marginTop: "3px" } },
+                        "• " + h
+                      );
+                    })
+                  ),
+                  e(
+                    "div",
+                    { className: "row-between" },
+                    e(
+                      "button",
+                      {
+                        className: "ghost-btn",
+                        onClick: function () {
+                          var other = MEMBERSHIP_PLANS.find(function (p) { return p.id !== selectedPlanModal.id; });
+                          if (other) setSelectedPlanModal(other);
+                        }
+                      },
+                      selectedPlanModal.tier === "gold" ? "Compare Aspiraa Plus (₹199)" : "Compare Aspiraa Gold (₹299)"
+                    ),
+                    e(
+                      "button",
+                      {
+                        className: selectedPlanModal.tier === "gold" ? "gold-btn" : "primary-btn",
+                        onClick: function () { setSelectedPlanModal(null); }
+                      },
+                      "Close Details"
                     )
                   )
                 )
