@@ -1,9 +1,9 @@
- <!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aspiraa — Jake's Resume Builder & Career Portal</title>
+    <title>Resume Studio & Careers Portal</title>
     <style>
       :root {
         --bg: #f8fafc;
@@ -63,20 +63,44 @@
       .tab-btn.active {
         background: var(--primary); color: #ffffff; border-color: var(--primary);
       }
-      .hero { background: #ffffff; border-bottom: 1px solid var(--line); padding: 22px 0; }
-      .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: center; }
-      @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
-      h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; }
+
+      /* HERO SECTION */
+      .hero {
+        background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+        border-bottom: 1px solid var(--line);
+        padding: 36px 0;
+      }
+      .hero-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px; align-items: center; }
+      @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+      .hero-tag {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 12px; font-weight: 700; color: var(--primary-dark);
+        background: #ffffff; border: 1px solid #bae6fd; border-radius: 999px;
+        padding: 4px 12px; margin-bottom: 12px;
+      }
+      h1 { margin: 0 0 10px; font-size: 32px; line-height: 1.18; letter-spacing: -0.02em; }
+      @media (max-width: 600px) { h1 { font-size: 25px; } }
       .grad { color: var(--primary); }
-      .sub { color: var(--muted); margin: 0; font-size: 13.5px; }
-      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .sub { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; max-width: 620px; }
+      .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+      .hero-panel {
+        background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
+        padding: 18px; box-shadow: 0 8px 24px rgba(2, 132, 199, 0.06);
+      }
+      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
       .stat-box {
         background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
-        padding: 10px; text-align: center;
+        padding: 12px 8px; text-align: center;
       }
       .stat-num { font-size: 20px; font-weight: 800; color: var(--primary-dark); }
       .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
-      main { padding: 22px 0 56px; }
+      .hero-highlights { display: grid; gap: 8px; font-size: 12.5px; color: var(--muted); }
+      .hero-hl-row {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 8px 10px; border-radius: 9px; background: #f8fafc; border: 1px solid #e2e8f0;
+      }
+
+      main { padding: 24px 0 56px; }
       .editor-split { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 22px; align-items: start; }
       @media (max-width: 980px) { .editor-split { grid-template-columns: 1fr; } }
       .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
@@ -98,17 +122,20 @@
       label { display: block; font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
       textarea, input, select {
         width: 100%; border: 1px solid #cbd5e1; border-radius: 8px;
-        padding: 7px 10px; font-size: 13px; font-family: inherit; background: #ffffff; color: var(--ink);
+        padding: 8px 10px; font-size: 13px; font-family: inherit; background: #ffffff; color: var(--ink);
       }
       textarea:focus, input:focus, select:focus {
         outline: none; border-color: var(--primary);
       }
       .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      @media (max-width: 640px) {
+        .row-2, .row-3 { grid-template-columns: 1fr; }
+      }
       .field { margin-bottom: 8px; }
       .primary-btn {
         background: var(--primary); color: #ffffff; border: none; border-radius: 8px;
-        padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+        padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
       }
       .primary-btn:hover { background: var(--primary-dark); }
       .add-btn {
@@ -123,7 +150,7 @@
       .del-btn:hover { background: #fee2e2; }
       .ghost-btn {
         background: #ffffff; color: var(--ink); border: 1px solid #cbd5e1; border-radius: 8px;
-        padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+        padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
       }
       .ghost-btn:hover { background: #f1f5f9; }
       .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -136,9 +163,22 @@
       .pill-warn { background: var(--soft-amber); color: var(--amber-ink); border: 1px solid #fde68a; }
       .pill-ok { background: var(--soft-sky); color: var(--primary-dark); border: 1px solid #bae6fd; }
       .pill-fit { background: var(--soft-green); color: var(--green-ink); border: 1px solid #a7f3d0; }
+
+      /* CAREERS PAGE */
+      .careers-toolbar {
+        display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 10px; align-items: end;
+      }
+      @media (max-width: 860px) { .careers-toolbar { grid-template-columns: 1fr; } }
       .jobs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
       @media (max-width: 760px) { .jobs-grid { grid-template-columns: 1fr; } }
+      .job-card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+        padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      }
+      .job-meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
+      /* MODAL */
       .modal-backdrop {
         position: fixed; inset: 0; z-index: 50;
         background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px);
@@ -146,7 +186,8 @@
       }
       .modal-card {
         background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
-        max-width: 420px; width: 100%; padding: 22px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+        max-width: 480px; width: 100%; padding: 22px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+        max-height: 90vh; overflow-y: auto;
       }
 
       /* JAKE'S RESUME EXACT LATEX TYPOGRAPHY SHEET */
@@ -253,18 +294,18 @@
         var useMemo = React.useMemo;
 
         var PHRASES = [
-          "Fully Customizable Jake's Resume.",
-          "Aspirant & Admin Career Portal.",
-          "Live LaTeX & ATS Diagnostics."
+          "Craft Resumes That Pass ATS.",
+          "Explore Curated Career Roles.",
+          "Export Clean LaTeX & PDFs."
         ];
 
         var INITIAL_RESUME = {
           header: {
-            name: "Saddala Reddy Rahul",
-            phone: "+91 6281673236",
-            email: "rahulsaddala@gmail.com",
-            linkedin: "linkedin.com/in/reddy-rahul-saddala-ba70a8253",
-            github: "github.com/rahul2046"
+            name: "Alex Morgan",
+            phone: "+1 (555) 234-5678",
+            email: "alex.morgan@example.com",
+            linkedin: "linkedin.com/in/alexmorgan-demo",
+            github: "github.com/alexmorgan-demo"
           },
           sectionOrder: ["education", "experience", "projects", "skills"],
           sectionTitles: {
@@ -282,58 +323,58 @@
           education: [
             {
               id: "edu-1",
-              school: "National Institute of Technology Karnataka (NITK), Surathkal",
-              location: "Surathkal, Karnataka",
-              degree: "Bachelor of Technology in Mechanical Engineering",
-              dates: "Nov. 2022 – May 2026",
+              school: "Pacific State Institute of Technology",
+              location: "Seattle, WA",
+              degree: "B.S. in Computer Science & Engineering",
+              dates: "Aug. 2021 – May 2025",
               bullets:
-                "Campus Winner, Bajaj TORQ & OHM Challenge 2026 (INR 30,000 award); Selected Delegate, HPAIR 2025.\nChair, IEEE NITK – SIGHT (Sep 2023 – May 2025): Led 20+ member team delivering hackathons for 300+ participants."
+                "Graduated with Honors; Hackathon Finalist among 120+ student engineering teams.\nStudent Chapter President (2023 – 2024): Organized technical workshops for 400+ attendees."
             }
           ],
           experience: [
             {
               id: "exp-1",
-              role: "Growth & Partnerships Lead",
-              company: "TractionMint",
-              location: "Bengaluru, India",
-              dates: "Jan. 2026 – Present",
+              role: "Associate Product & Operations Analyst",
+              company: "Northwind Cloud Systems",
+              location: "Remote / Hybrid",
+              dates: "Jun. 2025 – Present",
               bullets:
-                "Built and scaled a 250+ creator network across AI, SaaS, technology, finance, and business verticals.\nClosed and delivered 100+ brand collaborations, owning end-to-end matching workflows, negotiations, and campaign execution.\nDesigned B2B outbound systems and scaled an organic LinkedIn distribution channel to 47K+ followers, driving inbound lead conversion."
+                "Partnered with engineering and design leads to ship onboarding workflows, reducing drop-off by 18%.\nBuilt SQL and dashboard reports tracking weekly active cohorts, activation funnels, and retention metrics.\nAutomated weekly partner reporting pipelines, saving 6+ hours of manual spreadsheet work per week."
             }
           ],
           projects: [
             {
               id: "proj-1",
-              title: "Aspiraa — AI-Powered Career Platform",
-              stack: "React, Vite, Tailwind CSS, AI Prototyping, Python",
-              dates: "2026 – Present",
+              title: "Workflow & Resume Match Analyzer",
+              stack: "TypeScript, React, Python, SQL",
+              dates: "2025 – Present",
               bullets:
-                "Built and iterated on an AI-assisted career platform featuring an ATS resume scorer, live Jake's Resume editor, and curated job board.\nOwned end-to-end product discovery, user journey mapping, and workflow design to streamline off-campus applications."
+                "Built an interactive resume editor with real-time keyword gap analysis and clean single-page layout export.\nDesigned modular section schemas so candidates can add, reorder, or remove sections dynamically."
             },
             {
               id: "proj-2",
-              title: "B2B Campaign Performance & Creator ROI Tracker",
-              stack: "SQL, Python, Power BI, Excel",
-              dates: "2026",
+              title: "Cohort Funnel & Retention Telemetry Kit",
+              stack: "SQL, Python, Charting, CSV Pipelines",
+              dates: "2025",
               bullets:
-                "Built analytics dashboards tracking 100+ creator campaigns across reach, engagement, and sponsor conversion funnels.\nSolved structured analytical case problems in Summer Analytics (IIT Guwahati); recognized among Top 1% performers."
+                "Modeled user conversion stages from landing visit to active workspace creation across 25,000+ sample events.\nIdentified top friction steps and proposed A/B experiment variants with clear success metrics."
             }
           ],
           skills: [
             {
               id: "sk-1",
               category: "Product & Strategy",
-              items: "Product discovery, user journey mapping, feature prioritization, MVP scoping, experimentation, GTM strategy"
+              items: "User discovery, funnel analysis, PRDs, roadmap prioritization, A/B experimentation, stakeholder alignment"
             },
             {
               id: "sk-2",
-              category: "AI Prototyping & Dev",
-              items: "Rapid AI prototyping, prompt engineering, Claude, ChatGPT, Gemini, Lovable, Python, React, HTML/CSS"
+              category: "Engineering & Prototyping",
+              items: "JavaScript, TypeScript, React, HTML/CSS, Python, Git, REST APIs, rapid UI prototyping"
             },
             {
               id: "sk-3",
-              category: "Data & Analytics",
-              items: "SQL, Excel, Power BI, Tableau, Streamlit, funnel & KPI dashboards, cohort & campaign analytics"
+              category: "Data & Tooling",
+              items: "SQL, Excel, BI dashboards, cohort analysis, LaTeX formatting, technical documentation"
             }
           ]
         };
@@ -341,33 +382,67 @@
         var INITIAL_JOBS = [
           {
             id: "1",
-            title: "Founding Product Manager",
-            company: "SuperKalam (YC W23)",
-            location: "Bengaluru",
+            title: "Product Manager — Growth & Onboarding",
+            company: "ClearLedger Labs",
+            location: "Bengaluru / Hybrid",
             type: "Full-Time",
-            stipend: "₹18L – ₹28L + ESOPs",
-            tags: ["Product discovery", "SQL", "experimentation", "AI prototyping"],
-            desc: "Own daily habit loops, retention cohorts, SQL funnel diagnostics, and rapid AI prototyping."
+            track: "Product",
+            stipend: "₹16L – ₹24L",
+            tags: ["SQL", "experimentation", "user discovery", "funnel analysis"],
+            desc: "Own sign-up-to-activation onboarding flows, run controlled experiments, and partner with engineers to improve week-1 retention.",
+            responsibilities: [
+              "Audit user activation funnels using SQL and identify top conversion bottlenecks.",
+              "Write concise problem briefs and partner with design and engineering on weekly releases.",
+              "Define experiment guardrails and evaluate post-launch cohort behavior."
+            ]
           },
           {
             id: "2",
-            title: "Associate Product Manager — AI",
-            company: "Krutrim",
-            location: "Bengaluru",
+            title: "Frontend & UI Engineer (Product Focused)",
+            company: "StackPulse Works",
+            location: "Remote",
             type: "Full-Time",
-            stipend: "₹16L – ₹22L",
-            tags: ["Python", "user journey mapping", "GTM strategy", "Claude"],
-            desc: "Design evaluation workflows and activation journeys for AI products."
+            track: "Engineering",
+            stipend: "₹14L – ₹21L",
+            tags: ["React", "TypeScript", "HTML/CSS", "rapid UI prototyping"],
+            desc: "Build fast, accessible web interfaces for analytics and workflow tools with crisp typography and responsive layouts.",
+            responsibilities: [
+              "Implement reusable component states, interactive editors, and client-side validation.",
+              "Optimize bundle size, rendering performance, and keyboard/screen-reader accessibility.",
+              "Collaborate closely with product leads to prototype and test new UI patterns."
+            ]
           },
           {
             id: "3",
-            title: "Product & Growth Analyst Intern",
-            company: "Razorpay",
-            location: "Bengaluru / Hybrid",
+            title: "Business & Product Analytics Intern",
+            company: "MetricGrid Co.",
+            location: "Bengaluru",
             type: "Internship",
-            stipend: "₹45,000 / mo",
-            tags: ["SQL", "Power BI", "KPI dashboards", "experimentation"],
-            desc: "Analyze funnel drop-offs, run experiments, and track growth KPIs."
+            track: "Analytics",
+            stipend: "₹35,000 / mo",
+            tags: ["SQL", "Python", "cohort analysis", "BI dashboards"],
+            desc: "Support product and growth teams with cohort breakdowns, metric definitions, and weekly KPI summaries.",
+            responsibilities: [
+              "Query event tables and maintain automated weekly KPI scorecards.",
+              "Synthesize findings from product experiments into clear slide and doc summaries.",
+              "Partner with analysts to verify data quality and event naming consistency."
+            ]
+          },
+          {
+            id: "4",
+            title: "Operations & GTM Associate",
+            company: "ShipFast Studio",
+            location: "Mumbai / Hybrid",
+            type: "Full-Time",
+            track: "Operations",
+            stipend: "₹11L – ₹16L",
+            tags: ["roadmap prioritization", "stakeholder alignment", "Excel", "technical documentation"],
+            desc: "Streamline cross-functional launch checklists, partner enablement docs, and customer feedback loops.",
+            responsibilities: [
+              "Coordinate launch readiness across product, support, and partnerships teams.",
+              "Maintain structured playbooks, onboarding guides, and launch calendars.",
+              "Track operational SLAs and surface recurring customer requests to product."
+            ]
           }
         ];
 
@@ -448,7 +523,7 @@
 
           return (
             "%-------------------------\n" +
-            "% Jake's Resume Template (Generated by Aspiraa)\n" +
+            "% Jake's Resume Template\n" +
             "%-------------------------\n" +
             "\\documentclass[letterpaper,11pt]{article}\n" +
             "\\usepackage{latexsym}\n" +
@@ -524,7 +599,7 @@
 
           var resumeState = useState(function () {
             try {
-              var saved = localStorage.getItem("aspiraa_resume_v2");
+              var saved = localStorage.getItem("demo_resume_v3");
               return saved ? JSON.parse(saved) : INITIAL_RESUME;
             } catch (_) {
               return INITIAL_RESUME;
@@ -543,7 +618,7 @@
 
           var authUserState = useState(function () {
             try {
-              var u = localStorage.getItem("aspiraa_user");
+              var u = localStorage.getItem("demo_portal_user");
               return u ? JSON.parse(u) : null;
             } catch (_) {
               return null;
@@ -577,7 +652,7 @@
           var setLoginError = loginErrorState[1];
 
           var jdState = useState(
-            "Founding PM with product discovery, SQL analytics, experimentation, MVP scoping, user journey mapping, and rapid AI prototyping."
+            "Product Manager with user discovery, SQL cohort analysis, A/B experimentation, and rapid UI prototyping."
           );
           var jd = jdState[0];
           var setJd = jdState[1];
@@ -586,9 +661,21 @@
           var jobs = jobsState[0];
           var setJobs = jobsState[1];
 
-          var filterState = useState("All");
-          var filter = filterState[0];
-          var setFilter = filterState[1];
+          var searchQueryState = useState("");
+          var searchQuery = searchQueryState[0];
+          var setSearchQuery = searchQueryState[1];
+
+          var typeFilterState = useState("All");
+          var typeFilter = typeFilterState[0];
+          var setTypeFilter = typeFilterState[1];
+
+          var trackFilterState = useState("All");
+          var trackFilter = trackFilterState[0];
+          var setTrackFilter = trackFilterState[1];
+
+          var selectedJobState = useState(null);
+          var selectedJob = selectedJobState[0];
+          var setSelectedJob = selectedJobState[1];
 
           var newTitleState = useState("");
           var newTitle = newTitleState[0];
@@ -598,6 +685,18 @@
           var newCompany = newCompanyState[0];
           var setNewCompany = newCompanyState[1];
 
+          var newLocationState = useState("Remote / Hybrid");
+          var newLocation = newLocationState[0];
+          var setNewLocation = newLocationState[1];
+
+          var newTypeState = useState("Full-Time");
+          var newType = newTypeState[0];
+          var setNewType = newTypeState[1];
+
+          var newTrackState = useState("Product");
+          var newTrack = newTrackState[0];
+          var setNewTrack = newTrackState[1];
+
           var newStipendState = useState("");
           var newStipend = newStipendState[0];
           var setNewStipend = newStipendState[1];
@@ -606,13 +705,17 @@
           var newTags = newTagsState[0];
           var setNewTags = newTagsState[1];
 
+          var newDescState = useState("");
+          var newDesc = newDescState[0];
+          var setNewDesc = newDescState[1];
+
           var appliedIdsState = useState([]);
           var appliedIds = appliedIdsState[0];
           var setAppliedIds = appliedIdsState[1];
 
           useEffect(function () {
             try {
-              localStorage.setItem("aspiraa_resume_v2", JSON.stringify(resume));
+              localStorage.setItem("demo_resume_v3", JSON.stringify(resume));
             } catch (_) {}
           }, [resume]);
 
@@ -674,34 +777,34 @@
             if (secKey === "education") {
               blank = {
                 id: id,
-                school: "University / Institute Name",
-                location: "City, India",
-                degree: "Degree / Program",
+                school: "University Name",
+                location: "City, Country",
+                degree: "Degree Program",
                 dates: "2022 – 2026",
-                bullets: "Key academic highlight or leadership achievement."
+                bullets: "Highlight coursework, awards, or leadership roles."
               };
             } else if (secKey === "experience") {
               blank = {
                 id: id,
-                role: "Product / Growth Role",
+                role: "Role Title",
                 company: "Company Name",
-                location: "Bengaluru, India",
+                location: "City / Remote",
                 dates: "Jan. 2026 – Present",
-                bullets: "Delivered measurable outcome with quantified metric."
+                bullets: "Describe measurable impact, tools used, and outcomes."
               };
             } else if (secKey === "projects") {
               blank = {
                 id: id,
-                title: "Project Title",
+                title: "Project Name",
                 stack: "React, Python, SQL",
                 dates: "2026",
-                bullets: "Built and shipped core workflow solving user problem."
+                bullets: "Summarize what was built and how users benefited."
               };
             } else if (secKey === "skills") {
               blank = {
                 id: id,
-                category: "New Skill Category",
-                items: "Skill 1, Skill 2, Skill 3"
+                category: "Skill Group",
+                items: "Skill A, Skill B, Skill C"
               };
             }
             setResume(function (prev) {
@@ -744,13 +847,13 @@
             ev.preventDefault();
             setLoginError("");
             if (authRole === "admin") {
-              if (loginEmail.trim().toLowerCase() === "admin@aspiraa.in" && loginPass === "aspiraa2026") {
-                var adminObj = { role: "admin", name: "Aspiraa Admin", email: "admin@aspiraa.in" };
+              if (loginEmail.trim().toLowerCase() === "admin@portal.example" && loginPass === "portal2026") {
+                var adminObj = { role: "admin", name: "Portal Admin", email: "admin@portal.example" };
                 setAuthUser(adminObj);
-                localStorage.setItem("aspiraa_user", JSON.stringify(adminObj));
+                localStorage.setItem("demo_portal_user", JSON.stringify(adminObj));
                 setAuthModal(false);
               } else {
-                setLoginError("Invalid admin credentials. Use 1-Click Demo Fill below.");
+                setLoginError("Invalid admin credentials. Click 1-Click Demo Fill below.");
               }
             } else {
               if (!loginEmail.trim()) {
@@ -763,14 +866,14 @@
                 email: loginEmail.trim()
               };
               setAuthUser(aspObj);
-              localStorage.setItem("aspiraa_user", JSON.stringify(aspObj));
+              localStorage.setItem("demo_portal_user", JSON.stringify(aspObj));
               setAuthModal(false);
             }
           }
 
           function logoutUser() {
             setAuthUser(null);
-            localStorage.removeItem("aspiraa_user");
+            localStorage.removeItem("demo_portal_user");
           }
 
           var compiledResumeText = useMemo(function () {
@@ -808,7 +911,7 @@
             );
             var matched = tokens.filter(function (t) { return lowResume.includes(t); });
             var missing = tokens.filter(function (t) { return !lowResume.includes(t); });
-            var metrics = (compiledResumeText.match(/(\d+%|\d+\+|INR\s?\d+|₹\d+|\d+K)/gi) || []).length;
+            var metrics = (compiledResumeText.match(/(\d+%|\d+\+|INR\s?\d+|₹\d+|\$\d+|\d+K)/gi) || []).length;
             var kwScore = tokens.length ? Math.round((matched.length / tokens.length) * 65) : 45;
             var score = Math.min(99, kwScore + Math.min(34, metrics * 6));
             return { score: score, matched: matched, missing: missing, metrics: metrics };
@@ -816,16 +919,27 @@
 
           var visibleJobs = useMemo(function () {
             var lowResume = compiledResumeText.toLowerCase();
+            var q = searchQuery.trim().toLowerCase();
             return jobs
-              .filter(function (j) { return filter === "All" ? true : j.type === filter; })
+              .filter(function (j) {
+                var matchesType = typeFilter === "All" ? true : j.type === typeFilter;
+                var matchesTrack = trackFilter === "All" ? true : j.track === trackFilter;
+                var matchesSearch =
+                  !q ||
+                  j.title.toLowerCase().includes(q) ||
+                  j.company.toLowerCase().includes(q) ||
+                  j.location.toLowerCase().includes(q) ||
+                  j.tags.some(function (t) { return t.toLowerCase().includes(q); });
+                return matchesType && matchesTrack && matchesSearch;
+              })
               .map(function (j) {
                 var hits = j.tags.filter(function (tag) {
                   return tag.toLowerCase().split(/\s+/).some(function (w) { return w.length > 2 && lowResume.includes(w); });
                 });
-                var fit = Math.min(98, 58 + Math.round((hits.length / j.tags.length) * 40));
+                var fit = Math.min(98, 56 + Math.round((hits.length / Math.max(1, j.tags.length)) * 42));
                 return Object.assign({}, j, { fit: fit });
               });
-          }, [jobs, filter, compiledResumeText]);
+          }, [jobs, typeFilter, trackFilter, searchQuery, compiledResumeText]);
 
           function copyTex() {
             if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -840,7 +954,7 @@
             var url = URL.createObjectURL(blob);
             var a = document.createElement("a");
             a.href = url;
-            a.download = "Jakes_Resume_Aspiraa.tex";
+            a.download = "Jakes_Resume_Template.tex";
             a.click();
             URL.revokeObjectURL(url);
           }
@@ -853,23 +967,41 @@
                 id: String(Date.now()),
                 title: newTitle.trim(),
                 company: newCompany.trim(),
-                location: "Bengaluru",
-                type: "Full-Time",
+                location: newLocation.trim() || "Remote",
+                type: newType,
+                track: newTrack,
                 stipend: newStipend.trim() || "Competitive",
                 tags: newTags
                   ? newTags.split(",").map(function (t) { return t.trim(); }).filter(Boolean)
-                  : ["Product discovery", "SQL", "AI prototyping"],
-                desc: "Published by Aspiraa Admin."
+                  : ["SQL", "user discovery", "React"],
+                desc: newDesc.trim() || "Open role published in the careers directory.",
+                responsibilities: [
+                  "Collaborate across product and engineering to ship high-impact improvements.",
+                  "Measure outcomes with clear metrics and iterate quickly."
+                ]
               }
             ].concat(jobs));
             setNewTitle("");
             setNewCompany("");
             setNewStipend("");
             setNewTags("");
+            setNewDesc("");
           }
 
           function deleteJob(id) {
             setJobs(function (prev) { return prev.filter(function (j) { return j.id !== id; }); });
+            if (selectedJob && selectedJob.id === id) setSelectedJob(null);
+          }
+
+          function handleApply(jobId) {
+            if (!authUser) {
+              setAuthRole("aspirant");
+              setAuthModal(true);
+              return;
+            }
+            if (!appliedIds.includes(jobId)) {
+              setAppliedIds(appliedIds.concat([jobId]));
+            }
           }
 
           function renderBullets(txt) {
@@ -884,6 +1016,7 @@
           return e(
             "div",
             null,
+            // HEADER
             e(
               "header",
               { className: "no-print" },
@@ -893,15 +1026,15 @@
                 e(
                   "div",
                   { className: "brand" },
-                  e("div", { className: "logo" }, "A"),
-                  e("span", null, "Aspiraa"),
+                  e("div", { className: "logo" }, "R"),
+                  e("span", null, "Resume Studio"),
                   authUser
                     ? e(
                         "span",
                         { className: "badge " + (isAdmin ? "badge-admin" : "") },
                         isAdmin ? "Admin: " + authUser.name : "Aspirant: " + authUser.name
                       )
-                    : e("span", { className: "badge" }, "Jake's Resume + Portal")
+                    : e("span", { className: "badge" }, "Builder & Careers")
                 ),
                 e(
                   "div",
@@ -917,18 +1050,18 @@
                   e(
                     "button",
                     {
-                      className: "tab-btn" + (tab === "ats" ? " active" : ""),
-                      onClick: function () { setTab("ats"); }
+                      className: "tab-btn" + (tab === "careers" ? " active" : ""),
+                      onClick: function () { setTab("careers"); }
                     },
-                    "ATS Scorer (" + analysis.score + ")"
+                    "Careers (" + jobs.length + ")"
                   ),
                   e(
                     "button",
                     {
-                      className: "tab-btn" + (tab === "jobs" ? " active" : ""),
-                      onClick: function () { setTab("jobs"); }
+                      className: "tab-btn" + (tab === "ats" ? " active" : ""),
+                      onClick: function () { setTab("ats"); }
                     },
-                    "Job Drops (" + jobs.length + ")"
+                    "ATS Scorer (" + analysis.score + ")"
                   ),
                   authUser
                     ? e("button", { className: "del-btn", onClick: logoutUser }, "Logout")
@@ -946,6 +1079,8 @@
                 )
               )
             ),
+
+            // HERO SECTION
             e(
               "section",
               { className: "hero no-print" },
@@ -955,45 +1090,103 @@
                 e(
                   "div",
                   null,
+                  e("div", { className: "hero-tag" }, "Customizable Resume + Role Matching"),
                   e(
                     "h1",
                     null,
-                    "Aspiraa — ",
                     e("span", { className: "grad" }, PHRASES[pIdx].slice(0, cIdx))
                   ),
                   e(
                     "p",
                     { className: "sub" },
-                    "Add (+), delete (×), reorder, or rename any resume section with live Jake's LaTeX compilation and Aspirant/Admin role access."
+                    "Build a clean single-page resume with full add/delete control over every section, test keyword alignment against job descriptions, and browse open roles on the Careers board."
+                  ),
+                  e(
+                    "div",
+                    { className: "hero-actions" },
+                    e(
+                      "button",
+                      {
+                        className: "primary-btn",
+                        onClick: function () { setTab("jakes"); }
+                      },
+                      "Open Resume Builder"
+                    ),
+                    e(
+                      "button",
+                      {
+                        className: "ghost-btn",
+                        onClick: function () { setTab("careers"); }
+                      },
+                      "Explore Careers (" + jobs.length + " roles)"
+                    ),
+                    e(
+                      "button",
+                      {
+                        className: "ghost-btn",
+                        onClick: function () { setTab("ats"); }
+                      },
+                      "Check ATS Score"
+                    )
                   )
                 ),
                 e(
                   "div",
-                  { className: "stats" },
+                  { className: "hero-panel" },
                   e(
                     "div",
-                    { className: "stat-box" },
-                    e("div", { className: "stat-num" }, analysis.score + "%"),
-                    e("div", { className: "stat-lbl" }, "ATS Match")
+                    { className: "stats" },
+                    e(
+                      "div",
+                      { className: "stat-box" },
+                      e("div", { className: "stat-num" }, analysis.score + "%"),
+                      e("div", { className: "stat-lbl" }, "ATS Match")
+                    ),
+                    e(
+                      "div",
+                      { className: "stat-box" },
+                      e("div", { className: "stat-num" }, jobs.length),
+                      e("div", { className: "stat-lbl" }, "Open Roles")
+                    ),
+                    e(
+                      "div",
+                      { className: "stat-box" },
+                      e("div", { className: "stat-num" }, appliedIds.length),
+                      e("div", { className: "stat-lbl" }, "Applied")
+                    )
                   ),
                   e(
                     "div",
-                    { className: "stat-box" },
-                    e("div", { className: "stat-num" }, resume.experience.length + resume.projects.length),
-                    e("div", { className: "stat-lbl" }, "Active Entries")
-                  ),
-                  e(
-                    "div",
-                    { className: "stat-box" },
-                    e("div", { className: "stat-num" }, authUser ? authUser.role.toUpperCase() : "GUEST"),
-                    e("div", { className: "stat-lbl" }, "Session Mode")
+                    { className: "hero-highlights" },
+                    e(
+                      "div",
+                      { className: "hero-hl-row" },
+                      e("span", null, "Live LaTeX (.tex) & PDF print"),
+                      e("strong", { style: { color: "#0369a1" } }, "Ready")
+                    ),
+                    e(
+                      "div",
+                      { className: "hero-hl-row" },
+                      e("span", null, "Add, delete, or reorder sections"),
+                      e("strong", { style: { color: "#0369a1" } }, "100% Editable")
+                    ),
+                    e(
+                      "div",
+                      { className: "hero-hl-row" },
+                      e("span", null, "Role access"),
+                      e("strong", { style: { color: "#0369a1" } }, authUser ? authUser.role.toUpperCase() : "GUEST")
+                    )
                   )
                 )
               )
             ),
+
+            // MAIN CONTENT
             e(
               "main",
               { className: "container" },
+
+              // TAB 1: RESUME BUILDER
               tab === "jakes" &&
                 e(
                   "div",
@@ -1008,7 +1201,7 @@
                         "div",
                         { className: "sec-head" },
                         e("span", null, "Header & Contact Details"),
-                        e("button", { className: "ghost-btn", onClick: resetTemplate }, "Reset Default")
+                        e("button", { className: "ghost-btn", onClick: resetTemplate }, "Reset Template")
                       ),
                       e(
                         "div",
@@ -1056,7 +1249,7 @@
                         e(
                           "div",
                           null,
-                          e("label", null, "GitHub"),
+                          e("label", null, "GitHub / Portfolio"),
                           e("input", {
                             value: resume.header.github,
                             onChange: function (ev) { updateHeader("github", ev.target.value); }
@@ -1067,7 +1260,7 @@
                     e(
                       "div",
                       { className: "card" },
-                      e("div", { className: "sec-head" }, "Section Visibility & Order"),
+                      e("div", { className: "sec-head" }, "Section Order & Visibility"),
                       e(
                         "div",
                         { className: "pills" },
@@ -1142,7 +1335,7 @@
                             value: resume.sectionTitles[secKey],
                             onChange: function (ev) { updateSectionTitle(secKey, ev.target.value); },
                             style: {
-                              maxWidth: "210px",
+                              maxWidth: "220px",
                               fontWeight: 800,
                               textTransform: "uppercase",
                               padding: "4px 8px"
@@ -1591,6 +1784,266 @@
                         )
                   )
                 ),
+
+              // TAB 2: CAREERS PAGE
+              tab === "careers" &&
+                e(
+                  "div",
+                  null,
+                  e(
+                    "div",
+                    { className: "card" },
+                    e(
+                      "div",
+                      { className: "row-between", style: { marginBottom: "12px" } },
+                      e(
+                        "div",
+                        null,
+                        e("strong", { style: { fontSize: "17px" } }, "Careers Board"),
+                        e(
+                          "div",
+                          { className: "muted" },
+                          "Filter open positions, inspect role details, score your resume fit, or submit applications."
+                        )
+                      ),
+                      !isAdmin &&
+                        e(
+                          "button",
+                          {
+                            className: "ghost-btn",
+                            onClick: function () {
+                              setAuthRole("admin");
+                              setAuthModal(true);
+                            }
+                          },
+                          "Admin Login to Post / Manage Roles"
+                        )
+                    ),
+                    e(
+                      "div",
+                      { className: "careers-toolbar" },
+                      e(
+                        "div",
+                        null,
+                        e("label", null, "Search Role, Company, or Skill"),
+                        e("input", {
+                          placeholder: "e.g., Product, React, SQL, Bengaluru...",
+                          value: searchQuery,
+                          onChange: function (ev) { setSearchQuery(ev.target.value); }
+                        })
+                      ),
+                      e(
+                        "div",
+                        null,
+                        e("label", null, "Track"),
+                        e(
+                          "select",
+                          {
+                            value: trackFilter,
+                            onChange: function (ev) { setTrackFilter(ev.target.value); }
+                          },
+                          ["All", "Product", "Engineering", "Analytics", "Operations"].map(function (tr) {
+                            return e("option", { key: tr, value: tr }, tr);
+                          })
+                        )
+                      ),
+                      e(
+                        "div",
+                        null,
+                        e("label", null, "Employment Type"),
+                        e(
+                          "select",
+                          {
+                            value: typeFilter,
+                            onChange: function (ev) { setTypeFilter(ev.target.value); }
+                          },
+                          ["All", "Full-Time", "Internship"].map(function (tp) {
+                            return e("option", { key: tp, value: tp }, tp);
+                          })
+                        )
+                      ),
+                      e(
+                        "button",
+                        {
+                          className: "ghost-btn",
+                          style: { height: "35px" },
+                          onClick: function () {
+                            setSearchQuery("");
+                            setTrackFilter("All");
+                            setTypeFilter("All");
+                          }
+                        },
+                        "Clear Filters"
+                      )
+                    )
+                  ),
+
+                  isAdmin &&
+                    e(
+                      "form",
+                      {
+                        className: "card",
+                        onSubmit: addJob,
+                        style: { marginTop: "14px", display: "grid", gap: "10px" }
+                      },
+                      e("div", { className: "sec-head" }, "Admin Role Publisher"),
+                      e(
+                        "div",
+                        { className: "row-3" },
+                        e("input", {
+                          placeholder: "Role title",
+                          value: newTitle,
+                          onChange: function (ev) { setNewTitle(ev.target.value); }
+                        }),
+                        e("input", {
+                          placeholder: "Company name",
+                          value: newCompany,
+                          onChange: function (ev) { setNewCompany(ev.target.value); }
+                        }),
+                        e("input", {
+                          placeholder: "Location (e.g., Remote)",
+                          value: newLocation,
+                          onChange: function (ev) { setNewLocation(ev.target.value); }
+                        })
+                      ),
+                      e(
+                        "div",
+                        { className: "row-3" },
+                        e(
+                          "select",
+                          {
+                            value: newTrack,
+                            onChange: function (ev) { setNewTrack(ev.target.value); }
+                          },
+                          ["Product", "Engineering", "Analytics", "Operations"].map(function (tr) {
+                            return e("option", { key: tr, value: tr }, tr);
+                          })
+                        ),
+                        e(
+                          "select",
+                          {
+                            value: newType,
+                            onChange: function (ev) { setNewType(ev.target.value); }
+                          },
+                          ["Full-Time", "Internship"].map(function (tp) {
+                            return e("option", { key: tp, value: tp }, tp);
+                          })
+                        ),
+                        e("input", {
+                          placeholder: "Compensation / Stipend",
+                          value: newStipend,
+                          onChange: function (ev) { setNewStipend(ev.target.value); }
+                        })
+                      ),
+                      e("input", {
+                        placeholder: "Skills / tags separated by commas (e.g., SQL, React, A/B testing)",
+                        value: newTags,
+                        onChange: function (ev) { setNewTags(ev.target.value); }
+                      }),
+                      e("textarea", {
+                        rows: 2,
+                        placeholder: "Short summary of the role...",
+                        value: newDesc,
+                        onChange: function (ev) { setNewDesc(ev.target.value); }
+                      }),
+                      e("button", { type: "submit", className: "primary-btn" }, "+ Publish New Role")
+                    ),
+
+                  e(
+                    "div",
+                    { className: "jobs-grid" },
+                    visibleJobs.length
+                      ? visibleJobs.map(function (j) {
+                          var isApplied = appliedIds.includes(j.id);
+                          return e(
+                            "div",
+                            { key: j.id, className: "job-card" },
+                            e(
+                              "div",
+                              null,
+                              e(
+                                "div",
+                                { className: "row-between" },
+                                e("strong", { style: { fontSize: "15.5px" } }, j.title),
+                                e(
+                                  "div",
+                                  { style: { display: "flex", gap: "6px", alignItems: "center" } },
+                                  e("span", { className: "pill pill-fit" }, j.fit + "% Fit"),
+                                  isAdmin &&
+                                    e(
+                                      "button",
+                                      {
+                                        className: "del-btn",
+                                        onClick: function () { deleteJob(j.id); }
+                                      },
+                                      "×"
+                                    )
+                                )
+                              ),
+                              e(
+                                "div",
+                                { className: "job-meta" },
+                                j.company + " • " + j.location + " • " + j.track + " • " + j.type + " • " + j.stipend
+                              ),
+                              e("p", { style: { fontSize: "13.5px", margin: "10px 0 8px" } }, j.desc),
+                              e(
+                                "div",
+                                { className: "pills" },
+                                j.tags.map(function (t) {
+                                  return e("span", { key: t, className: "pill pill-ok" }, t);
+                                })
+                              )
+                            ),
+                            e(
+                              "div",
+                              {
+                                className: "row-between",
+                                style: { paddingTop: "10px", borderTop: "1px solid #f1f5f9" }
+                              },
+                              e(
+                                "button",
+                                {
+                                  className: "ghost-btn",
+                                  onClick: function () { setSelectedJob(j); }
+                                },
+                                "View Details"
+                              ),
+                              e(
+                                "div",
+                                { className: "tabs" },
+                                e(
+                                  "button",
+                                  {
+                                    className: "ghost-btn",
+                                    onClick: function () {
+                                      setJd(j.title + " at " + j.company + ": " + j.desc + " " + j.tags.join(", "));
+                                      setTab("ats");
+                                    }
+                                  },
+                                  "ATS Check"
+                                ),
+                                e(
+                                  "button",
+                                  {
+                                    className: isApplied ? "add-btn" : "primary-btn",
+                                    onClick: function () { handleApply(j.id); }
+                                  },
+                                  isApplied ? "Applied ✓" : "Apply Now"
+                                )
+                              )
+                            )
+                          );
+                        })
+                      : e(
+                          "div",
+                          { className: "card" },
+                          e("strong", null, "No matching roles"),
+                          e("p", { className: "muted", style: { margin: "4px 0 0" } }, "Try clearing your search or filter selections.")
+                        )
+                  )
+                ),
+
+              // TAB 3: ATS SCORER
               tab === "ats" &&
                 e(
                   "div",
@@ -1608,11 +2061,11 @@
                           className: "ghost-btn",
                           onClick: function () {
                             setJd(
-                              "Founding PM at SuperKalam: product discovery, daily habit loops, SQL analytics, experimentation, MVP scoping, user journey mapping, and rapid AI prototyping."
+                              "Product Manager role: user discovery, SQL cohort analysis, A/B experimentation, roadmap prioritization, and rapid UI prototyping."
                             );
                           }
                         },
-                        "Load SuperKalam JD"
+                        "Load Sample JD"
                       )
                     ),
                     e("textarea", {
@@ -1623,7 +2076,7 @@
                     e(
                       "p",
                       { className: "muted", style: { marginTop: "10px" } },
-                      "Synced live with your customized Jake's Resume — add keywords or bullets in the Resume Builder tab to see your score climb."
+                      "Updates automatically as you edit your resume in the Resume Builder tab."
                     )
                   ),
                   e(
@@ -1662,175 +2115,98 @@
                       })
                     )
                   )
-                ),
-              tab === "jobs" &&
-                e(
-                  "div",
-                  null,
-                  e(
-                    "div",
-                    { className: "card row-between" },
-                    e(
-                      "div",
-                      { className: "tabs" },
-                      ["All", "Full-Time", "Internship"].map(function (f) {
-                        return e(
-                          "button",
-                          {
-                            key: f,
-                            className: "tab-btn" + (filter === f ? " active" : ""),
-                            onClick: function () { setFilter(f); }
-                          },
-                          f
-                        );
-                      })
-                    ),
-                    e(
-                      "div",
-                      { className: "tabs" },
-                      !isAdmin &&
-                        e(
-                          "button",
-                          {
-                            className: "ghost-btn",
-                            onClick: function () {
-                              setAuthRole("admin");
-                              setAuthModal(true);
-                            }
-                          },
-                          "Admin Login to Post/Delete Roles"
-                        )
-                    )
-                  ),
-                  isAdmin &&
-                    e(
-                      "form",
-                      {
-                        className: "card",
-                        onSubmit: addJob,
-                        style: { marginTop: "14px", display: "grid", gap: "10px" }
-                      },
-                      e("div", { className: "sec-head" }, "Admin Role Publisher"),
-                      e(
-                        "div",
-                        { className: "row-2" },
-                        e("input", {
-                          placeholder: "Role title (e.g., Founding PM)",
-                          value: newTitle,
-                          onChange: function (ev) { setNewTitle(ev.target.value); }
-                        }),
-                        e("input", {
-                          placeholder: "Company (e.g., SuperKalam)",
-                          value: newCompany,
-                          onChange: function (ev) { setNewCompany(ev.target.value); }
-                        })
-                      ),
-                      e(
-                        "div",
-                        { className: "row-2" },
-                        e("input", {
-                          placeholder: "CTC / Stipend",
-                          value: newStipend,
-                          onChange: function (ev) { setNewStipend(ev.target.value); }
-                        }),
-                        e("input", {
-                          placeholder: "Tags comma-separated (SQL, AI prototyping)",
-                          value: newTags,
-                          onChange: function (ev) { setNewTags(ev.target.value); }
-                        })
-                      ),
-                      e("button", { type: "submit", className: "primary-btn" }, "+ Publish Role")
-                    ),
-                  e(
-                    "div",
-                    { className: "jobs-grid" },
-                    visibleJobs.map(function (j) {
-                      var isApplied = appliedIds.includes(j.id);
-                      return e(
-                        "div",
-                        { key: j.id, className: "card", style: { marginTop: 0 } },
-                        e(
-                          "div",
-                          { className: "row-between" },
-                          e("strong", null, j.title),
-                          e(
-                            "div",
-                            { style: { display: "flex", gap: "6px", alignItems: "center" } },
-                            e("span", { className: "pill pill-fit" }, j.fit + "% Fit"),
-                            isAdmin &&
-                              e(
-                                "button",
-                                {
-                                  className: "del-btn",
-                                  onClick: function () { deleteJob(j.id); }
-                                },
-                                "×"
-                              )
-                          )
-                        ),
-                        e(
-                          "div",
-                          { className: "muted", style: { marginTop: "4px" } },
-                          j.company + " • " + j.location + " • " + j.stipend
-                        ),
-                        e("p", { style: { fontSize: "13.5px", margin: "10px 0" } }, j.desc),
-                        e(
-                          "div",
-                          { className: "row-between" },
-                          e(
-                            "div",
-                            { className: "pills" },
-                            j.tags.map(function (t) {
-                              return e("span", { key: t, className: "pill pill-ok" }, t);
-                            })
-                          ),
-                          e(
-                            "div",
-                            { className: "tabs" },
-                            e(
-                              "button",
-                              {
-                                className: "ghost-btn",
-                                onClick: function () {
-                                  setJd(j.title + " at " + j.company + ": " + j.desc + " " + j.tags.join(", "));
-                                  setTab("ats");
-                                }
-                              },
-                              "ATS Check"
-                            ),
-                            e(
-                              "button",
-                              {
-                                className: isApplied ? "add-btn" : "primary-btn",
-                                onClick: function () {
-                                  if (!authUser) {
-                                    setAuthRole("aspirant");
-                                    setAuthModal(true);
-                                    return;
-                                  }
-                                  if (!isApplied) setAppliedIds(appliedIds.concat([j.id]));
-                                }
-                              },
-                              isApplied ? "Applied ✓" : "Quick Apply"
-                            )
-                          )
-                        )
-                      );
-                    })
-                  )
                 )
             ),
+
+            // JOB DETAIL MODAL
+            selectedJob &&
+              e(
+                "div",
+                {
+                  className: "modal-backdrop no-print",
+                  onClick: function (ev) {
+                    if (ev.target === ev.currentTarget) setSelectedJob(null);
+                  }
+                },
+                e(
+                  "div",
+                  { className: "modal-card" },
+                  e(
+                    "div",
+                    { className: "row-between", style: { marginBottom: "8px" } },
+                    e("strong", { style: "font-size:18px" }, selectedJob.title),
+                    e(
+                      "button",
+                      { className: "ghost-btn", onClick: function () { setSelectedJob(null); } },
+                      "×"
+                    )
+                  ),
+                  e(
+                    "div",
+                    { className: "muted", style: { marginBottom: "12px" } },
+                    selectedJob.company + " • " + selectedJob.location + " • " + selectedJob.type + " • " + selectedJob.stipend
+                  ),
+                  e("p", { style: { fontSize: "13.5px", margin: "0 0 12px" } }, selectedJob.desc),
+                  e("label", null, "Key Responsibilities"),
+                  e(
+                    "ul",
+                    { style: { margin: "4px 0 14px", paddingLeft: "18px", fontSize: "13px" } },
+                    (selectedJob.responsibilities || []).map(function (rItem, idx) {
+                      return e("li", { key: idx, style: { marginBottom: "4px" } }, rItem);
+                    })
+                  ),
+                  e(
+                    "div",
+                    { className: "row-between" },
+                    e(
+                      "button",
+                      {
+                        className: "ghost-btn",
+                        onClick: function () {
+                          setJd(
+                            selectedJob.title +
+                              " at " +
+                              selectedJob.company +
+                              ": " +
+                              selectedJob.desc +
+                              " " +
+                              selectedJob.tags.join(", ")
+                          );
+                          setSelectedJob(null);
+                          setTab("ats");
+                        }
+                      },
+                      "Score Resume vs Role"
+                    ),
+                    e(
+                      "button",
+                      {
+                        className: appliedIds.includes(selectedJob.id) ? "add-btn" : "primary-btn",
+                        onClick: function () { handleApply(selectedJob.id); }
+                      },
+                      appliedIds.includes(selectedJob.id) ? "Applied ✓" : "Submit Application"
+                    )
+                  )
+                )
+              ),
+
+            // DUAL LOGIN MODAL (ASPIRANT & ADMIN)
             authModal &&
               e(
                 "div",
-                { className: "modal-backdrop no-print" },
+                {
+                  className: "modal-backdrop no-print",
+                  onClick: function (ev) {
+                    if (ev.target === ev.currentTarget) setAuthModal(false);
+                  }
+                },
                 e(
                   "div",
                   { className: "modal-card" },
                   e(
                     "div",
                     { className: "row-between", style: { marginBottom: "14px" } },
-                    e("strong", { style: { fontSize: "17px" } }, "Sign in to Aspiraa"),
+                    e("strong", { style: { fontSize: "17px" } }, "Sign in to Portal"),
                     e(
                       "button",
                       { className: "ghost-btn", onClick: function () { setAuthModal(false); } },
@@ -1874,7 +2250,7 @@
                         { className: "field" },
                         e("label", null, "Full Name"),
                         e("input", {
-                          placeholder: "e.g., Reddy Rahul",
+                          placeholder: "e.g., Jordan Taylor",
                           value: loginName,
                           onChange: function (ev) { setLoginName(ev.target.value); }
                         })
@@ -1886,7 +2262,7 @@
                       e("input", {
                         type: "email",
                         required: true,
-                        placeholder: authRole === "admin" ? "admin@aspiraa.in" : "you@email.com",
+                        placeholder: authRole === "admin" ? "admin@portal.example" : "jordan.taylor@example.com",
                         value: loginEmail,
                         onChange: function (ev) { setLoginEmail(ev.target.value); }
                       })
@@ -1929,12 +2305,12 @@
                           className: "ghost-btn",
                           onClick: function () {
                             if (authRole === "admin") {
-                              setLoginEmail("admin@aspiraa.in");
-                              setLoginPass("aspiraa2026");
+                              setLoginEmail("admin@portal.example");
+                              setLoginPass("portal2026");
                             } else {
-                              setLoginName("Saddala Reddy Rahul");
-                              setLoginEmail("rahulsaddala@gmail.com");
-                              setLoginPass("aspirant123");
+                              setLoginName("Jordan Taylor");
+                              setLoginEmail("jordan.taylor@example.com");
+                              setLoginPass("demo1234");
                             }
                           }
                         },
@@ -1943,7 +2319,7 @@
                       e(
                         "button",
                         { type: "submit", className: "primary-btn" },
-                        authRole === "admin" ? "Enter Admin Dashboard" : "Continue as Aspirant"
+                        authRole === "admin" ? "Enter Admin Mode" : "Continue as Aspirant"
                       )
                     )
                   )
