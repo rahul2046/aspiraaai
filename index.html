@@ -1,4 +1,4 @@
- <!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -205,7 +205,7 @@
       }
       .avatar-stack { display: flex; align-items: center; }
       .avatar-stack img {
-        width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
+        width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center 20%;
         border: 2.5px solid #ffffff; margin-left: -10px;
         box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
         background: #dbeafe;
@@ -228,14 +228,14 @@
         position: relative;
         border-radius: 16px;
         overflow: hidden;
-        height: 280px;
+        aspect-ratio: 4 / 3;
         background: linear-gradient(135deg, #dbeafe, #ecfeff);
       }
       .hero-photo-frame img {
-        width: 100%; height: 100%; object-fit: cover; display: block;
+        width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block;
         transition: transform 0.5s ease;
       }
-      .hero-showcase:hover .hero-photo-frame img { transform: scale(1.03); }
+      .hero-showcase:hover .hero-photo-frame img { transform: scale(1.02); }
       .floating-chip {
         position: absolute;
         background: #ffffff;
@@ -377,8 +377,8 @@
         box-shadow: 0 6px 20px rgba(37, 99, 235, 0.05);
       }
       .about-banner-img {
-        width: 100%; height: 165px; object-fit: cover; border-radius: 14px;
-        margin-bottom: 16px; border: 1px solid var(--line); display: block;
+        width: 100%; aspect-ratio: 16 / 9; max-height: 220px; object-fit: cover; object-position: center 22%;
+        border-radius: 14px; margin-bottom: 16px; border: 1px solid var(--line); display: block;
       }
       .value-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
       @media (max-width: 560px) { .value-grid { grid-template-columns: 1fr; } }
@@ -393,10 +393,12 @@
         display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
         box-shadow: 0 10px 28px rgba(37, 99, 235, 0.09);
       }
-      .founder-photo {
-        width: 74px; height: 74px; border-radius: 18px; object-fit: cover;
-        border: 3px solid #ffffff; box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
-        flex-shrink: 0; background: #dbeafe;
+      .founder-quote-box {
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid #bfdbfe;
+        border-left: 4px solid var(--blue);
+        border-radius: 12px;
+        padding: 14px 16px;
       }
 
       /* FOOTER WITH COPYRIGHT & ASPIRAA PVT LTD */
@@ -682,19 +684,17 @@
           "Curated Career Opportunities."
         ];
 
-        // REAL PEOPLE WITH LAPTOP PHOTOGRAPHS (JPG/PNG)
+        // REAL PEOPLE WITH LAPTOP PHOTOGRAPHS (JPG/PNG, NO FOUNDER PIC)
         var PHOTOS = {
           heroLaptopPerson:
-            "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=960&q=80",
+            "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1080&q=80",
           aboutLaptopPerson:
-            "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
-          founderAvatar:
-            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+            "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1080&q=80",
           communityAvatars: [
-            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80",
-            "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&q=80",
-            "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=160&q=80",
-            "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=160&q=80"
+            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+            "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+            "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80"
           ]
         };
 
@@ -1084,7 +1084,7 @@
 
           var resumeState = useState(function () {
             try {
-              var saved = localStorage.getItem("aspiraa_resume_v8");
+              var saved = localStorage.getItem("aspiraa_resume_v10");
               return saved ? JSON.parse(saved) : INITIAL_RESUME;
             } catch (_) {
               return INITIAL_RESUME;
@@ -1103,7 +1103,7 @@
 
           var authUserState = useState(function () {
             try {
-              var u = localStorage.getItem("aspiraa_user_v8");
+              var u = localStorage.getItem("aspiraa_user_v10");
               return u ? JSON.parse(u) : null;
             } catch (_) {
               return null;
@@ -1200,7 +1200,7 @@
 
           useEffect(function () {
             try {
-              localStorage.setItem("aspiraa_resume_v8", JSON.stringify(resume));
+              localStorage.setItem("aspiraa_resume_v10", JSON.stringify(resume));
             } catch (_) {}
           }, [resume]);
 
@@ -1348,7 +1348,7 @@
               if (loginEmail.trim().toLowerCase() === "admin@aspiraa.example" && loginPass === "aspiraa2026") {
                 var adminObj = { role: "admin", name: "Portal Admin", email: "admin@aspiraa.example" };
                 setAuthUser(adminObj);
-                localStorage.setItem("aspiraa_user_v8", JSON.stringify(adminObj));
+                localStorage.setItem("aspiraa_user_v10", JSON.stringify(adminObj));
                 setAuthModal(false);
               } else {
                 setLoginError("Invalid admin credentials. Click 1-Click Demo Fill below.");
@@ -1364,14 +1364,14 @@
                 email: loginEmail.trim()
               };
               setAuthUser(aspObj);
-              localStorage.setItem("aspiraa_user_v8", JSON.stringify(aspObj));
+              localStorage.setItem("aspiraa_user_v10", JSON.stringify(aspObj));
               setAuthModal(false);
             }
           }
 
           function logoutUser() {
             setAuthUser(null);
-            localStorage.removeItem("aspiraa_user_v8");
+            localStorage.removeItem("aspiraa_user_v10");
           }
 
           var compiledResumeText = useMemo(function () {
@@ -1778,7 +1778,7 @@
               e(
                 "div",
                 { className: "anim-fade-up" },
-                // HERO SECTION WITH REAL PERSON & LAPTOP PHOTO
+                // HERO SECTION WITH UN-CUT PEOPLE + LAPTOP PHOTO
                 e(
                   "section",
                   { className: "landing-hero" },
@@ -1863,7 +1863,7 @@
                         e("div", null, e("strong", null, "LaTeX + PDF"), "Clean single-page export")
                       )
                     ),
-                    // INTERACTIVE HERO PHOTO STAGE (PERSON WITH LAPTOP)
+                    // INTERACTIVE HERO PHOTO STAGE (UN-CUT FRAMING)
                     e(
                       "div",
                       { className: "hero-visual-wrap" },
@@ -1893,7 +1893,7 @@
                           { className: "hero-photo-frame" },
                           e("img", {
                             src: PHOTOS.heroLaptopPerson,
-                            alt: "Professional smiling while working on a laptop for career opportunities"
+                            alt: "Aspirants collaborating with laptops on career opportunities"
                           })
                         ),
                         e(
@@ -2126,7 +2126,7 @@
                   )
                 ),
 
-                // ABOUT US + MEET THE FOUNDER
+                // ABOUT US + MEET THE FOUNDER (NO FOUNDER PIC)
                 e(
                   "section",
                   { className: "section-block container", style: { paddingTop: "12px" } },
@@ -2139,7 +2139,7 @@
                       { className: "about-card" },
                       e("img", {
                         src: PHOTOS.aboutLaptopPerson,
-                        alt: "Aspirants collaborating with laptops on career readiness",
+                        alt: "Candidate working on a laptop for career preparation",
                         className: "about-banner-img",
                         loading: "lazy"
                       }),
@@ -2180,7 +2180,7 @@
                       )
                     ),
 
-                    // MEET THE FOUNDER
+                    // MEET THE FOUNDER (NO FOUNDER PIC)
                     e(
                       "div",
                       { className: "founder-card" },
@@ -2188,36 +2188,26 @@
                         "div",
                         null,
                         e("span", { className: "badge" }, "Meet the Founder"),
+                        e("h3", { style: { margin: "14px 0 2px", fontSize: "22px", fontWeight: 850 } }, "Reddy Rahul Saddala"),
+                        e("div", { className: "muted", style: { fontSize: "13.5px", marginBottom: "16px" } }, "Founder & Builder, Aspiraa Pvt Ltd"),
                         e(
                           "div",
-                          { style: { display: "flex", alignItems: "center", gap: "14px", marginTop: "14px" } },
-                          e("img", {
-                            src: PHOTOS.founderAvatar,
-                            alt: "Reddy Rahul Saddala, Founder of Aspiraa Pvt Ltd",
-                            className: "founder-photo",
-                            loading: "lazy"
-                          }),
+                          { className: "founder-quote-box" },
                           e(
-                            "div",
-                            null,
-                            e("strong", { style: { fontSize: "18px", display: "block" } }, "Reddy Rahul Saddala"),
-                            e("span", { className: "muted", style: { fontSize: "13px" } }, "Founder & Builder, Aspiraa Pvt Ltd")
+                            "p",
+                            { style: { fontSize: "13.5px", color: "#1e293b", margin: 0 } },
+                            "\"Strong candidates get filtered out every day simply because their resumes bury quantified impact or they lack structured interview preparation. I built Aspiraa so every aspirant has fast access to recruiter-grade templates, clear feedback, and direct career opportunities.\""
                           )
                         ),
                         e(
                           "p",
-                          { style: { fontSize: "13.5px", color: "#334155", margin: "14px 0 10px" } },
-                          "\"Strong candidates get filtered out every day simply because their resumes bury quantified impact or they lack structured interview preparation. I built Aspiraa so every aspirant has fast access to recruiter-grade templates, clear feedback, and direct career opportunities.\""
-                        ),
-                        e(
-                          "p",
-                          { className: "muted", style: { fontSize: "12.5px", margin: 0 } },
-                          "Focused on product building, creator ecosystems, and practical career tooling."
+                          { className: "muted", style: { fontSize: "13px", margin: "14px 0 0" } },
+                          "Focused on product building, creator ecosystems, and practical career tooling that connects talented candidates with hiring teams."
                         )
                       ),
                       e(
                         "div",
-                        { style: { display: "flex", gap: "10px", flexWrap: "wrap", paddingTop: "12px", borderTop: "1px solid #bfdbfe" } },
+                        { style: { display: "flex", gap: "10px", flexWrap: "wrap", paddingTop: "14px", borderTop: "1px solid #bfdbfe" } },
                         e(
                           "a",
                           {
@@ -3155,7 +3145,7 @@
             ),
 
             // =================================================================
-            // INTERNAL MEMBERSHIP DETAILS MODAL (NO EXTERNAL LINKS OR GATEWAYS)
+            // INTERNAL MEMBERSHIP DETAILS MODAL
             // =================================================================
             selectedPlanModal &&
               e(
